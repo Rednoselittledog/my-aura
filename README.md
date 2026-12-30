@@ -40,7 +40,7 @@
 - ประวัติของ Claude Code, Codex และ Gemini CLI ในเครื่อง
 - ไฟล์ประวัติแชทของ Claude หรือ ChatGPT ที่โหลดไว้ในโฟลเดอร์ Downloads
 
-จากนั้นมันจะถามชื่อกับเรื่องของปีนี้ ให้คุณตรวจจำนวนงานกับข้อความ แล้วบอกว่าไฟล์อยู่ที่ไหน ส่วนได้อาชีพอะไร ต้องฉีกซองดูเอง
+มันถามแค่ว่าขออ่านได้ไหม กับชื่อที่จะขึ้นบนการ์ด ที่เหลือมันคิดจากชื่อแชทเอง แล้วส่งร่างสั้น ๆ มาให้คุณแก้ ส่วนได้อาชีพอะไร ต้องฉีกซองดูเอง
 
 ### ถ้าประวัติไม่ครบปี
 
@@ -63,7 +63,7 @@ python3 build.py data/me.json out/index.html
 
 ## เรื่องที่ควรรู้ก่อน
 
-- **ข้อมูลของคุณ:** `titles.py` ดึงแค่ชื่อแชทกับวันที่ ถ้าแชทไม่มีชื่อ AI อาจขออ่านบรรทัดแรกแทน และทำงานในเครื่อง แต่ AI ที่คุณใช้จะได้อ่านรายชื่อนั้นเพื่อแบ่งประเภท ไฟล์ใน `data/` ถูกกันไม่ให้ขึ้น GitHub ไว้แล้ว
+- **ข้อมูลของคุณ:** `titles.py` ดึงแค่ชื่อแชทกับวันที่ (หรือบรรทัดแรก ถ้าแชทไม่มีชื่อ) และทำงานในเครื่อง แต่ AI ที่คุณใช้จะได้อ่านรายชื่อนั้นเพื่อแบ่งประเภท ไฟล์ใน `data/` ถูกกันไม่ให้ขึ้น GitHub ไว้แล้ว
 - **ที่ลองแล้ว:** ทำตั้งแต่ต้นจนจบด้วย Claude Code จากไฟล์จำลอง และเปิดในเบราว์เซอร์ขนาดจอมือถือ
 - **ที่ยังไม่ได้ลอง:** AI ตัวอื่น มือถือทุกรุ่น และประวัติจริงจากไฟล์ของ Claude, ChatGPT, Codex กับ Gemini CLI ผมทดสอบด้วยไฟล์จำลองที่มีรูปแบบเดียวกัน ส่วนประวัติของ Antigravity ยังอ่านไม่ได้ ถ้าไฟล์ของคุณอ่านไม่ได้ แจ้งใน Issues ได้เลย
 - **ภาษา:** มีตัวอย่างไทยกับอังกฤษ ภาษาอื่นให้ AI แปลได้ แต่ผมยังไม่ได้ลอง
@@ -101,7 +101,7 @@ It has to be an AI that can read files and run Python on your computer, such as 
 - the history that Claude Code, Codex and Gemini CLI keep on your computer
 - an export of Claude or ChatGPT in your Downloads folder
 
-Then it asks your name and a few things about your year, lets you check the counts and the words, and tells you where the file is. Which class you got is for you to find out when you tear the pack.
+It asks only whether it may read them and which name goes on the card. It works out the rest from the titles and shows you a short draft to correct. Which class you got is for you to find out when you tear the pack.
 
 **If the year isn't complete:** Claude Code and Gemini CLI keep only about 30 days by default. For a whole year, ask for your chat export first. Claude: on a computer, Settings > Privacy > Export data (the emailed link expires after 24 hours). ChatGPT: Settings > Data controls > Export data. With no history at all, you can tell your AI the numbers and stories yourself.
 
@@ -111,7 +111,7 @@ To do it by hand, copy `data/sample.en.json` to `data/me.json` (it shows the nam
 
 ### Good to know
 
-- **Your data:** `titles.py` takes only chat titles and dates, on your computer. For chats with no title, your AI may ask to read the first line. The AI you use then reads that list to sort it. Your files in `data/` are kept out of git.
+- **Your data:** `titles.py` takes only chat titles and dates (or the first line, for a chat with no title), on your computer. The AI you use then reads that list to sort it. Your files in `data/` are kept out of git.
 - **Tried:** from start to finish with Claude Code on made-up files, and in phone-sized browser windows.
 - **Not tried:** other AIs, every phone, languages other than Thai and English, and real history from an export, Codex or Gemini CLI. I tested with made-up files of the same shape. Antigravity's history can't be read yet. If yours can't be read, please open an issue.
 

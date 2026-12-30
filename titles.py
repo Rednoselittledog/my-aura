@@ -210,7 +210,7 @@ def main():
         print(f'  {place}: {len(d)}, from {d[0]} to {d[-1]}')
     bare = sum(r[2].startswith('(no title') for r in rows)
     if bare:
-        print(f'{bare} have no title. With their yes, run it again with --first-line.')
+        print(f'{bare} have no title. Their first lines come with --first-line.')
     if not rows:
         print('Nothing from that year was found. Is this the right file, and is the year right?')
 

@@ -18,47 +18,47 @@ You write one JSON file, `build.py` turns it into one HTML page. Work in the per
 
 ## 1. Collect
 
-Find the history yourself. Do these in order and stop when you have enough.
+**You do the work, not the person.** Look for the history yourself, ask one short message, then make a draft they can correct.
 
-1. **A tool of yours that lists past chats.** If you have one, it is a place to offer, with every title and date of the year. A tool or memory that only recalls some chats is good for what they made, never for counting.
-2. **This computer.** This looks at file names only and opens nothing:
+Look, without opening anything yet:
 
-   ```bash
-   python3 titles.py --find
-   ```
+- **This app.** Do you have a tool that lists or searches past chats? Don't call it yet. If the app has such a setting and it is off, see "A setting that is off" below.
+- **This computer**, if you have one. This reads file names only:
 
-   It knows Claude Code, Codex, Gemini CLI, and exports of Claude or ChatGPT in Downloads. Other tools, Antigravity among them, can't be read yet: say so if they use one.
-3. **A setting that is off.** If your own app can read past chats and that is switched off, ask whether they want it on. On a yes, show them where, step by step, and let them press it. Never change a setting yourself. On a no, go on without it. Menus move, so look at the app's own help page first if you can. As of 30 December 2026:
-   - Claude (paid plans): Settings > Your Claude > **Search and reference chats**. On a phone: Settings > Capabilities.
-   - ChatGPT: Settings > Personalization > Memory > **Reference chat history**. It recalls, it does not list, so the counts need an export.
-   - Gemini: Settings > Personal Intelligence > **Memory**, with Keep Activity on. It recalls too.
-4. **An export.** Offer it when what you found covers only part of the year. Claude: on a computer, Settings > Privacy > Export data. ChatGPT: Settings > Data controls > Export data. The link comes by email.
-5. **The person.** They can tell you the numbers: how many jobs of each kind and how they spread over the months. Use exactly what they say.
+  ```bash
+  python3 titles.py --find
+  ```
 
-**Ask once before you open anything.** In one message, in plain words: which places you found, that you take only titles and dates, and that the titles go through you, the AI. In the same message ask:
+  It knows Claude Code, Codex, Gemini CLI, and exports of Claude or ChatGPT in Downloads. Antigravity can't be read yet.
 
-- may you read the first line of a chat that has no title
-- the name for the card
-- what they finished this year, and how many parts it has if it is a set
-- what they would show a friend
-- two things they like and two they dislike in how things look
-- one or two things they kept doing this year, and what came of it
-- anything to leave out
+**Then ask, in one message of a few lines, two questions at most:**
 
-Then wait for their yes, and read only the places they said yes to. Name each export by the full path that `--find` printed, never a whole folder or `*.zip`:
+1. May I read the chat titles and dates in these places? Name what you found. For coding tools say "or the first line, where a chat has no title". If the chat tool also returns what was said in the chats, tell them so here.
+2. Which name goes on the card? Offer the one you already know. If you know none, ask.
+
+One more line, not a question: an export makes the count more complete (Claude: Settings > Privacy > Export data on a computer. ChatGPT: Settings > Data controls > Export data). Ask nothing else, now or later: no list of achievements, tastes or things to leave out. You work those out in step 2. For example:
+
+> เจอแชทของคุณในแอปนี้ กับ Claude Code ในเครื่อง ขออ่านชื่อแชทกับวันที่ของปีนี้ได้ไหม ถ้าแชทไหนไม่มีชื่อจะดูบรรทัดแรกแทน (เครื่องมือของแอปนี้ส่งเนื้อหาแชทมาด้วย ฉันจะใช้แค่ชื่อกับวันที่) แล้วบนการ์ดใช้ชื่อ "ปุ้ย" เลยไหม
+> ถ้าอยากให้ครบทั้งปี แนบไฟล์ export มาด้วยได้
+
+Wait for the yes. Before it, open nothing and call no tool that returns chats. After it, read only the places they agreed to, every page of the list back to January:
 
 ```bash
-python3 titles.py 2026 claude-code codex gemini-cli path/to/export.zip
+python3 titles.py 2026 claude-code codex gemini-cli path/to/export.zip --first-line
 ```
 
-It writes `data/titles.tsv` (date, place, title) and prints the months before anything is left out, so count them again after sorting. If they allowed first lines, add `--first-line`. It works for the three coding tools, not for exports. Sessions of helper agents are skipped, so a count can be lower than `--find` said.
+Give an export by the full path that `--find` printed, never a whole folder or `*.zip`. The script writes `data/titles.tsv` (date, place, title), prints the months and the first and last date of each place. Helper sessions are skipped. From a chat tool, write the same three columns yourself.
 
-**Say how much of the year you have.** The script prints the first and last date of each place. Claude Code and Gemini CLI keep about 30 days unless told otherwise. If months are missing, tell them, offer an export, and if they go on without it, name the real span on the `cover` line and don't call it a whole year. When one place covers the year and another only a month, it is still a year: just tell them which place is short. Chats inside a ChatGPT project that keeps its own memory don't show up in recall, so say that too if you relied on it.
+**Say how much of the year you have**, in the draft. Claude Code and Gemini CLI keep about 30 days by default. If no place covers the year, name the real span on the `cover` line and don't call it a whole year. Chats inside projects may be missing from a chat tool.
+
+**Nothing found, or a no?** Say so in one line and let them tell you: roughly which kinds of jobs, how many of each, and in which months. Use exactly the numbers they say.
+
+**A setting that is off.** Ask whether they want it on. On a yes, show them where, step by step, and let them press it. Never change a setting yourself. On a no, go on without it. Menus move, so look at the app's own help page first if you can. As of 30 December 2026: Claude (paid plans): Settings > Your Claude > **Search and reference chats**, on a phone Settings > Capabilities. ChatGPT: Settings > Personalization > Memory > **Reference chat history**. Gemini: Settings > Personal Intelligence > **Memory**, with Keep Activity on. The last two only recall some chats, so they can't give a count.
 
 Then sort:
 
-- Give every line one kind, and keep your list in `data/` so the person can check it.
-- Titles and dates are enough for counting. Open a chat only if they say so.
+- Give every line one kind, and keep your list in `data/`.
+- Titles and dates are enough. Open a chat only if they say so.
 - One chat counts as one job, a follow-up chat too. Give it one kind, by what it was for. Between two kinds, take the one that says what they got out of it: to know a thing once is `ask`, to be able to do it is `learn`.
 
 | kind | what it was for |
@@ -80,16 +80,16 @@ Then sort:
 
 ## 2. Choose the pages
 
-Always first `cover`; always last `tease`, `aura`, `summary`, in that order. In between choose 3 to 6 that suit this person. A page with less than the smallest amount below is not shown. They are a stock to pick from, not a list to complete.
+Always first `cover`; always last `tease`, `aura`, `summary`, in that order. In between choose 3 to 6 that suit this person, from what the titles show. A page with less than the smallest amount below is not shown. They are a stock to pick from, not a list to complete.
 
 | page | shows | good when |
 |---|---|---|
 | `level` | the count, split into kinds | it is bigger than they would guess |
 | `shift` | 2 to 4 dated phases | they moved from one thing to another |
-| `built` | 4 or 6 things that exist now, as they told you | they forget how much is finished |
+| `built` | 4 or 6 things that exist now: a name that comes back over weeks, or a title that says it is done | they forget how much is finished |
 | `series` | 1 to 4 sets, 6 to 20 parts in all | they finished something long |
-| `taste` | 2 or 3 likes and as many dislikes | they design or edit |
-| `habits` | 2 or 3 things they did, and what happened: ask them, titles do not tell | something came back again and again |
+| `taste` | 2 or 3 likes and as many dislikes, from their own corrections or what you already know of them. Titles alone rarely tell: then leave it out | they design or edit |
+| `habits` | 2 or 3 things they did again and again, and what happened | the same work comes back in the titles |
 
 - `intro` on a page adds a short teasing line before it. Use `\n` to break it.
 - Put lively pages (`cover`, `level`, `tease`) between quiet ones.
@@ -110,7 +110,7 @@ Copy `data/sample.en.json` or `data/sample.th.json` with a command, without prin
 
 ## 4. Build and look
 
-Before you build, show the person the counts of each kind and the words of the pages, without `types`, and wait for their OK. Show them again if they change.
+Show a short draft first: the count and span, what you left out, and one line for each page with its words. Leave out `types`. Say which lines are your guess from the titles, such as what is finished, and that they can fix any of it or just say OK. Then wait for the answer. If they change something, change it and build; don't ask again.
 
 ```bash
 python3 build.py data/me.json out/index.html
