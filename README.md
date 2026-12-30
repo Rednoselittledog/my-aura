@@ -21,6 +21,7 @@
 ## ได้อะไรบ้าง
 
 - **หน้าเว็บไฟล์เดียว** เปิดบนมือถือหรือคอมได้เลย ตัวหน้าเว็บไม่ส่งข้อมูลออกไปไหน
+- **หน้าเล่าเรื่อง 15 แบบ** แต่ละคนได้ 5 ถึง 7 หน้าที่เข้ากับปีของตัวเอง เช่น งานไหนวิ่งนำ พยากรณ์งานทั้งปี หรือตู้หมุนที่สุ่มคำถามเก่า ๆ ของคุณขึ้นมา
 - **การ์ดอาชีพ 1 ใบจาก 10 แบบ** ขึ้นกับว่าปีนั้นคุณใช้ AI ทำอะไร ได้ใบไหนต้องฉีกซองดูเอง เอียงการ์ดเล่นได้
 - **ภาพกับวิดีโอไว้ลงสตอรี่** ภาพขนาด 1080x1920 และวิดีโอราว 18 วินาที
 - **เพลงและเสียงฉีกซอง** มีปุ่มปิดเสียง
@@ -84,6 +85,7 @@ python3 build.py data/me.json out/index.html
 **My Aura** turns a year of work with your AI into a story you tap through. At the end you tear open a pack and get the card of your class. The pictures above show made-up data and only one card; to try it, download this folder and open `docs/en.html`.
 
 - **One page in one file.** It opens on a phone or a computer, and the page itself sends nothing anywhere.
+- **15 kinds of story page.** You get the 5 to 7 that suit your year: which kind of work took the lead, the weather of your year, or a machine that hands back questions you once asked.
 - **One card out of ten.** It depends on what you used AI for that year. Which one is yours stays secret until you tear the pack. You can tilt it.
 - **A picture and a video for your story**, 1080x1920 and about 18 seconds.
 - **Music and the sound of tearing**, with an off button.
