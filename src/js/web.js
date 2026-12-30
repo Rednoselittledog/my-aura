@@ -19,7 +19,8 @@ const phases=list(d.shift,2,4,x=>kind(x[0])&&str(x[1])&&str(x[2])&&{type:kind(x[
 let things=list(d.built,4,6,x=>kind(x[0])&&str(x[1])&&{type:kind(x[0]),icon:ICON[kind(x[0])],name:room(x[1],18),text:room(x[2],20)});if(things.length===5)things.pop();
 const words=v=>list(v,2,3,x=>room(x,20)),yes=words(d.yes),no=words(d.no);
 const habits=list(d.habits,2,3,(x,i)=>str(x[1])&&{icon:['again','lock','rest'].includes(x[0])?x[0]:['again','lock','rest'][i%3],name:room(x[1],18),text:room(x[2],40)});
-const name=room(d.name,14),pages=[{page:'cover',line:name?S.cover.replace('{name}',name):S.coverYou},{page:'level',line:S.level,note:S.note,intro:S.levelIntro}];
+// some assistants write their own name here
+const own=/^(google\s*)?(gemini|bard|chat\s*gpt|gpt|open\s*ai|claude|anthropic|copilot|grok|ai|assistant|user|เจมินาย|แชทจีพีที|คลอด|ผู้ใช้|ผู้ช่วย)([\s\d.\-].*)?$/i,name=own.test(str(d.name))?'':room(d.name,14),pages=[{page:'cover',line:name?S.cover.replace('{name}',name):S.coverYou},{page:'level',line:S.level,note:S.note,intro:S.levelIntro}];
 if(phases.length)pages.push({page:'shift',title:S.shift,note:S.note,intro:S.shiftIntro,phases});
 if(things.length)pages.push({page:'built',title:S.built,note:'',intro:S.builtIntro,things});
 if(yes.length&&no.length)pages.push({page:'taste',title:S.taste,yesWord:S.yes,noWord:S.no,intro:S.tasteIntro,yes,no});
