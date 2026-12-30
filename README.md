@@ -36,7 +36,7 @@ code apps, sites, tools | design pictures, logos, layouts | story scripts, clips
 
 Words on the page. Skip this part if my language is Thai or English
 Translate all of these into say, like {yes: "...", no: "..."}. Keep them about as short as they are, and keep {name} and \n. Add the ten kinds too, one short word each, like code: "..."
-cover: {name}'s year with AI | coverYou: Your year with AI | level: things I remember you doing | levelIntro: What did we do this year?\nLet me think back | note: Only what your AI could see | shift: Where you went | shiftIntro: Each part of the year\ntook you somewhere else | built: What you did | builtIntro: It was never just talk\nYou got to work, too | taste: Your style | tasteIntro: What you like and don't\nYou have a way of your own | yes: Yes | no: No | habits: Moves I noticed | habitsIntro: I've been watching\nand I know your moves now | tease: Everything you did\nadds up to… | before: Your AI aura is | seen: things seen | kinds: kinds of work | bill: Your receipt | thanks: Thank you for stopping by | billIntro: I added up your year\nReceipt? | race: Who took the lead | raceIntro: Everything you worked on\nis at the starting line | ends: Then and now | endsLine: You came a long way | endsIntro: Remember the first things\nof this year? | words: The words you\nkeep using | unit: times | wordsIntro: Some words\njust kept coming back | gacha: Things you\nreally asked | gachaIntro: Some of your questions\nI still think about | climb: The one you\nkept coming back to | climbLine: things your AI saw | climbIntro: There is one thing\nyou never let go of | title: {name}’s AI aura | mine: My AI aura | start: Tap to start | go: Tap to go on | crank: Turn it | turn: Turn it and see | open: Slide along the line to open the pack | tilt: Drag to tilt | stats: tap for more | again: Again | keep: Save picture | video: Video | hold: Hold the picture to save it | close: Close
+cover: {name}'s year with AI | coverYou: Your year with AI | level: things I remember you doing | levelIntro: What did we do this year?\nLet me think back | note: Only what your AI could see | shift: Where you went | shiftIntro: Each part of the year\ntook you somewhere else | built: What you did | builtIntro: It was never just talk\nYou got to work, too | taste: Your style | tasteIntro: What you like and don't\nYou have a way of your own | yes: Yes | no: No | habits: Moves I noticed | habitsIntro: I've been watching\nand I know your moves now | tease: Everything you did\nadds up to… | before: Your AI aura is | seen: things seen | kinds: kinds of work | byMonth: {n} things by month | bill: Your receipt | thanks: Thank you for stopping by | billIntro: I added up your year\nReceipt? | race: Who took the lead | raceIntro: Everything you worked on\nis at the starting line | ends: Then and now | endsLine: You came a long way | endsIntro: Remember the first things\nof this year? | words: The words you\nkeep using | unit: times | wordsIntro: Some words\njust kept coming back | gacha: Things you\nreally asked | gachaIntro: Some of your questions\nI still think about | climb: The one you\nkept coming back to | climbLine: things your AI saw | climbIntro: There is one thing\nyou never let go of | title: {name}’s AI aura | mine: My AI aura | start: Tap to start | go: Tap to go on | crank: Turn it | turn: Turn it and see | open: Slide along the line to open the pack | tilt: Drag to tilt | stats: tap for more | again: Again | keep: Save picture | video: Video | hold: If Save does nothing, hold the picture instead | close: Close
 
 ```html
 <!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -46,7 +46,7 @@ AURA = {
  lang: "", /* the code of my language, like en th ja es */
  year: "2026",
  name: "", /* my name, the person using you, never the name of an AI. Leave empty if you don't know it */
- list: [], /* one line for each thing you really saw, 60 at most, like "kind short title". The kind stays in English */
+ list: [], /* one line for each thing you really saw, 60 at most, like "kind short title". The kind stays in English. Add @ and the number of the month at the end when you can see the date of that chat, like "code login page @3". Leave it off when you can't, never guess it */
  shift: [], /* 2-4 parts of the year, only when you know the real months, like ["kind", "Jan – Mar", "what I did, 35 letters at most"] */
  built: [], /* 4 or 6 things I made or got done, like ["kind", "name, 16 letters at most", "what it is, 18 letters at most"] */
  yes: [], no: [], /* 2-3 things I said I like and 2-3 I said I don't, 18 letters at most each */
@@ -58,7 +58,7 @@ AURA = {
  say: {} /* leave empty for Thai and English */
 }
 </script>
-<script src="https://cdn.jsdelivr.net/gh/Rednoselittledog/my-aura@87d6116/web/aura.js" onerror="document.body.textContent='This page could not load. Check your connection and open it again'"></script>
+<script src="https://cdn.jsdelivr.net/gh/Rednoselittledog/my-aura@57a7871/web/aura.js" onerror="document.body.textContent='This page could not load. Check your connection and open it again'"></script>
 ```
 
 When you know my language and what to put in, go ahead
@@ -182,7 +182,7 @@ code apps, sites, tools | design pictures, logos, layouts | story scripts, clips
 
 Words on the page. Skip this part if my language is Thai or English
 Translate all of these into say, like {yes: "...", no: "..."}. Keep them about as short as they are, and keep {name} and \n. Add the ten kinds too, one short word each, like code: "..."
-cover: {name}'s year with AI | coverYou: Your year with AI | level: things I remember you doing | levelIntro: What did we do this year?\nLet me think back | note: Only what your AI could see | shift: Where you went | shiftIntro: Each part of the year\ntook you somewhere else | built: What you did | builtIntro: It was never just talk\nYou got to work, too | taste: Your style | tasteIntro: What you like and don't\nYou have a way of your own | yes: Yes | no: No | habits: Moves I noticed | habitsIntro: I've been watching\nand I know your moves now | tease: Everything you did\nadds up to… | before: Your AI aura is | seen: things seen | kinds: kinds of work | bill: Your receipt | thanks: Thank you for stopping by | billIntro: I added up your year\nReceipt? | race: Who took the lead | raceIntro: Everything you worked on\nis at the starting line | ends: Then and now | endsLine: You came a long way | endsIntro: Remember the first things\nof this year? | words: The words you\nkeep using | unit: times | wordsIntro: Some words\njust kept coming back | gacha: Things you\nreally asked | gachaIntro: Some of your questions\nI still think about | climb: The one you\nkept coming back to | climbLine: things your AI saw | climbIntro: There is one thing\nyou never let go of | title: {name}’s AI aura | mine: My AI aura | start: Tap to start | go: Tap to go on | crank: Turn it | turn: Turn it and see | open: Slide along the line to open the pack | tilt: Drag to tilt | stats: tap for more | again: Again | keep: Save picture | video: Video | hold: Hold the picture to save it | close: Close
+cover: {name}'s year with AI | coverYou: Your year with AI | level: things I remember you doing | levelIntro: What did we do this year?\nLet me think back | note: Only what your AI could see | shift: Where you went | shiftIntro: Each part of the year\ntook you somewhere else | built: What you did | builtIntro: It was never just talk\nYou got to work, too | taste: Your style | tasteIntro: What you like and don't\nYou have a way of your own | yes: Yes | no: No | habits: Moves I noticed | habitsIntro: I've been watching\nand I know your moves now | tease: Everything you did\nadds up to… | before: Your AI aura is | seen: things seen | kinds: kinds of work | byMonth: {n} things by month | bill: Your receipt | thanks: Thank you for stopping by | billIntro: I added up your year\nReceipt? | race: Who took the lead | raceIntro: Everything you worked on\nis at the starting line | ends: Then and now | endsLine: You came a long way | endsIntro: Remember the first things\nof this year? | words: The words you\nkeep using | unit: times | wordsIntro: Some words\njust kept coming back | gacha: Things you\nreally asked | gachaIntro: Some of your questions\nI still think about | climb: The one you\nkept coming back to | climbLine: things your AI saw | climbIntro: There is one thing\nyou never let go of | title: {name}’s AI aura | mine: My AI aura | start: Tap to start | go: Tap to go on | crank: Turn it | turn: Turn it and see | open: Slide along the line to open the pack | tilt: Drag to tilt | stats: tap for more | again: Again | keep: Save picture | video: Video | hold: If Save does nothing, hold the picture instead | close: Close
 
 ```html
 <!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -192,7 +192,7 @@ AURA = {
  lang: "", /* the code of my language, like en th ja es */
  year: "2026",
  name: "", /* my name, the person using you, never the name of an AI. Leave empty if you don't know it */
- list: [], /* one line for each thing you really saw, 60 at most, like "kind short title". The kind stays in English */
+ list: [], /* one line for each thing you really saw, 60 at most, like "kind short title". The kind stays in English. Add @ and the number of the month at the end when you can see the date of that chat, like "code login page @3". Leave it off when you can't, never guess it */
  shift: [], /* 2-4 parts of the year, only when you know the real months, like ["kind", "Jan – Mar", "what I did, 35 letters at most"] */
  built: [], /* 4 or 6 things I made or got done, like ["kind", "name, 16 letters at most", "what it is, 18 letters at most"] */
  yes: [], no: [], /* 2-3 things I said I like and 2-3 I said I don't, 18 letters at most each */
@@ -204,7 +204,7 @@ AURA = {
  say: {} /* leave empty for Thai and English */
 }
 </script>
-<script src="https://cdn.jsdelivr.net/gh/Rednoselittledog/my-aura@87d6116/web/aura.js" onerror="document.body.textContent='This page could not load. Check your connection and open it again'"></script>
+<script src="https://cdn.jsdelivr.net/gh/Rednoselittledog/my-aura@57a7871/web/aura.js" onerror="document.body.textContent='This page could not load. Check your connection and open it again'"></script>
 ```
 
 When you know my language and what to put in, go ahead
