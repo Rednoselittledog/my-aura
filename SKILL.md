@@ -14,7 +14,7 @@ You write one JSON file, `build.py` turns it into one HTML page. Work in the per
 - You need to download files, run Python 3.11 or newer and save files for the person. If you can't, say so now, in one sentence, and tell them what can: a coding agent on their computer, such as Claude Code, Codex, Gemini CLI or Antigravity. Don't draw an imitation instead.
 - If you can run Python but not download, as in a chat app with its own sandbox, ask them to attach the ZIP of this folder (**Code**, then **Download ZIP**) and their export, and hand back the finished page as a file.
 - If you are reading this on the web, get the whole folder first: `git clone --depth 1 https://github.com/Rednoselittledog/my-aura`, or without git unpack `https://github.com/Rednoselittledog/my-aura/archive/refs/heads/main.zip`. Work inside that folder.
-- The year is the one they name. If they say "this year", take it from today's date; in January, ask whether they mean the year that just ended.
+- The year is the one they name. If they say "this year", take it from today's date; in January, take the year that just ended.
 
 ## 1. Collect
 
@@ -41,7 +41,7 @@ Wait for the yes. Before it, open nothing and call no tool that returns chats, n
 python3 titles.py 2026 claude-code codex gemini-cli path/to/export.zip --first-line
 ```
 
-Give an export by the full path that `--find` printed, never a whole folder or `*.zip`. The script writes `data/titles.tsv` (date, place, title), prints the months and the first and last date of each place. Helper sessions are skipped. From a chat tool, write the same three columns yourself.
+Give an export by the full path that `--find` printed, never a whole folder or `*.zip`. The script writes `data/titles.tsv` (date, place, title), prints the months and the first and last date of each place. Helper sessions are skipped. From a chat tool, write the same three columns yourself, tabs between them, the date as YYYY-MM-DD.
 
 **Know how much of the year you have.** Claude Code and Gemini CLI keep about 30 days by default. If no place covers the year, name the real span on the `cover` line and don't call it a whole year. If one place covers it and another is short, it is still a year.
 
@@ -54,7 +54,7 @@ Give an export by the full path that `--find` printed, never a whole folder or `
 Then sort:
 
 - Give every line one kind, and keep your list in `data/`.
-- Titles and dates are enough. Don't open a chat, and don't use what a tool shows you of its text.
+- Titles and dates are enough. Don't open a chat, and don't use what a tool shows you of its text, except the first line of a chat with no title or one called "New chat".
 - One chat counts as one job, a follow-up chat too. Give it one kind, by what it was for. Between two kinds, take the one that says what they got out of it: to know a thing once is `ask`, to be able to do it is `learn`.
 
 | kind | what it was for |
@@ -72,17 +72,17 @@ Then sort:
 
 **Leave out completely:** health, money, job hunting, relationships, immigration, clients, and what is about other people. When in doubt, leave it out: nobody checks before the page is made.
 
-**Every number is counted from titles and dates, or told by the person.** Never estimate one to fill a page. If the titles don't support a page, skip it: three good pages are better than a guessed fourth. A title that says nothing goes to "could not sort", not to a guess.
+**Every number is counted from titles and dates, or told by the person.** Never estimate one to fill a page. If the titles don't support a page, skip it: two good pages are better than a guessed third. A title that says nothing goes to "could not sort", not to a guess.
 
 ## 2. Choose the pages
 
-Always first `cover`; always last `tease`, `aura`, `summary`, in that order. In between choose 3 to 6 that suit this person, from what the titles show. A page with less than the smallest amount below is not shown. They are a stock to pick from, not a list to complete.
+Always first `cover`; always last `tease`, `aura`, `summary`, in that order. In between choose up to 6 that suit this person, from what the titles show. A page with less than the smallest amount below is not shown. They are a stock to pick from, not a list to complete.
 
 | page | shows | good when |
 |---|---|---|
 | `level` | the count, split into kinds | it is bigger than they would guess |
 | `shift` | 2 to 4 dated phases | they moved from one thing to another |
-| `built` | 4 or 6 things with a name that comes back in the titles. If you can't see that they are finished, call the page "What you worked on" and write the months or the number of chats under each, never "done" | they forget how much is finished |
+| `built` | 4 or 6 things with a name that comes back in the titles. If you can't see that they are finished, call the page "สิ่งที่คุณลงมือทำ" (What you worked on), change its `intro` too, and write the months or the number of chats under each, never "done" | they forget how much is finished |
 | `series` | 1 to 4 sets, 6 to 20 parts in all | they finished something long |
 | `taste` | 2 or 3 likes and as many dislikes, from their own corrections or what you already know of them. Titles alone rarely tell: then skip it | they design or edit |
 | `habits` | 2 or 3 things that come back in the titles, with how often or when as the line under each | the same work comes back in the titles |
@@ -90,7 +90,7 @@ Always first `cover`; always last `tease`, `aura`, `summary`, in that order. In 
 - `intro` on a page adds a short teasing line before it. Use `\n` to break it.
 - Put lively pages (`cover`, `level`, `tease`) between quiet ones.
 - In `habits`, describe acts, never character. In every `intro`, tease, but claim nothing you didn't count.
-- In `shift`, the kind of a phase is the one that stands out there against the rest of the year. If none does, leave the page out.
+- In `shift`, the kind of a phase is the one whose share there is clearly above its share of the year, half as much again or more, with at least 5 chats. If fewer than two phases have one, leave the page out.
 
 ## 3. Write `data/me.json`
 
@@ -118,8 +118,8 @@ python3 build.py data/me.json out/index.html
 
 Look at it yourself, at phone size (about 411 x 750), if you can open a browser. A tap on the right half goes on, the pack opens with a slide along its dashed line. Check on every page that no text is cut or covered, the card too. Then hand it over in a few lines and nothing more:
 
-- where the page is, with the full path or as a file, and that they slide along the line to open the pack
+- the page: on their computer the full path; in a chat app the file itself, or a private page in the app if it makes those, because a path is no use there. Tell them to tap to go on and slide along the line to open the pack
 - which months it covers, how many chats it counts, how many you left out as private and how many you couldn't sort; if months are missing, that an export would fill them
-- that they can tell you what to change once they have opened it
+- that they can tell you what to change once they have opened it, and, if you couldn't look at the page yourself, that you haven't
 
 Say nothing about the class, not even that you have seen it. Never upload or post the page for them.
