@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+<title>My Aura</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self' 'unsafe-inline';img-src 'self' data: blob:;font-src 'self' data:;media-src blob: data:;connect-src 'self';base-uri 'none';form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2B3BFF">
+<meta name="description" content="ปีนี้คุณใช้ AI จนได้การ์ดใบไหน · Your year with AI, in one card">
+<meta property="og:title" content="My Aura"><meta property="og:description" content="ปีนี้คุณใช้ AI จนได้การ์ดใบไหน">
+<meta property="og:image" content="https://raw.githubusercontent.com/Rednoselittledog/my-aura/main/docs/social.png">
+<link rel="icon" href="art/pack.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="fonts/title.woff2" crossorigin>
+<style>
+@font-face{font-family:G;src:url(fonts/title.woff2) format("woff2");font-display:block}
+@font-face{font-family:P;font-weight:400;src:url(fonts/pridi-latin-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:P;font-weight:400;src:url(fonts/pridi-thai-400.woff2) format("woff2");unicode-range:U+0E01-0E5B;font-display:swap}
+@font-face{font-family:P;font-weight:600;src:url(fonts/pridi-latin-600.woff2) format("woff2");font-display:swap}
+@font-face{font-family:P;font-weight:600;src:url(fonts/pridi-thai-600.woff2) format("woff2");unicode-range:U+0E01-0E5B;font-display:swap}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#2B3BFF;color:#fff;font:400 18px/1.45 P,"Noto Serif Thai",serif;overflow:hidden;-webkit-text-size-adjust:100%}
+#home{position:relative;height:100%;min-height:440px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;text-align:center}
+header{position:relative;z-index:1;padding:calc(env(safe-area-inset-top) + 3.2vh) 16px 0}
+h1{font:900 clamp(60px,min(23.5vw,13vh),132px)/.86 G,serif;color:#D6FF3D}
+header p{font-weight:600;font-size:clamp(20px,min(6.3vw,3.4vh),32px);line-height:1.35;margin-top:.5em}
+#scene{position:relative;min-height:0}
+#crowd{position:absolute;inset:auto 0 -2px;height:min(94%,390px);background:url(art/crowd.svg) 50% 100%/auto 100% repeat-x}
+#pack{position:absolute;left:50%;bottom:-6%;height:min(98%,355px);translate:-50% 0;transform-origin:50% 100%}
+#panel{position:relative;z-index:1;background:#0A1045;padding:14px 20px calc(env(safe-area-inset-bottom) + 14px)}
+#panel>*{max-width:420px;margin-inline:auto}
+button{font:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.go{display:flex;align-items:center;justify-content:center;gap:.55em;width:100%;height:clamp(52px,8vh,64px);border-radius:16px;font-weight:600;font-size:clamp(23px,3.2vh,27px);background:#2B3BFF;color:#fff}
+.go.now{background:#D6FF3D;color:#0A1045}
+.go:active{transform:scale(.985)}
+:is(button,a,textarea):focus-visible{outline:3px solid #fff;outline-offset:3px}
+#how{font-size:clamp(18px,2.4vh,20px);line-height:1.4;padding:8px 0;min-height:2.6em;display:grid;place-items:center}
+#small{font-size:15px;line-height:1.5;color:#C3C9FF;margin-top:10px}
+a{color:#fff;text-underline-offset:.2em}
+#sheet{position:fixed;inset:0;z-index:9;background:#0A1045;padding:calc(env(safe-area-inset-top) + 24px) 20px calc(env(safe-area-inset-bottom) + 20px);display:grid;place-items:center}
+#sheet>div{width:100%;max-width:460px;display:grid;gap:14px;text-align:center}
+#say{white-space:pre-line;text-wrap:balance;font-weight:600;font-size:22px;line-height:1.4}
+textarea{width:100%;height:min(34vh,260px);border:0;border-radius:16px;padding:16px;background:#fff;color:#0A1045;font:400 16px/1.5 system-ui,sans-serif;resize:none}
+textarea::placeholder{color:#5A629B}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){#pack.open{animation:open .5s ease-in-out infinite}@keyframes open{25%{transform:rotate(-2.4deg)}75%{transform:rotate(2.4deg)}}}
+html[lang=en] :is(header p,.go){font-size:clamp(19px,min(5.4vw,3vh),28px)}html[lang=en] #how{font-size:clamp(16px,2.1vh,18px)}html[lang=en] #small{font-size:14px}
+</style></head><body>
+<main id="home">
+<header><h1>My Aura</h1><p id="line">ปีนี้คุณใช้ AI จนได้การ์ดใบไหน</p></header>
+<div id="scene" aria-hidden="true"><div id="crowd"></div><img id="pack" src="art/pack.svg" alt="" decoding="async"></div>
+<div id="panel">
+<button class="go now" id="copy">1. ก๊อปพรอมต์</button>
+<p id="how" aria-live="polite">ส่งให้ AI ที่คุณใช้ แล้วก๊อปคำตอบมา</p>
+<button class="go" id="paste">2. วางคำตอบ</button>
+<p id="small"><span id="keep">คำตอบไม่ออกจากเครื่องคุณ</span> · <a id="terms" href="terms.html">ข้อกำหนด</a> · <a id="lang" href="#en" lang="en">English</a></p>
+</div>
+<div id="sheet" hidden><div><p id="say" aria-live="assertive"></p><textarea id="box" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea><button class="go" id="shut"></button></div></div>
+</main>
+<script src="read.js"></script><script src="home.js"></script>
+</body></html>

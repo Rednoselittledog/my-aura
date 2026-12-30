@@ -1,0 +1,96 @@
+(()=>{
+const $=i=>document.getElementById(i);
+const PROMPT={
+th:`ค้นแชทเก่าของฉันในปี 2026 ว่าฉันใช้ AI ทำอะไรบ้าง ค้นหลายรอบด้วยคำต่าง ๆ และใช้ความจำที่มีเกี่ยวกับฉันด้วย หาให้ได้มากที่สุด
+
+แล้วตอบเป็น JSON ก้อนเดียวในกล่องโค้ดตามแบบนี้ ฉันจะก๊อปไปวางในเว็บ My Aura เอง ไม่ต้องเขียนเว็บ ไม่ต้องสร้างไฟล์ และไม่ต้องพิมพ์อะไรนอกกล่อง
+
+{"lang":"","name":"","list":[],"shift":[],"built":[],"yes":[],"no":[],"habits":[],"words":[],"again":"","odd":[],"first":[],"last":[]}
+
+กฎ
+- ใส่เฉพาะเรื่องที่เห็นจริง ห้ามเดา ช่องไหนไม่มีหรือได้ไม่ถึงจำนวนที่บอก ให้เว้นว่างแบบเดิม
+- ถ้าเห็นไม่ถึง 3 เรื่อง พิมพ์แค่บรรทัดเดียวว่า "พิมพ์มา 2-3 อย่างที่ปีนี้ใช้ AI ทำ" พอฉันตอบแล้วให้ทำเลย ถามได้ครั้งเดียว
+- เรื่องสุขภาพใส่ได้แค่คำกว้าง ๆ ใน list เช่น "ask ถามเรื่องสุขภาพ" ไม่เกิน 3 บรรทัด ไม่ใส่เดือน ห้ามมีชื่อโรค ยา อาการ ผลตรวจ หรืออวัยวะ ถ้าเป็นวิชาเรียนหรืองานวิจัยใส่ชื่อได้ตามปกติ
+- ไม่ใส่เรื่องเงิน ความรัก การหางาน งานลูกค้า การทำร้ายตัวเอง การกินผิดปกติ การถูกทำร้าย การย้ายประเทศ และเรื่องของคนอื่น ไม่ต้องบอกว่าไม่ได้ใส่อะไร
+
+แต่ละช่อง
+lang: รหัสภาษาที่ฉันพิมพ์คุยบ่อยที่สุด เช่น th en และเขียนทุกช่องเป็นภาษานั้น
+name: ชื่อฉัน ไม่ใช่ชื่อ AI
+list: ทุกเรื่องที่เห็น บรรทัดละเรื่อง ไม่เกิน 60 เขียนแบบ "code หน้าล็อกอิน @3" คือ ชนิด ชื่อสั้น ๆ @เลขเดือน ไม่รู้เดือนไม่ต้องใส่ @
+ชนิดเลือกจากคำอังกฤษ 10 คำนี้ตามว่าทำไปเพื่ออะไร: code เว็บ แอป เครื่องมือ | design รูป โลโก้ | story บท คลิป นิยาย | content โพสต์ การตลาด | game เกม | ask ถามหาคำตอบ | study วิจัย ข้อมูล | system วางแผน จดโน้ต | learn เรียน ฝึก | write เอกสาร แปล
+shift: 2-4 ช่วงของปี ใส่เมื่อรู้เดือนจริง แบบ ["ชนิด","ม.ค. - มี.ค.","ทำอะไร ไม่เกิน 35 ตัว"]
+built: 4 หรือ 6 งานที่ฉันลงมือทำ แบบ ["ชนิด","ชื่อ ไม่เกิน 16 ตัว","คืออะไร ไม่เกิน 18 ตัว"]
+yes, no: 2-3 อย่างที่ฉันเคยบอกว่าชอบ และไม่ชอบ ไม่เกิน 18 ตัว
+habits: 2-3 นิสัยที่เห็นจริง แบบ ["again","ชื่อ ไม่เกิน 18 ตัว","เห็นจากอะไร ไม่เกิน 35 ตัว"] คำแรกคือ again แก้จนพอใจ, lock มีกฎตายตัว, rest พักแล้วกลับมา
+words: 5-8 คำที่ซ้ำใน list ตั้งแต่ 2 บรรทัด สะกดเหมือนใน list
+again: คำเดียวที่ซ้ำใน list ตั้งแต่ 3 บรรทัด
+odd: 2-5 คำถามแปลกหรือน่ารักที่ฉันถามจริง แบบ ["คำถาม ไม่เกิน 40 ตัว","มี.ค."]
+first, last: เรื่องแรกและเรื่องล่าสุดที่รู้เดือนจริง ต้องคนละเรื่อง แบบ ["ม.ค.","เรื่องอะไร ไม่เกิน 30 ตัว"]
+
+#my-aura`,
+en:`Search my past chats from 2026. What did I use AI for? Search several times with different words, use your memory of me too, and find as much as you can.
+
+Then answer with one JSON object in a code box, in the shape below. I will paste it into the My Aura site myself, so don't build a page, don't make a file and don't type anything outside the box.
+
+{"lang":"","name":"","list":[],"shift":[],"built":[],"yes":[],"no":[],"habits":[],"words":[],"again":"","odd":[],"first":[],"last":[]}
+
+Rules
+- Put in only what you really saw. Never guess. Leave a field empty, as it is, when you have nothing for it or fewer than it asks for.
+- If you see fewer than 3 things, say only this one line: "Type 2 or 3 things you used AI for this year." When I answer, make it. Ask only once.
+- Health goes in only as broad words in list, like "ask health questions": 3 lines at most, no month, and no condition, medicine, symptom, test result or body part. A course or research project keeps its title.
+- Leave out money, relationships, job hunting, work for clients, self-harm, eating disorders, abuse, immigration, and anything about other people. Don't say that you left anything out.
+
+Fields
+lang: the code of the language I type in most, like en or th. Write every field in that language.
+name: my name, not the name of an AI
+list: everything you saw, one line each, 60 at most, like "code login page @3": kind, short title, @number of the month. No @ when you don't know the month.
+Pick the kind from these ten words by what the thing was for: code apps, sites, tools | design pictures, logos | story scripts, clips, fiction | content posts, marketing | game games | ask looking for an answer | study research, data | system planning, notes | learn lessons, practice | write documents, translation
+shift: 2-4 parts of the year, only when you know the months, like ["kind","Jan - Mar","what I did, 35 letters at most"]
+built: 4 or 6 things I worked on, like ["kind","name, 16 letters at most","what it is, 18 letters at most"]
+yes, no: 2-3 things I said I like, and that I don't, 18 letters at most
+habits: 2-3 habits you really saw, like ["again","name, 18 letters at most","how you saw it, 35 letters at most"]. The first word is again (redo it until it is right), lock (fixed rules) or rest (leave it and come back).
+words: 5-8 words that come up in 2 or more lines of list, spelled as they are there
+again: the one word that comes up in 3 or more lines of list
+odd: 2-5 strange or cute things I really asked, like ["the question, 40 letters at most","Mar"]
+first, last: the first and the latest thing whose month you know, two different ones, like ["Jan","what it was, 30 letters at most"]
+
+#my-aura`};
+const WORDS={
+th:{line:'ปีนี้คุณใช้ AI จนได้การ์ดใบไหน',copy:'1. ก๊อปพรอมต์',copied:'ก๊อปแล้ว',how:'ส่งให้ AI ที่คุณใช้ แล้วก๊อปคำตอบมา',paste:'2. วางคำตอบ',keep:'คำตอบไม่ออกจากเครื่องคุณ',terms:'ข้อกำหนด',lang:'English',to:'en',shut:'กลับ',
+ box:'แตะค้างในช่องนี้ แล้วกดวาง',here:'วางคำตอบของ AI ในช่องนี้',empty:'ยังไม่ได้ก๊อปคำตอบมา',none:'อ่านไม่ออก\nก๊อปคำตอบของ AI มาใหม่ทั้งกล่อง',prompt:'นี่คือพรอมต์ ส่งให้ AI ก่อน\nแล้วก๊อปคำตอบมาวาง',bare:'AI ยังไม่เห็นเรื่องของคุณ\nพิมพ์บอกมัน 2-3 อย่าง แล้วขอคำตอบใหม่',self:'ก๊อปเองได้จากช่องนี้',fail:'เปิดไม่ได้ เช็กเน็ตแล้วกดอีกครั้ง'},
+en:{line:'Your year with AI, in one card',copy:'1. Copy the prompt',copied:'Copied',how:'Send it to your AI, copy its answer',paste:'2. Paste the answer',keep:'Your answer stays on your device',terms:'Terms',lang:'ไทย',to:'th',shut:'Back',
+ box:'Press and hold here, then paste',here:'Paste your AI’s answer here',empty:'You haven’t copied an answer yet',none:'I can’t read that. Copy the whole box from your AI again',prompt:'That is the prompt. Send it to your AI, then paste its answer',bare:'Your AI saw nothing yet. Tell it 2 or 3 things, then ask again',self:'Copy it from this box',fail:'It didn’t open. Check your connection and press again'}};
+// one more for a total: "open", or the number of a card. Nothing else is ever sent, and the page doesn't care whether it arrives
+const count=what=>{try{fetch('api/count',{method:'POST',body:what,keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{})}catch{}};
+let L,W;
+const thai=()=>navigator.languages?.some(x=>/^th/i.test(x))||/Bangkok/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'');
+const words=()=>{const h=location.hash.slice(1);L=h==='th'||h==='en'?h:thai()?'th':'en';W=WORDS[L];document.documentElement.lang=L;for(const k of['line','copy','how','paste','keep','terms','lang','shut'])$(k).textContent=W[k];$('lang').lang=W.to;$('lang').href='#'+W.to;$('terms').href='terms.html#'+L;$('box').placeholder=W.box};
+words();addEventListener('hashchange',words);
+const step=n=>{$('copy').classList.toggle('now',n===1);$('paste').classList.toggle('now',n===2)};
+const sheet=(say,text)=>{$('say').textContent=say;$('box').value=text||'';$('box').readOnly=!!text;$('sheet').hidden=false;$('box').focus();if(text)$('box').select()};
+$('shut').onclick=()=>{$('sheet').hidden=true};
+$('copy').onclick=async()=>{
+  const t=PROMPT[L];let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch{ // older browsers and pages inside other apps
+    const a=document.createElement('textarea');a.value=t;a.readOnly=true;a.style.cssText='position:fixed;left:0;top:0;opacity:0;font-size:16px';document.body.append(a);a.select();a.setSelectionRange(0,t.length);try{ok=document.execCommand('copy')}catch{}a.remove()}
+  if(!ok)return sheet(W.self,t);
+  $('copy').textContent=W.copied;step(2);early()};
+// the big parts are fetched while the person is away with their AI
+let soon;const early=()=>{if(soon)return;soon=document.createElement('link');soon.rel='prefetch';soon.as='script';soon.href='web/aura.js';document.head.append(soon)};
+let busy=false;
+const take=text=>{
+  if(busy)return true;const r=READ(text);if(!r.data)return r.why;
+  busy=true;$('sheet').hidden=true;$('box').value='';$('pack').classList.add('open');$('panel').inert=true;
+  window.AURA=r.data;
+  let id=7;for(const c of JSON.stringify(r.data))id=(id*31+c.charCodeAt(0))>>>0;
+  // called by web/aura.js when the recap is on the screen. The same recap opened again in this tab is not counted twice
+  window.AURA_OPENED=n=>{const was=history.state?.seen||[];if(!was.includes(id))count(String(n));const now={home:1,seen:[...was,id].slice(-20)};history.replaceState(now,'');history.pushState(now,'');addEventListener('popstate',()=>location.reload())};
+  const s=document.createElement('script');s.src='web/aura.js';s.onerror=()=>{s.remove();busy=false;$('pack').classList.remove('open');$('panel').inert=false;$('how').textContent=W.fail;step(2)};
+  setTimeout(()=>document.head.append(s),200);return true};
+$('paste').onclick=async()=>{
+  let t=null;try{t=await navigator.clipboard.readText()}catch{}
+  if(t===null)return sheet(W.here);
+  const r=take(t);if(r!==true)sheet(W[r])};
+$('box').addEventListener('input',()=>{if($('box').readOnly)return;const t=$('box').value;if(!t.trim())return;const r=take(t);if(r!==true){$('say').textContent=W[r]}});
+if(!history.state?.home){count('open');history.replaceState({...history.state,home:1},'')}
+})();

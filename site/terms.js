@@ -1,0 +1,1 @@
+const show=()=>{const l=location.hash==='#en'?'en':'th';document.documentElement.lang=l;document.title=l==='en'?'My Aura · Terms and privacy':'My Aura · ข้อกำหนดและความเป็นส่วนตัว';document.getElementById('home').href='./#'+l;scrollTo(0,0)};show();addEventListener('hashchange',show);
