@@ -1,0 +1,6 @@
+# your own year stays on your machine
+data/*
+!data/sample.*.json
+out/
+__pycache__/
+.DS_Store

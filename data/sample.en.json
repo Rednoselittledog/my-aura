@@ -1,0 +1,298 @@
+{
+ "lang": "en",
+ "music": "",
+ "name": "Robin",
+ "year": "2026",
+ "per": 5,
+ "work": [
+  {
+   "type": "code",
+   "count": 118
+  },
+  {
+   "type": "learn",
+   "count": 57
+  },
+  {
+   "type": "ask",
+   "count": 49
+  },
+  {
+   "type": "system",
+   "count": 33
+  },
+  {
+   "type": "design",
+   "count": 21
+  },
+  {
+   "type": "write",
+   "count": 14
+  },
+  {
+   "type": "game",
+   "count": 8
+  }
+ ],
+ "pages": [
+  {
+   "page": "cover",
+   "line": "Robin and AI, one year"
+  },
+  {
+   "page": "level",
+   "line": "jobs you did with AI this year",
+   "note": "one little one is about 5 jobs",
+   "intro": "You two talked\nquite a lot this year"
+  },
+  {
+   "page": "shift",
+   "title": "Where you went",
+   "note": "what stood out in each part of the year",
+   "intro": "Your mind travelled\nall year long",
+   "phases": [
+    {
+     "type": "learn",
+     "when": "Jan – Mar",
+     "text": "first steps\nin Rust"
+    },
+    {
+     "type": "code",
+     "when": "Apr – Jul",
+     "text": "a map app\nfor bike rides"
+    },
+    {
+     "type": "system",
+     "when": "Aug – Oct",
+     "text": "one home for\nall your notes"
+    },
+    {
+     "type": "code",
+     "when": "Nov – Dec",
+     "text": "rebuilt the map,\ntwice as quick"
+    }
+   ]
+  },
+  {
+   "page": "built",
+   "title": "What you made",
+   "note": "for days when the spark is low",
+   "intro": "Not just talk.\nThings got finished",
+   "things": [
+    {
+     "type": "code",
+     "icon": "layers",
+     "name": "Slow Roads",
+     "text": "map app, live"
+    },
+    {
+     "type": "code",
+     "icon": "doc",
+     "name": "Tidy Logs",
+     "text": "tiny tool"
+    },
+    {
+     "type": "system",
+     "icon": "calendar",
+     "name": "Week Board",
+     "text": "plans the week"
+    },
+    {
+     "type": "design",
+     "icon": "brush",
+     "name": "Road icons",
+     "text": "24 drawn"
+    }
+   ]
+  },
+  {
+   "page": "taste",
+   "title": "Your style",
+   "yesWord": "Yes",
+   "noWord": "No",
+   "intro": "You know what\nyou like by now",
+   "yes": [
+    "Fast before fancy",
+    "Big quiet maps",
+    "Plain words"
+   ],
+   "no": [
+    "Pop-ups",
+    "Tiny grey text",
+    "Clever names"
+   ]
+  },
+  {
+   "page": "habits",
+   "title": "Moves I noticed",
+   "intro": "I watched a while.\nYou have signature moves",
+   "things": [
+    {
+     "icon": "again",
+     "name": "Again, better",
+     "text": "rebuilt the map\nfrom an empty file"
+    },
+    {
+     "icon": "lock",
+     "name": "One slip, one rule",
+     "text": "one lost file,\nthen daily copies"
+    },
+    {
+     "icon": "rest",
+     "name": "Knows when to rest",
+     "text": "left the game alone\nuntil next year"
+    }
+   ]
+  },
+  {
+   "page": "tease",
+   "line": "Everything you did\nadds up to…"
+  },
+  {
+   "page": "aura",
+   "before": "Your aura is"
+  },
+  {
+   "page": "summary",
+   "months": [
+    21,
+    17,
+    24,
+    29,
+    31,
+    26,
+    30,
+    19,
+    22,
+    18,
+    34,
+    29
+   ],
+   "monthsTitle": "Jobs each month",
+   "facts": [
+    {
+     "value": 300,
+     "label": "jobs this year"
+    },
+    {
+     "value": "Nov",
+     "label": "busiest month"
+    },
+    {
+     "value": 2,
+     "label": "apps finished"
+    }
+   ],
+   "note": ""
+  }
+ ],
+ "words": {
+  "start": "Tap to start",
+  "open": "Slide along the line to open the pack",
+  "tilt": "Drag to tilt",
+  "stats": "tap for more",
+  "second": "Second class",
+  "sample": "sample data",
+  "again": "Again",
+  "keep": "Save picture",
+  "hold": "Hold the picture to save it",
+  "saved": "Saved",
+  "close": "Close",
+  "soundOn": "Sound on",
+  "soundOff": "Sound off",
+  "next": "Next page",
+  "prev": "Page before",
+  "ofyear": "of the year",
+  "months": [
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May",
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep",
+   "Oct",
+   "Nov",
+   "Dec"
+  ],
+  "under": "<1%",
+  "make": "Make your own",
+  "share": "Share this page",
+  "send": "Share",
+  "save": "Save",
+  "video": "Video",
+  "filming": "Making the video. Keep this page open, {n} s left",
+  "filmed": "The video is ready",
+  "nofilm": "This browser cannot make the video yet. Try a recent Chrome or Safari"
+ },
+ "types": {
+  "code": [
+   "Runesmith",
+   "Code",
+   "Code",
+   "Hammers code with AI into things\nthat really work"
+  ],
+  "design": [
+   "Dreamweaver",
+   "Design",
+   "Design",
+   "Weaves pictures, logos\nand looks with AI"
+  ],
+  "story": [
+   "Summoning Poet",
+   "Stories",
+   "Stories",
+   "Writes tales with AI and calls\nthe characters out to play"
+  ],
+  "content": [
+   "Town Crier",
+   "Content",
+   "Content",
+   "Thinks up posts with AI\nand lets the world know"
+  ],
+  "game": [
+   "Dungeon Maker",
+   "Games",
+   "Games",
+   "Builds games and new rules\nwith AI for people to play"
+  ],
+  "ask": [
+   "Oracle Seeker",
+   "Answers",
+   "Answers",
+   "Asks AI until everything\nis clear"
+  ],
+  "study": [
+   "Alchemist",
+   "Research",
+   "Research",
+   "Tests, measures and finds out\nwhat is true with AI"
+  ],
+  "system": [
+   "Guild Master",
+   "Order",
+   "Order",
+   "Puts work and knowledge\nin their place with AI"
+  ],
+  "learn": [
+   "Apprentice Mage",
+   "Learning",
+   "Learning",
+   "Has AI for a teacher and\npractises until it clicks"
+  ],
+  "write": [
+   "Royal Scribe",
+   "Writing",
+   "Writing",
+   "Writes papers and translates\nwith AI"
+  ]
+ },
+ "credit": {
+  "page": "ติดบัฟ AI ขึ้นแรงค์ S+",
+  "by": "made by แอดปลานิล",
+  "link": ""
+ },
+ "make": ""
+}
