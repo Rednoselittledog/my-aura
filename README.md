@@ -13,20 +13,23 @@
 Make My Aura for me from the code below. It is a recap of my 2026 with AI.
 
 Language
-Use the language I write next to this text. If I didn't write one, don't guess it. Ask me one question first, "Which language do you want your recap in?", and wait for my answer.
+Use the language I write next to this text. If I didn't write one, don't guess it. Ask me one question first, "Which language do you want your recap in?", and wait for my answer. If point 4 below applies too, put both in one message.
 
 How to give it to me
-- If you are Gemini: build it as a web app in Canvas and open it so I can tap through it.
-- If you are ChatGPT: type all the code into your answer as one html code block, and I will press Preview myself. Do not create a file, do not create a Site, do not answer with a link or a card.
+- If you are Gemini: build it as a web app in Canvas and open it so I can tap through it. Under it, add one short line in my language: if the page didn't open, choose Canvas in the message box and ask you to open the page there.
+- If you are ChatGPT: type all the code into your answer as one html code block, and I will press Preview myself. Do not create a file, do not create a Site, do not answer with a link or a card. Right after the code block, add one short line in my language: press Preview on the code block, allow the connection only if it asks, and if there is no Preview button on the phone, open this chat on a computer.
 - If you are Claude: skip the rest of this text. Read SKILL.md in https://github.com/Rednoselittledog/my-aura and make my recap of this year the way it says, in my language.
 
 How to fill it in
 1. Use your memory and search my past chats, as far as you can see them, to find what I used AI for this year. Find as many things as you can.
 2. Put in only what you really saw. Never make anything up or guess. Leave a field as [] when you have nothing for it.
 3. Leave out health, money, relationships, job hunting, work for clients, and anything about other people.
-4. If you can see fewer than 5 things, don't make it yet. Answer in two or three short lines, in my language: you can't see my old chats, I can type a few things I used AI for this year in any words, or I can turn on the setting and paste this again in a new chat. The setting is Settings > Personal Intelligence > Memory in Gemini (with Keep Activity on), and Settings > Personalization > Memory > Reference chat history in ChatGPT. If you also need to ask about the language, ask in the same message. Then make it from whatever I type, one line in list for each thing, even if it is only two or three. Don't ask me anything more.
+4. If you can see fewer than 5 things, don't make it yet. Answer in my language, in three short lines at most: that you can't see my old chats, where I turn that on in your app (then I paste this again in a new chat), and that the easy way is to just type a few things I used AI for this year, in any words. Give only the steps of the app you are:
+   - Gemini: Settings > Personal Intelligence > Memory, with Keep Activity on, in a personal Google account
+   - ChatGPT: Settings > Personalization > Memory > Reference chat history
+   Then make it from whatever I type, one line in list for each thing, even if it is only two or three. Don't ask me anything more.
 5. Fill in only the values in AURA, in my language. Copy every other character as it is.
-6. Don't sum it up or tell me the result. I will open it and see for myself.
+6. Don't sum it up or tell me the result. I will open it and see for myself. The one line on how to open it is all you add.
 
 Kinds. Choose by what the thing was for
 code apps, sites, tools | design pictures, logos, layouts | story scripts, clips, fiction | content posts, marketing | game games | ask looking for an answer | study research, data | system planning, notes, order | learn lessons, practice | write documents, translation
@@ -60,7 +63,7 @@ AURA = {
 
 When you know my language and what to put in, go ahead
 - Gemini: open this web app in Canvas.
-- ChatGPT: answer with one html code block that holds the whole code in this chat, not a file, a link or a card.
+- ChatGPT: answer with one html code block that holds the whole code in this chat, not a file, a link or a card. Then the one line on Preview.
 ````
 
 </details>
@@ -82,7 +85,7 @@ When you know my language and what to put in, go ahead
 - **ถ้า AI บอกว่ามองไม่เห็นแชทเก่า** พิมพ์บอกมันว่าปีนี้ใช้ AI ทำอะไรบ้าง สองสามอย่างก็พอ หรือเปิดการตั้งค่านี้ แล้ววางใหม่ในแชทใหม่ Gemini: Settings > Personal Intelligence > Memory (ต้องเปิด Keep Activity และใช้บัญชี Google ส่วนตัว) ChatGPT: Settings > Personalization > Memory > Reference chat history
 - **ภาษา** ไทยกับอังกฤษมีครบ ภาษาอื่น AI จะแปลให้ ส่วนชื่ออาชีพบนการ์ดจะเป็นภาษาอังกฤษ ถ้าลืมพิมพ์ภาษา มันจะถามเอง
 
-ผมลองแล้ว เปิดได้ทั้ง ChatGPT และ Gemini ถ้าของคุณไม่ขึ้น แจ้งใน [Issues](https://github.com/Rednoselittledog/my-aura/issues) ได้เลย
+รุ่นก่อนหน้านี้ผมลองแล้ว เปิดได้ทั้ง ChatGPT และ Gemini รุ่นนี้เพิ่งแก้ข้อความเพิ่ม ถ้าของคุณไม่ขึ้น แจ้งใน [Issues](https://github.com/Rednoselittledog/my-aura/issues) ได้เลย
 
 ## <img src="docs/heads/inside.svg" width="420" alt="ข้างในมีอะไรบ้าง">
 
@@ -156,20 +159,23 @@ My Aura turns your year with AI into a story you tap through. At the end you tea
 Make My Aura for me from the code below. It is a recap of my 2026 with AI.
 
 Language
-Use the language I write next to this text. If I didn't write one, don't guess it. Ask me one question first, "Which language do you want your recap in?", and wait for my answer.
+Use the language I write next to this text. If I didn't write one, don't guess it. Ask me one question first, "Which language do you want your recap in?", and wait for my answer. If point 4 below applies too, put both in one message.
 
 How to give it to me
-- If you are Gemini: build it as a web app in Canvas and open it so I can tap through it.
-- If you are ChatGPT: type all the code into your answer as one html code block, and I will press Preview myself. Do not create a file, do not create a Site, do not answer with a link or a card.
+- If you are Gemini: build it as a web app in Canvas and open it so I can tap through it. Under it, add one short line in my language: if the page didn't open, choose Canvas in the message box and ask you to open the page there.
+- If you are ChatGPT: type all the code into your answer as one html code block, and I will press Preview myself. Do not create a file, do not create a Site, do not answer with a link or a card. Right after the code block, add one short line in my language: press Preview on the code block, allow the connection only if it asks, and if there is no Preview button on the phone, open this chat on a computer.
 - If you are Claude: skip the rest of this text. Read SKILL.md in https://github.com/Rednoselittledog/my-aura and make my recap of this year the way it says, in my language.
 
 How to fill it in
 1. Use your memory and search my past chats, as far as you can see them, to find what I used AI for this year. Find as many things as you can.
 2. Put in only what you really saw. Never make anything up or guess. Leave a field as [] when you have nothing for it.
 3. Leave out health, money, relationships, job hunting, work for clients, and anything about other people.
-4. If you can see fewer than 5 things, don't make it yet. Answer in two or three short lines, in my language: you can't see my old chats, I can type a few things I used AI for this year in any words, or I can turn on the setting and paste this again in a new chat. The setting is Settings > Personal Intelligence > Memory in Gemini (with Keep Activity on), and Settings > Personalization > Memory > Reference chat history in ChatGPT. If you also need to ask about the language, ask in the same message. Then make it from whatever I type, one line in list for each thing, even if it is only two or three. Don't ask me anything more.
+4. If you can see fewer than 5 things, don't make it yet. Answer in my language, in three short lines at most: that you can't see my old chats, where I turn that on in your app (then I paste this again in a new chat), and that the easy way is to just type a few things I used AI for this year, in any words. Give only the steps of the app you are:
+   - Gemini: Settings > Personal Intelligence > Memory, with Keep Activity on, in a personal Google account
+   - ChatGPT: Settings > Personalization > Memory > Reference chat history
+   Then make it from whatever I type, one line in list for each thing, even if it is only two or three. Don't ask me anything more.
 5. Fill in only the values in AURA, in my language. Copy every other character as it is.
-6. Don't sum it up or tell me the result. I will open it and see for myself.
+6. Don't sum it up or tell me the result. I will open it and see for myself. The one line on how to open it is all you add.
 
 Kinds. Choose by what the thing was for
 code apps, sites, tools | design pictures, logos, layouts | story scripts, clips, fiction | content posts, marketing | game games | ask looking for an answer | study research, data | system planning, notes, order | learn lessons, practice | write documents, translation
@@ -203,7 +209,7 @@ AURA = {
 
 When you know my language and what to put in, go ahead
 - Gemini: open this web app in Canvas.
-- ChatGPT: answer with one html code block that holds the whole code in this chat, not a file, a link or a card.
+- ChatGPT: answer with one html code block that holds the whole code in this chat, not a file, a link or a card. Then the one line on Preview.
 ````
 
 </details>
@@ -225,7 +231,7 @@ When you know my language and what to put in, go ahead
 - **If the AI says it can't see your old chats,** type what you used AI for this year, two or three things are enough. Or turn on this setting and paste the prompt again in a new chat. Gemini: Settings > Personal Intelligence > Memory (with Keep Activity on, in a personal Google account). ChatGPT: Settings > Personalization > Memory > Reference chat history.
 - **Languages:** Thai and English are complete. For any other language your AI translates the page, and the class names on the cards stay in English. If you forget to type a language, it asks.
 
-I tried it and it opened in both ChatGPT and Gemini. If yours doesn't open, please tell me in [Issues](https://github.com/Rednoselittledog/my-aura/issues).
+I tried the version before this one and it opened in both ChatGPT and Gemini. I have just changed some of its words. If yours doesn't open, please tell me in [Issues](https://github.com/Rednoselittledog/my-aura/issues).
 
 ## <img src="docs/heads/en-inside.svg" width="420" alt="What is inside">
 
