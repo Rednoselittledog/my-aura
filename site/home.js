@@ -90,7 +90,7 @@ const own=data=>{
   const w=$('who');w.textContent=W.mine(n);$('my').style.display='none';w.hidden=false;
   const room=$('slot').clientWidth,fit=()=>room/w.scrollWidth;let k=fit();
   if(k<.5&&n.includes(' ')){w.textContent=W.mine(n.split(' ')[0]);k=fit()}
-  if(k<.36){w.textContent=[...n].slice(0,18).join('')+'…';k=fit()}
+  if(k<.3){w.textContent=[...n].slice(0,18).join('')+'…';k=fit()}
   if(k<1)w.style.fontSize=parseFloat(getComputedStyle(w).fontSize)*k*.97+'px';
   $('pack').classList.add('mine');$('how').textContent=W.ready(w.textContent===W.mine(n)?n:n.split(' ')[0])};
 // Back, the house on every page and a reload all work through this tab's own history: the first page is one step in it, the recap the next.

@@ -19,9 +19,9 @@ def art(my=False):
         o+=f'<path transform="translate(500 1130) scale({k}) translate(-100 -138)" d="{DROP}" fill="{c}"/>'
     for x,y,r,c in((120,700,44,'#FFD23D'),(885,730,56,CREAM),(910,1400,44,'#FFD23D'),(90,1330,54,CREAM),(140,240,30,CREAM),(870,220,38,'#FFD23D'),(175,1540,28,'#FFD23D'),(840,1575,30,CREAM)): o+=spark(x,y,r,c)
     o+=f'<g transform="translate(500 1135) scale(1.9) translate(-100 -118)">{amark(ORANGE)}</g>'
-    o+=run('Aura',500,615,258,CREAM,9,rot=(-4,3,-4,4))
-    o+=run('2026',500,1625,96,CREAM,7)
-    if my:o+=run('My',500,372,200,CREAM,10,rot=(-5,5))
+    o+=run('Aura',500,632,228,CREAM,8,rot=(-4,3,-4,4))
+    o+=run('2026',500,1606,96,CREAM,7)
+    if my:o+=run('My',500,410,228,CREAM,10,rot=(-5,5))
     return o
 if __name__=='__main__':
     for n,m in(('art',0),('artmy',1)):open(n+'.html','w').write(f'<body style="margin:0"><svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}">{art(m)}</svg>')

@@ -1,4 +1,4 @@
-<p align="center"><a href="https://my-aura-one.vercel.app"><img src="docs/banner.svg" width="100%" alt="My Aura รีแคปทั้งปีของคุณกับ AI โดยเพจ ติดบัฟ AI ขึ้นแรงค์ S+ และแอดปลานิล"></a></p>
+<p align="center"><a href="https://my-aura-one.vercel.app"><img src="docs/banner.webp" width="100%" alt="My Aura รีแคปทั้งปีของคุณกับ AI โดยเพจ ติดบัฟ AI ขึ้นแรงค์ S+ และแอดปลานิล"></a></p>
 
 <h3 align="center"><a href="https://my-aura-one.vercel.app">เปิดเว็บ my-aura-one.vercel.app</a></h3>
 

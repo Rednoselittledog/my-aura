@@ -62,6 +62,7 @@ section{position:absolute;inset:0;padding:max(calc(54*var(--p)),calc(env(safe-ar
 section.on,section.leave{visibility:visible}
 section>*{position:relative}
 .push{margin-top:auto}
+h1 .logo{display:block;width:calc(80*var(--u));height:auto;margin:auto}h1 b:has(.logo){display:block}
 h1{font-weight:600;font-size:calc(18*var(--u));line-height:1.15;color:#7455D0}
 h2{font-weight:600;font-size:calc(8.8*var(--u));line-height:1.32;white-space:pre-line}
 .num{font-weight:600;font-size:calc(47*var(--u));line-height:.95;letter-spacing:-.03em}
@@ -242,7 +243,9 @@ b{font-weight:600;display:inline-block}
 <button class="nav" id="prev"></button><button class="nav" id="next"></button><button class="btn" id="make" hidden></button><div id="acts" hidden><button class="btn" id="again"></button><button class="btn" id="keep"></button><button class="btn" id="clip"></button><p id="fan" hidden><span></span><a class="btn" target="_blank" rel="noopener"></a></p></div><button id="home" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 11.5L12 5l7.5 6.5M7 10.5V19h10v-8.5"/></svg></button><button id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4.5M7.8 8.4L12 4.2l4.2 4.2M5.5 12.5v6.2h13v-6.2"/></svg></button><button id="sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="box" d="M4 9.2h3.4L12.2 5v14l-4.8-4.2H4z"/><path class="on" d="M15.4 9a4.2 4.2 0 0 1 0 6M17.9 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="cut" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><div id="shot" hidden><div id="view"></div><p aria-live="polite"></p><div class="row"><button class="btn" id="send"></button><button class="btn" id="save"></button><button class="btn" id="full"></button><button class="btn" id="close"></button></div></div><div id="bars"></div></div></main>
 <script>
 {
-const LOOK=/*card*/@@card@@,LOGO='data:image/webp;base64,@@by@@';
+const LOOK=/*card*/@@card@@,LOGO='data:image/webp;base64,@@by@@',
+  // the site's own name, with the letters in any colour, and the foil pack
+  MARK=c=>'data:image/svg+xml,'+encodeURIComponent('@@logo@@'.replaceAll('LET',c)),picOf=s=>{const i=new Image();i.crossOrigin='anonymous';i.src=s;return i},NAMED=picOf(MARK('#FFF6E3')),PACK=picOf('@@pack@@');
 const $=i=>document.getElementById(i),D=JSON.parse($('data').textContent),W={...(D.lang==='th'?{title:'ออร่าการใช้ AI ของ{name}',mine:'ออร่าการใช้ AI ของฉัน',go:'แตะไปต่อ',total:'รวมทั้งหมด',crank:'หมุนเลย',turn:'หมุนดูสิ ได้เรื่องไหน',calls:['ฟ้าใส งานเบา ๆ','มีเมฆนิดหน่อย','ฝนงานโปรย','พายุงานเข้า']}:{title:'{name}’s AI aura',mine:'My AI aura',go:'Tap to go on',total:'Total',crank:'Turn it',turn:'Turn it and see',calls:['Clear skies','A few clouds','Raining jobs','A storm of jobs']}),...D.words},stage=$('stage'),cv=$('c'),TAU=Math.PI*2,SC={};
 let g=cv.getContext('2d');
 // Thai keeps a space between its own letters and any other letters or digits, and round a name that isn't Thai. Every word of the page passes here, so whoever wrote it need not think of it
@@ -523,22 +526,19 @@ let cut=0,cutDir=1,openT=0,quick=0,intro=false;
 const READY=3.7,SHOWN=2.3; // seconds: when the pack can be opened; when the card has turned to its front
 // everyone who did the work, a dozen of them, big shares more often
 const RING=(()=>{const q=[],n=12;rank.forEach(x=>{for(let i=0;i<Math.max(1,Math.round(x.count/total*(n-rank.length+4)));i++)q.push(x.type)});return q.slice(0,n).map((k,i)=>[rnd(i+31),k]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])})();
+const PH=1054/605,SEAL=.062,NAMEY=.17; // the pack's height for its width, how much of it is the top seal, where the name stands
 SC.tease={mid:()=>[wx,wy],
  // the wisp leads the ring and is the last one to jump in
  w(t){t+=quick;if(openT)return null;const c=this.cam(t),d=lim((t-2.72)/.45);if(t<.2)return{x:B/2,y:H*.36,r:U*8};if(d>=1)return null;const a=t*1.15-1.2+Math.pow(Math.max(0,t-1.5),2)*1.5,e=smooth(d);return{x:c.x+Math.cos(a)*U*33*(1-e),y:lerp(H*.345+Math.sin(a)*U*4,c.y,d*d)-Math.sin(d*Math.PI)*U*8,r:U*8*(1-.6*d),wow:d>0?1:0,lookY:.8,stick:d>0}},
 enter(){cut=0;openT=0;quick=0},
  // the camera starts far away and ends right in front of the pack
  cam(t){const z=smooth((t-2.35)/1.05);return{x:B/2,w:lerp(U*36,Math.min(U*92,B*.93),z),y:lerp(H*.4,H*.42,z),z}},
- body(x,y,w,t,open){const h=w*1.62,s=w/2;g.save();g.translate(x,y);
-   if(open>0){g.fillStyle='#5B3AA6';g.beginPath();g.ellipse(0,s*.1,s*.86,s*.13*open,0,0,TAU);g.fill()}
-   g.save();g.beginPath();g.moveTo(-w,s*(open>0?.1:-.02));if(open>0){g.lineTo(-s,s*.1);g.quadraticCurveTo(0,s*(.1+.27*open),s,s*.1)}g.lineTo(w,s*(open>0?.1:-.02));g.lineTo(w,h*1.4);g.lineTo(-w,h*1.4);g.clip();poly(LILAC,[-s,-s*.1,s,-s*.1,s*1.03,h*.5,s,h,-s,h,-s*1.03,h*.5]);g.fillStyle='#B79CF5';g.fillRect(-s*.98,-s*.1,w*.05,h+s*.1);g.fillStyle='#8568D6';g.fillRect(s*.82,-s*.1,w*.08,h+s*.1);g.restore();
-   const cy=w*.86,R=w*.36;wavy(0,cy,R*1.24,16,.05,t*.4,'#8568D6');wavy(0,cy,R*1.13,14,.05,-t*.5,'#FFD27A');
-   // the round window: those who jumped in run round and round inside
-   g.save();g.beginPath();g.arc(0,cy,R*.985,0,TAU);g.clip();disc(0,cy,R,'#FF9A8E');wavy(0,cy,R*.84,12,.05,t*.6,'#FFC9D8');wavy(0,cy,R*.55,10,.06,-t*.7,'#FFF6E3');
-   const n=RING.length;for(let i=0;i<n;i++){const q=spring((t-this.dive(i)-.3)*1.2);if(q<=0)continue;const a=i/n*TAU+t*.75,hop=Math.abs(Math.sin(t*5+i*1.7));pal(Math.cos(a)*R*(.74+hop*.05),cy+Math.sin(a)*R*(.74+hop*.05),R*.165*q,RING[i],a+Math.PI/2+Math.sin(t*5+i)*.1,{shut:blink(t,i),sq:(.5-hop)*.14,look:.8})}
-   {const q=spring((t-3.2)*1.1),b=Math.abs(Math.sin(t*3.2));if(q>0&&open<.3)me(0,cy+R*.08-b*R*.07,R*.36*q,{shut:blink(t,42),sq:(.45-b)*.08,look:Math.sin(t)*.6},t)}
-   g.restore();
-   g.fillStyle='#FFF6E3';g.textAlign='center';g.textBaseline='middle';g.font=`600 ${w*.14}px M,sans-serif`;g.fillText('My Aura',0,w*.295);g.restore()},
+ // a foil pack: the picture without its top seal, which lies on its own and flies off when it is torn. The owner's name is printed where "My" was
+ body(x,y,w,t,open){const s=w/2,h=w*PH,c=h*SEAL;g.save();g.translate(x,y);
+   if(open>0){g.fillStyle='#1E0E63';g.beginPath();g.ellipse(0,s*.1,s*.9,s*.13*open,0,0,TAU);g.fill()}
+   g.beginPath();g.moveTo(-w,s*(open>0?.1:-.02));if(open>0){g.lineTo(-s,s*.1);g.quadraticCurveTo(0,s*(.1+.27*open),s,s*.1)}g.lineTo(w,s*(open>0?.1:-.02));g.lineTo(w,h*1.4);g.lineTo(-w,h*1.4);g.clip();
+   if(PACK.naturalWidth)g.drawImage(PACK,-s,-c,w,h);else{g.fillStyle='#4A18D8';g.fillRect(-s,-c,w,h)}
+   const n=D.owner??D.name,o=n?(D.lang==='en'?n+'’s':n):'My';let z=h*.112;g.fillStyle='#FFF7E8';g.textAlign='center';g.textBaseline='middle';g.font=`600 ${z}px M,sans-serif`;z*=Math.min(1,w*.78/g.measureText(o).width);g.font=`600 ${z}px M,sans-serif`;g.translate(0,h*NAMEY-c);g.rotate(-.05);g.fillText(o,0,0);g.restore()},
  dive:i=>2.02+i*.055,
  // the ring: back half behind the pack, front half before it, then up and in through the top
  ring(t,c,front){const n=RING.length,sp=t*1.15+Math.pow(Math.max(0,t-1.5),2)*1.5,all=RING.map((k,i)=>{const s=spring((t-.35-i*.055)*.95),d=lim((t-this.dive(i))/.42),a=i/n*TAU+sp,e=smooth(d),R=U*42*(1-e),z=Math.sin(a);
@@ -554,7 +554,7 @@ enter(){cut=0;openT=0;quick=0},
   this.body(x,y,w,t,o<0?1-lim(seal):o>.1?1:0);
   if(o<0&&t<3)this.ring(t,{...c,y},true);
   // the strip on top closes the pack, and flies off when it is torn
-  if(seal>0&&up>0){g.save();const f=Math.max(0,o);g.translate(x+f*B*1.25*cutDir,y-fall-(1-seal)*U*30-f*H*.6+f*f*H*.3);g.rotate(f*2.6*cutDir);{g.fillStyle=SUN;g.beginPath();g.moveTo(-w/2,w*.02);for(let i=0;i<=16;i++)g.lineTo(-w/2+w*i/16,-w*.15+(i%2?w*.022:0));g.lineTo(w/2,w*.02);g.fill();g.fillStyle=SUND;for(let i=0;i<14;i++)g.fillRect(-w/2+w*(i+.3)/14,-w*.1,w*.028,w*.075)}if(o<0){g.fillStyle=CREAM;for(let i=0;i<18;i++)g.fillRect(-w/2+w*(i+.2)/18,w*.022,w*.03,U*.9)}g.restore()}
+  if(seal>0&&up>0){g.save();const f=Math.max(0,o);g.translate(x+f*B*1.25*cutDir,y-fall-(1-seal)*U*30-f*H*.6+f*f*H*.3);g.rotate(f*2.6*cutDir);if(PACK.naturalWidth){const k=SEAL+.004,q=PACK.naturalHeight;g.drawImage(PACK,0,0,PACK.naturalWidth,q*k,-w/2,-w*PH*SEAL,w,w*PH*k)}if(o<0){g.fillStyle=CREAM;for(let i=0;i<18;i++)g.fillRect(-w/2+w*(i+.2)/18,w*.022,w*.03,U*.9)}g.restore()}
   if(o<0&&t>READY){const c2=((t-READY)/1.5)%1.25;if(cut===0&&c2<1){const k=x-w/2+w*c2;g.fillStyle='#fff';g.beginPath();g.ellipse(k,y,U*8,U*1,0,0,TAU);g.fill();g.beginPath();g.ellipse(k,y,U*1.1,U*4.5,0,0,TAU);g.fill()}}
   if(o<0&&cut>0){const a=cutDir>0?-w/2:w/2,l=w*cut*cutDir,x1=Math.min(x+a,x+a+l),W2=Math.abs(l);g.fillStyle=A.a[2];g.fillRect(x1,y-U*2,W2,U*4);g.fillStyle='#fff';g.fillRect(x1,y-U*.9,W2,U*1.8);g.save();g.translate(x+a+l,y);for(let i=0;i<7;i++){const q=(t*2.2+i/7)%1;g.fillStyle=[CREAM,A.a[2],A.hot][i%3];const b=-Math.PI/2+(rnd(i)-.5)*2.6;g.fillRect(Math.cos(b)*q*U*22,Math.sin(b)*q*U*22+q*q*U*12,U*1.8*(1-q),U*1.8*(1-q))}g.rotate(t*3);g.fillStyle='#fff';g.beginPath();for(let i=0;i<8;i++){const r=i%2?U*1.8:U*7;g.lineTo(Math.cos(i/8*TAU)*r,Math.sin(i/8*TAU)*r)}g.fill();g.restore()}},
  draw(t){this.paint(t+quick,-1);const u=t+quick,c=this.cam(u);
@@ -621,7 +621,7 @@ const title=(s,c='')=>`<h2 class="${c}" aria-label="${esc(s.replace(/\n/g,' '))}
 const fg=c=>({'#FFC02E':INK,'#FFB4CC':INK}[c]||CREAM);
 const HTML={
  beat:p=>`<div class="bubble">${esc(p.line)}</div>`,
- cover:p=>`<h1 class="push" aria-label="My Aura">${seg('My Aura')}</h1><p class="mid late" style="--d:.9s">${esc(p.line)}</p><span class="pill">${esc(W.go)}</span>`,
+ cover:p=>`<h1 class="push" aria-label="My Aura"><b style="--i:0"><img class="logo" alt="" src="${MARK('#7455D0')}"></b></h1><p class="mid late" style="--d:.9s">${esc(p.line)}</p><span class="pill">${esc(W.go)}</span>`,
  level:p=>`<div class="num" id="n"${fmt(total).length>3?' style="font-size:calc(22*var(--u))"':""}>0</div><p class="mid late" style="--d:.3s">${esc(p.line)}</p><ul class="legend">${rank.map((x,i)=>`<li class="late" style="--d:${.7+i*.13}s"><canvas width="96" height="96" data-icon="" data-k="${x.type}"></canvas><span>${esc(T(x.type)[2])}</span><strong>${pc(x.type)}</strong></li>`).join('')}</ul><p class="small late" style="--d:2.2s">${esc(p.note)}</p>`,
  shift:p=>`${title(p.title)}<p class="small late" style="--d:.3s">${esc(p.note)}</p>${p.phases.map((x,i)=>`<div class="stop late" style="--d:${.4+i*LEG}s"><span>${esc(x.when)}</span><strong style="color:${TYPE[x.type].a[4]}">${esc(T(x.type)[2])}</strong><p>${esc(x.text)}</p></div>`).join('')}`,
  built:p=>`${title(p.title)}<p class="small late" style="--d:.3s">${esc(p.note)}</p><div class="grid${p.things.length<4?' one':''}">${p.things.map((x,i)=>`<div class="tile" style="--g:${TYPE[x.type].a[1]};--t:${TYPE[x.type].deep};--d:${.55+i*.14}s"><canvas width="160" height="160" data-icon="${esc(x.icon||'')}" data-k="${x.type}"></canvas><strong>${esc(x.name)}</strong><span>${esc(x.text)}</span></div>`).join('')}</div>`,
@@ -654,7 +654,7 @@ function backface(){const c=stage.querySelector('[data-back]');if(!c)return;cons
  for(let i=0;i<18;i++){const a=i/18*TAU;g.fillStyle='rgba(255,255,255,.12)';g.beginPath();g.moveTo(w/2,h/2);g.lineTo(w/2+Math.cos(a-.08)*h,h/2+Math.sin(a-.08)*h);g.lineTo(w/2+Math.cos(a+.08)*h,h/2+Math.sin(a+.08)*h);g.fill()}
  [[.47,16,'#FFD87C'],[.425,16,'#6A4CC0'],[.33,12,'#FFC2D3'],[.25,10,'#FFF6E3']].forEach(([k,n,q])=>wavy(w/2,h/2,w*k,n,.05,0,q));const u0=U;g.save();g.translate(w/2,h/2+w*.02);me(0,w*.01,w*.15,{},0);g.restore();
  for(const [x,y,k] of[[.12,.075,'ask'],[.88,.075,'story'],[.12,.925,'game'],[.88,.925,'code']]){spr('star',w*x,h*y,w*.06,x+y)}
- g.fillStyle='#FFF6E3';g.textAlign='center';g.textBaseline='middle';g.font=`600 ${w*.105}px M,sans-serif`;g.fillText('My Aura',w/2,h*.155);U=u0;g=o}
+ g.fillStyle='#FFF6E3';g.textAlign='center';g.textBaseline='middle';if(NAMED.naturalWidth){const q=w*.6;g.drawImage(NAMED,(w-q)/2,h*.085,q,q*236/862)}U=u0;g=o}
 
 @@picturejs@@
 @@filmjs@@
@@ -706,7 +706,7 @@ const begin=s=>{
  // the last page asks to follow the page. It is a part of the screen only: the saved picture and the film draw their own
  if(url&&W.fan){const f=$('fan'),a=f.lastElementChild;f.hidden=false;f.firstElementChild.textContent=W.fan;a.textContent=W.follow;a.ariaLabel=W.follow+' · Facebook · '+C.page;a.href=url}}else $('by').hidden=true;
  // the site gives a way back to its first page
- const home=window.AURA_HOME;if(home){$('home').hidden=false;$('home').ariaLabel=W.home;$('home').onclick=home;$('by').classList.add('in')}$('make').hidden=!D.make;$('make').textContent=W.make;$('make').onclick=()=>open(D.make,'_blank','noopener');document.fonts.ready.then(()=>{backface();loadCard()});mini();
+ const home=window.AURA_HOME;if(home){$('home').hidden=false;$('home').ariaLabel=W.home;$('home').onclick=home;$('by').classList.add('in')}$('make').hidden=!D.make;$('make').textContent=W.make;$('make').onclick=()=>open(D.make,'_blank','noopener');Promise.all([document.fonts.ready,NAMED.decode().catch(()=>{})]).then(()=>{backface();loadCard()});mini();
  at=lim(s?.at|0,0,PG.length-1);SC[name()].enter?.();T0=now();size();mark();snd.paint();snd.prepare();if(!calm)setTimeout(hello,1300);new ResizeObserver(size).observe(stage);document.fonts?.ready.then(kick)};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({at}));hot?.ready?hot.ready(begin):begin(hot?.data);
 }

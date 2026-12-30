@@ -2,14 +2,14 @@
 <html lang="th"><head><meta charset="utf-8">
 <title>My Aura</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self' 'unsafe-inline';img-src 'self' data: blob:;font-src 'self' data:;media-src blob: data:;connect-src 'self';base-uri 'none';form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self' 'unsafe-inline';img-src 'self' data: blob:;font-src 'self' data:;media-src blob: data:;connect-src 'self';manifest-src 'self';base-uri 'none';form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#2B3BFF" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0A1045" media="(prefers-color-scheme:dark)">
 <meta name="description" content="ให้ AI สรุปทั้งปีของคุณ แล้วเปิดซองดูว่าได้การ์ดใบไหน · Your year with AI, in one card">
 <meta property="og:title" content="My Aura"><meta property="og:description" content="ให้ AI สรุปทั้งปีของคุณ แล้วเปิดซองดูว่าได้การ์ดใบไหน">
-<meta property="og:image" content="https://raw.githubusercontent.com/Rednoselittledog/my-aura/main/docs/social.png">
-<link rel="icon" href="art/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:url" content="https://my-aura-one.vercel.app/"><meta property="og:image" content="https://my-aura-one.vercel.app/art/social.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="art/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="art/touch.png"><link rel="manifest" href="app.webmanifest">
 <link rel="preload" as="image" href="art/pack.webp" fetchpriority="high">
 <style>
 @font-face{font-family:M;font-weight:400;src:url(fonts/mitr-latin-400.woff2) format("woff2");font-display:swap}
@@ -32,9 +32,9 @@ header p{font-weight:600;font-size:clamp(18px,min(5.3vw,2.75vh),28px);line-heigh
 #pack{position:absolute;left:50%;top:calc((100cqh - 14px)/2);height:var(--h);aspect-ratio:605/1054;translate:-50% -50%;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
 #pack>span,#pack>span>span{position:absolute;inset:0;display:block}
 #pack img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
-#slot{position:absolute;left:9%;right:9%;top:12.2%;height:10.6%;display:grid;place-items:center;color:#FFF7E8;font-weight:600;line-height:1;white-space:nowrap}
-#my{height:118%}
-#who{font-size:calc(var(--h)*.102);rotate:-3deg;translate:0 -3%}
+#slot{position:absolute;left:12%;right:12%;top:8.6%;height:15.4%;display:grid;place-items:center;color:#FFF7E8;font-weight:600;line-height:1;white-space:nowrap}
+#my{height:104%;translate:0 5%}
+#who{font-size:calc(var(--h)*.128);rotate:-3deg}
 #sheen{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask:url(art/pack.webp) 0 0/100% 100%;mask:url(art/pack.webp) 0 0/100% 100%}
 #sheen i{position:absolute;inset:-14% 0;width:44%;left:-70%;rotate:16deg;background:linear-gradient(90deg,#fff0,#ffffff1f 25%,#ffffff80 50%,#ffffff1f 75%,#fff0);opacity:0}
 #shade{position:absolute;left:50%;top:calc((100cqh - 14px)/2 + var(--h)/2 + 16px);width:calc(var(--h)*.44);height:12px;translate:-50% 0;border-radius:50%;background:var(--shade);opacity:.62}

@@ -71,7 +71,7 @@ def page():
     s = text(at('src', 'page.html'))
     for k in ('music', 'card', 'face', 'picture', 'film', 'live'):
         s = s.replace('@@%sjs@@' % k, text(at('src', 'js', k + '.js')).strip())
-    s = s.replace('@@by@@', b64(at('src', 'by.webp')))
+    s = s.replace('@@by@@', b64(at('src', 'by.webp'))).replace('@@logo@@', text(at('src', 'logo.svg')).strip())
     for f in glob.glob(at('src', 'fonts', '*.woff2')):
         s = s.replace('@@%s@@' % os.path.basename(f)[:-6], b64(f))
     return s
@@ -85,7 +85,7 @@ def main(src, out):
         d.setdefault('yard', max(1, 60 / max(w['count'] for w in d['work'])))
     # most jobs wins; on a tie the later "last" date, then the order above (the page uses the same rule)
     mine = sorted(d['work'], key=lambda w: (w['count'], w.get('last', ''), -KINDS.index(w['type'])))[-1]['type']
-    s = page().replace('@@card@@', look(mine))
+    s = page().replace('@@card@@', look(mine)).replace('@@pack@@', 'data:image/webp;base64,' + b64(at('site', 'art', 'pack.webp')))
     s = s.replace('<html lang="th">', '<html lang="%s">' % d['lang'])
     s = s.replace('@@data@@', json.dumps(d, ensure_ascii=False, indent=1).replace('<', '\\u003c'))
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
@@ -99,6 +99,7 @@ def web(tag):
     cut = lambda a, b: s[s.index(a) + len(a):s.index(b, s.index(a))]
     app = s[s.rindex('<script>') + 8:s.rindex('</script>')]
     app = app.replace('LOOK=/*card*/@@card@@,', '').replace("D=JSON.parse($('data').textContent),", '')
+    app = app.replace("'@@pack@@'", "BASE+'../art/pack.webp'")  # the same file the first page has already fetched
     assert '@@' not in app and 'LOGO=' in app
     words = {}
     for l in ('th', 'en'):
