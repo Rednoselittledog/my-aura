@@ -3,7 +3,7 @@
 
     python3 build.py data/sample.th.json docs/index.html
     python3 build.py --start th        copy the sample to data/me.json and show it without the class names
-    python3 build.py --web app1        write web/ for chat apps that show a small page (the tag it is served from)
+    python3 build.py --web main        write web/ for chat apps that show a small page (the branch or tag it falls back to)
 
 Only needs Python 3. The card is the drawn one of the kind with the most jobs.
 """
@@ -102,7 +102,7 @@ def web(tag):
     open(at('web', 'aura.js'), 'w', encoding='utf-8').write(out)
     for i, k in enumerate(KINDS):
         open(at('web', '%d.js' % (i + 1)), 'w', encoding='utf-8').write('AURA_CARD(%s)' % look(k))
-    print('web/: ready for the tag %s, aura.js is %d KB' % (tag, len(out.encode()) // 1024))
+    print('web/: ready, falls back to %s, aura.js is %d KB' % (tag, len(out.encode()) // 1024))
 
 
 def start(lang):
