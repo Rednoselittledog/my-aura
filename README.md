@@ -26,25 +26,36 @@
 
 ## วิธีทำของตัวเอง
 
-ต้องมี AI ที่อ่านไฟล์ในเครื่องได้ ผมใช้ Claude Code และต้องมี Python 3.11 ขึ้นไปในเครื่อง ไม่ต้องลงอะไรเพิ่ม
+เปิด AI ในโฟลเดอร์ว่าง แล้ววางข้อความนี้
 
-**1. โหลดโฟลเดอร์นี้** กด **Code** แล้ว **Download ZIP** จากนั้นแตกไฟล์
+```text
+อ่าน SKILL.md ใน https://github.com/Rednoselittledog/my-aura แล้วทำรีแคปปีนี้ให้หน่อย
+```
 
-**2. เตรียมประวัติแชททั้งปี** เลือกเฉพาะที่คุณใช้
+ต้องเป็น AI ที่อ่านไฟล์และรัน Python ในเครื่องได้ เช่น Claude Code, Codex, Gemini CLI หรือ Antigravity และเครื่องต้องมี Python 3.11 ขึ้นไป ไม่ต้องลงอะไรเพิ่ม
+
+**AI จะหาประวัติแชทให้เอง** โดยดูแค่ว่ามีที่ไหนบ้าง แล้วถามคุณก่อนเปิดอ่านทุกครั้ง
+
+- เครื่องมือค้นแชทเก่าของแอปที่คุณใช้ ถ้ามี
+- ประวัติของ Claude Code, Codex และ Gemini CLI ในเครื่อง
+- ไฟล์ประวัติแชทของ Claude หรือ ChatGPT ที่โหลดไว้ในโฟลเดอร์ Downloads
+
+จากนั้นมันจะถามชื่อกับเรื่องของปีนี้ ให้คุณตรวจจำนวนงานกับข้อความ แล้วบอกว่าไฟล์อยู่ที่ไหน ส่วนได้อาชีพอะไร ต้องฉีกซองดูเอง
+
+### ถ้าประวัติไม่ครบปี
+
+Claude Code กับ Gemini CLI ปกติเก็บไว้แค่ราว 30 วัน ถ้าอยากได้ทั้งปี ให้ขอไฟล์ประวัติแชทก่อน
 
 - **Claude:** เปิดในคอม ไปที่ Settings > Privacy แล้วกด Export data ลิงก์จะมาทางอีเมลและหมดอายุใน 24 ชั่วโมง
 - **ChatGPT:** ไปที่ Settings > Data controls แล้วกด Export data
-- **Claude Code:** ไม่ต้องโหลดอะไร แต่ปกติมันเก็บประวัติในเครื่องไว้แค่ 30 วัน
 
-**3. เปิด AI ในโฟลเดอร์นี้** ถ้าใช้ Claude Code ให้เปิด Terminal ในโฟลเดอร์ที่แตกไฟล์ไว้ แล้วพิมพ์ `claude` จากนั้นบอกมันว่า
+ถ้าไม่มีเลย ก็บอกตัวเลขกับเรื่องของปีนี้ให้ AI ฟังแทนได้
 
-```text
-อ่าน SKILL.md แล้วทำรีแคปปี 2026 ของฉัน ไฟล์ประวัติแชทอยู่ที่ <ที่อยู่ไฟล์ zip>
-```
+### ถ้า AI โหลดจากลิงก์ไม่ได้
 
-**4. ตรวจก่อนแชร์** AI จะถามชื่อกับเรื่องของปีนี้ก่อน แล้วให้ดูจำนวนงานกับข้อความที่เขียน แก้จนถูกแล้วเปิด `out/index.html`
+กด **Code** แล้ว **Download ZIP** แตกไฟล์ เปิด AI ในโฟลเดอร์นั้น แล้วบอกว่า "อ่าน SKILL.md แล้วทำรีแคปปีนี้ให้หน่อย"
 
-ถ้าไม่มีไฟล์ประวัติ ก็บอกตัวเลขกับเรื่องของปีนี้ให้ AI ฟังแทนได้ หรือคัดลอก `data/sample.th.json` เป็น `data/me.json` แก้เอง (ในไฟล์นี้จะเห็นชื่ออาชีพทั้งหมด ถ้าอยากลุ้นให้ AI ทำให้) แล้วสั่ง (ใน Windows คำสั่งอาจเป็น `python` หรือ `py`)
+ถ้าอยากทำเองโดยไม่ใช้ AI ให้คัดลอก `data/sample.th.json` เป็น `data/me.json` แล้วแก้ข้อความกับตัวเลข ในไฟล์นี้จะเห็นชื่ออาชีพทั้งหมด จากนั้นสั่ง (ใน Windows คำสั่งอาจเป็น `python` หรือ `py`)
 
 ```bash
 python3 build.py data/me.json out/index.html
@@ -52,9 +63,9 @@ python3 build.py data/me.json out/index.html
 
 ## เรื่องที่ควรรู้ก่อน
 
-- **ข้อมูลของคุณ:** `titles.py` ดึงแค่ชื่อแชทกับวันที่ และทำงานในเครื่อง แต่ AI ที่คุณใช้จะได้อ่านรายชื่อนั้นเพื่อแบ่งประเภท ไฟล์ใน `data/` ถูกกันไม่ให้ขึ้น GitHub ไว้แล้ว
-- **ที่ลองแล้ว:** ทำตั้งแต่ต้นจนจบด้วย Claude Code และเปิดในเบราว์เซอร์ขนาดจอมือถือ
-- **ที่ยังไม่ได้ลอง:** AI ตัวอื่น มือถือทุกรุ่น และไฟล์ประวัติที่โหลดมาจริงจาก Claude กับ ChatGPT ผมทดสอบด้วยไฟล์จำลองที่มีรูปแบบเดียวกัน ถ้าไฟล์ของคุณอ่านไม่ได้ แจ้งใน Issues ได้เลย
+- **ข้อมูลของคุณ:** `titles.py` ดึงแค่ชื่อแชทกับวันที่ ถ้าแชทไม่มีชื่อ AI อาจขออ่านบรรทัดแรกแทน และทำงานในเครื่อง แต่ AI ที่คุณใช้จะได้อ่านรายชื่อนั้นเพื่อแบ่งประเภท ไฟล์ใน `data/` ถูกกันไม่ให้ขึ้น GitHub ไว้แล้ว
+- **ที่ลองแล้ว:** ทำตั้งแต่ต้นจนจบด้วย Claude Code จากไฟล์จำลอง และเปิดในเบราว์เซอร์ขนาดจอมือถือ
+- **ที่ยังไม่ได้ลอง:** AI ตัวอื่น มือถือทุกรุ่น และประวัติจริงจากไฟล์ของ Claude, ChatGPT, Codex กับ Gemini CLI ผมทดสอบด้วยไฟล์จำลองที่มีรูปแบบเดียวกัน ส่วนประวัติของ Antigravity ยังอ่านไม่ได้ ถ้าไฟล์ของคุณอ่านไม่ได้ แจ้งใน Issues ได้เลย
 - **ภาษา:** มีตัวอย่างไทยกับอังกฤษ ภาษาอื่นให้ AI แปลได้ แต่ผมยังไม่ได้ลอง
 
 ## เครดิต
@@ -76,28 +87,33 @@ python3 build.py data/me.json out/index.html
 
 ### Make your own
 
-You need an AI that can read files on your computer (I use Claude Code) and Python 3.11 or newer. There is nothing else to install.
+Open your AI in an empty folder and paste this:
 
-1. **Download this folder:** press **Code**, then **Download ZIP**, and unzip it.
-2. **Get your year of chats**, only from what you use:
-   - **Claude:** on a computer, Settings > Privacy > Export data. The link comes by email and expires after 24 hours.
-   - **ChatGPT:** Settings > Data controls > Export data.
-   - **Claude Code:** nothing to download, but by default it keeps only 30 days of history.
-3. **Open your AI in this folder.** For Claude Code, open a terminal in the unzipped folder and type `claude`. Then tell it:
+```text
+Read SKILL.md in https://github.com/Rednoselittledog/my-aura and make my recap of this year
+```
 
-   ```text
-   Read SKILL.md and make my recap of 2026. My chat export is at <path of the zip>
-   ```
+It has to be an AI that can read files and run Python on your computer, such as Claude Code, Codex, Gemini CLI or Antigravity. You need Python 3.11 or newer and nothing else.
 
-4. **Check before you share.** It asks your name and a few things about your year, then shows you the counts and the words it wrote. When they are right, open `out/index.html`.
+**It finds your chat history by itself.** It only looks at which places exist, and asks you before it opens any of them:
 
-With no export, you can tell your AI the numbers and stories yourself, or copy `data/sample.en.json` to `data/me.json` (it shows the names of all ten classes, so let your AI do it if you want the surprise), change it, and run `python3 build.py data/me.json out/index.html` (on Windows the command may be `python` or `py`).
+- the past-chat search of the app you use, if it has one
+- the history that Claude Code, Codex and Gemini CLI keep on your computer
+- an export of Claude or ChatGPT in your Downloads folder
+
+Then it asks your name and a few things about your year, lets you check the counts and the words, and tells you where the file is. Which class you got is for you to find out when you tear the pack.
+
+**If the year isn't complete:** Claude Code and Gemini CLI keep only about 30 days by default. For a whole year, ask for your chat export first. Claude: on a computer, Settings > Privacy > Export data (the emailed link expires after 24 hours). ChatGPT: Settings > Data controls > Export data. With no history at all, you can tell your AI the numbers and stories yourself.
+
+**If your AI can't download from the link:** press **Code**, then **Download ZIP**, unzip it, open your AI in that folder and say "Read SKILL.md and make my recap of this year".
+
+To do it by hand, copy `data/sample.en.json` to `data/me.json` (it shows the names of all ten classes), change it, and run `python3 build.py data/me.json out/index.html` (on Windows the command may be `python` or `py`).
 
 ### Good to know
 
-- **Your data:** `titles.py` takes only chat titles and dates, on your computer. The AI you use then reads that list to sort it. Your files in `data/` are kept out of git.
-- **Tried:** from start to finish with Claude Code, and in phone-sized browser windows.
-- **Not tried:** other AIs, every phone, languages other than Thai and English, and a real export from Claude or ChatGPT. I tested with made-up files of the same shape. If yours can't be read, please open an issue.
+- **Your data:** `titles.py` takes only chat titles and dates, on your computer. For chats with no title, your AI may ask to read the first line. The AI you use then reads that list to sort it. Your files in `data/` are kept out of git.
+- **Tried:** from start to finish with Claude Code on made-up files, and in phone-sized browser windows.
+- **Not tried:** other AIs, every phone, languages other than Thai and English, and real history from an export, Codex or Gemini CLI. I tested with made-up files of the same shape. Antigravity's history can't be read yet. If yours can't be read, please open an issue.
 
 ### Credit
 

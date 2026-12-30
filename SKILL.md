@@ -1,6 +1,6 @@
 ---
 name: my-aura
-description: Makes a tap-through story recap of what one person did with their AI in a year, ending in a card of their class. Use when someone asks for a recap, wrapped, year in review or "My Aura" of their work with AI.
+description: Makes a tap-through story recap of what one person did with their AI in a year, ending in a card of their class. Use when someone asks for a recap, "รีแคป", wrapped, year in review or "My Aura" of their work with AI.
 ---
 
 # My Aura
@@ -9,18 +9,44 @@ You write one JSON file, `build.py` turns it into one HTML page. Work in the per
 
 **The class is a surprise.** Until they have torn the pack themselves, never tell the person which class or card they get, what the other classes are called, or show a picture of the card. Do not hint at it either.
 
+## 0. Start
+
+- You need to download files, run Python 3.11 or newer and save files for the person. If you can't, say so now, in one sentence, and tell them what can: a coding agent on their computer, such as Claude Code, Codex, Gemini CLI or Antigravity. Don't draw an imitation instead.
+- If you are reading this on the web, get the whole folder first: `git clone --depth 1 https://github.com/Rednoselittledog/my-aura`, or without git unpack `https://github.com/Rednoselittledog/my-aura/archive/refs/heads/main.zip`. Work inside that folder.
+- The year is the one they name. If they say "this year", take it from today's date; in January, ask whether they mean the year that just ended.
+
 ## 1. Collect
 
-- Ask first, all in one message: the name for the card, which places you may look at, what they finished this year, what they would show a friend, two things they like and two they dislike in how things look, and anything to leave out.
-- Places can be: a data export of Claude or ChatGPT, Claude Code sessions, project folders, git log, notes. Use only those.
-- For chats, get the titles and dates of the year. It reads the export `.zip` as it is, or a folder of exports. Add `~/.claude/projects` at the end only if they allowed Claude Code sessions:
+Find the history yourself. Do these in order and stop when you have enough.
 
-  ```bash
-  python3 titles.py 2026 path/to/export.zip
-  ```
+1. **A tool of yours that lists past chats.** If you have one, it is a place to offer, with every title and date of the year. A tool or memory that only recalls some chats is good for what they made, never for counting.
+2. **This computer.** This looks at file names only and opens nothing:
 
-  It writes `data/titles.tsv` (date, place, title) and prints the count of each month before anything is left out, so count the months again after sorting. Read that file, give every line one kind, and keep your list in `data/` so the person can check it.
-- No export yet? Say how to get one (README, step 2), or let them tell you the numbers themselves. Claude Code alone keeps about 30 days, so never call that a whole year.
+   ```bash
+   python3 titles.py --find
+   ```
+
+   It knows Claude Code, Codex, Gemini CLI, and exports of Claude or ChatGPT in Downloads. Other tools, Antigravity among them, can't be read yet: say so if they use one.
+3. **A setting that is off.** If your own app can read past chats and that is switched off, ask whether they want it on. On a yes, show them where, step by step, and let them press it. Never change a setting yourself. On a no, go on without it. Menus move, so look at the app's own help page first if you can. As of 30 December 2026:
+   - Claude (paid plans): Settings > Your Claude > **Search and reference chats**. On a phone: Settings > Capabilities.
+   - ChatGPT: Settings > Personalization > Memory > **Reference chat history**. It recalls, it does not list, so the counts need an export.
+   - Gemini: Settings > Personal Intelligence > **Memory**, with Keep Activity on. It recalls too.
+4. **An export.** Offer it when what you found covers only part of the year. Claude: on a computer, Settings > Privacy > Export data. ChatGPT: Settings > Data controls > Export data. The link comes by email.
+5. **The person.** They can tell you the numbers: how many jobs of each kind and how they spread over the months. Use exactly what they say.
+
+**Ask once before you open anything.** In one message, in plain words: which places you found, that you take only titles and dates, and that the titles go through you, the AI. In the same message ask the name for the card, what they finished this year, what they would show a friend, two things they like and two they dislike in how things look, and anything to leave out. Then wait for their yes, and read only the places they said yes to:
+
+```bash
+python3 titles.py 2026 claude-code codex gemini-cli path/to/export.zip
+```
+
+It writes `data/titles.tsv` (date, place, title) and prints the months before anything is left out, so count them again after sorting. If many have no title, ask whether you may take the first line of each, and add `--first-line`.
+
+**Say how much of the year you have.** The script prints the first and last date of each place. Claude Code and Gemini CLI keep about 30 days unless told otherwise. If months are missing, tell them, offer an export, and if they go on without it, name the real span on the `cover` line and don't call it a whole year.
+
+Then sort:
+
+- Give every line one kind, and keep your list in `data/` so the person can check it.
 - Titles and dates are enough for counting. Open a chat only if they say so.
 - One chat counts as one job, a follow-up chat too. Give it one kind, by what it was for. Between two kinds, take the one that says what they got out of it: to know a thing once is `ask`, to be able to do it is `learn`.
 
@@ -67,7 +93,7 @@ Copy `data/sample.en.json` or `data/sample.th.json` with a command, without prin
 - `per`: one little figure stands for this many jobs. Aim for 40 to 80 figures.
 - `types`: four texts for each of the ten kinds: class name, long label, short label, two lines for the card.
 - `facts` on `summary`: three at most.
-- `months` on `summary`: twelve counts. They add up to the same total as `work`.
+- `months` on `summary`: twelve counts. They add up to the same total as `work`. If they can't say, leave `months` and `monthsTitle` out.
 - `things` on `built`: `type` is the kind that made it. `icon`: `doc` text, `calendar` plans and sheets, `layers` a site, app or set, `clap` film or story, `hand` made by hand, `brush` a picture or sign. For `habits`: `again` did it over, `lock` made a rule, `rest` stopped and came back.
 - Longest that sits well, for one line, not counting Thai marks above and below: page title 16, phase line 20, thing name 16, thing text 22, habit name 18, habit line 21, taste 18, fact label 14.
 
@@ -76,5 +102,7 @@ Copy `data/sample.en.json` or `data/sample.th.json` with a command, without prin
 ```bash
 python3 build.py data/me.json out/index.html
 ```
+
+If you downloaded this folder into another one, say the full path of the page, so they can find it.
 
 Show the person the counts of each kind and the words of the pages before you build, and again if they change. Leave out `types`. Then open the page at phone size (about 411 x 750). A tap on the right half goes on, the pack opens with a slide along its dashed line. Check on every page that no text is cut or covered, the card too, but say only that it looks right. If you cannot open a browser, ask them to look. Never upload or post it for them.
