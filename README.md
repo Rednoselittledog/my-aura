@@ -2,7 +2,7 @@
 
 ## <img src="docs/heads/make.svg" width="420" alt="ทำของตัวเองได้ฟรี">
 
-ใช้ ChatGPT หรือ Gemini ที่มีอยู่แล้วได้เลย ไม่ต้องลงอะไรเพิ่ม · [English](#english)
+ใช้ ChatGPT, Gemini หรือ Claude ที่มีอยู่แล้วได้เลย ไม่ต้องลงอะไรเพิ่ม · [English](#english)
 
 **1.** กดเปิดพรอมต์ข้างล่าง แล้วกดปุ่มคัดลอกที่มุมขวาบนของกล่อง
 
@@ -65,7 +65,7 @@ When you know my language, go ahead
 
 </details>
 
-**2.** วางในแชทใหม่ของ ChatGPT หรือ Gemini
+**2.** วางในแชทใหม่ของ ChatGPT หรือ Gemini (Claude ใช้บรรทัดสั้นข้างล่างแทน)
 
 **3.** พิมพ์ต่อท้ายว่าอยากได้ภาษาอะไร เช่น "ภาษาไทย" แล้วกดส่ง
 
@@ -73,6 +73,12 @@ When you know my language, go ahead
 
 - **ChatGPT** ตอบเป็นโค้ด ให้กด **Preview** ถ้ามันถามว่าจะเชื่อมต่อ `cdn.jsdelivr.net` ไหม กดอนุญาตได้ หน้าตาของรีแคปโหลดมาจากตรงนั้น
 - **Gemini** ควรเปิดใน Canvas ให้เลย ถ้าได้มาแต่โค้ด ให้เลือก Canvas แล้วส่งใหม่อีกครั้ง
+- **Claude** ไม่ต้องใช้พรอมต์ วางแค่บรรทัดนี้ในแชทใหม่ พอมันขออ่านแชท ตอบว่าได้ แล้วรอสักพัก (ค้นแชทเก่าได้เฉพาะแพ็กเกจที่จ่ายเงิน)
+
+  ```text
+  อ่าน SKILL.md ใน https://github.com/Rednoselittledog/my-aura แล้วทำรีแคปปีนี้ให้หน่อย
+  ```
+
 - **ภาษา** ไทยกับอังกฤษมีครบ ภาษาอื่น AI จะแปลให้ ส่วนชื่ออาชีพบนการ์ดจะเป็นภาษาอังกฤษ ถ้าลืมพิมพ์ภาษา มันจะถามเอง
 
 ผมลองแล้ว เปิดได้ทั้ง ChatGPT และ Gemini ถ้าของคุณไม่ขึ้น แจ้งใน [Issues](https://github.com/Rednoselittledog/my-aura/issues) ได้เลย
@@ -122,7 +128,7 @@ python3 build.py data/me.json out/index.html
 ## <img src="docs/heads/know.svg" width="420" alt="เรื่องที่ควรรู้ก่อน">
 
 - **ข้อมูลของคุณ** หน้ารีแคปไม่ส่งข้อมูลออกไปไหน แต่ AI ที่คุณใช้จะได้อ่านเรื่องในแชทของคุณเพื่อทำให้ แบบละเอียดใช้แค่ชื่อแชทกับวันที่ (หรือบรรทัดแรก ถ้าแชทไม่มีชื่อ)
-- **ลองแล้ว** แบบละเอียด ผมทำจนจบด้วย Claude จากประวัติจำลอง กับรายชื่อแชทจริง 1 รอบ รอบแชทจริงมันอ่านได้แค่บางส่วนของปี
+- **ลองแล้ว** บรรทัดของ Claude ผมทำจนจบทั้งกับประวัติจำลองและแชทจริง 2 รอบ มีรอบหนึ่งที่มันอ่านได้แค่บางส่วนของปี
 - **ยังไม่ได้ลอง** Codex, Gemini CLI ไฟล์ประวัติจริงจาก Claude กับ ChatGPT และมือถืออีกหลายรุ่น ส่วนประวัติของ Antigravity ยังอ่านไม่ได้
 - **ภาพข้างบน** ชื่อกับตัวเลขเป็นข้อมูลที่ผมแต่งขึ้น ถ้าอยากลองแตะเล่น โหลดโฟลเดอร์นี้แล้วเปิด `docs/index.html`
 
@@ -138,7 +144,7 @@ python3 build.py data/me.json out/index.html
 
 ## <img src="docs/heads/en-make.svg" width="420" alt="Make your own">
 
-My Aura turns your year with AI into a story you tap through. At the end you tear open a pack and get the card of your class. It works with the ChatGPT or Gemini you already have. There is nothing to install.
+My Aura turns your year with AI into a story you tap through. At the end you tear open a pack and get the card of your class. It works with the ChatGPT, Gemini or Claude you already have. There is nothing to install.
 
 **1.** Open the prompt below and press the copy button in the top right corner of the box.
 
@@ -201,7 +207,7 @@ When you know my language, go ahead
 
 </details>
 
-**2.** Paste it into a new chat in ChatGPT or Gemini.
+**2.** Paste it into a new chat in ChatGPT or Gemini. (Claude uses the short line below instead.)
 
 **3.** Type the language you want after it, like "English", and send.
 
@@ -209,6 +215,12 @@ When you know my language, go ahead
 
 - **ChatGPT** answers with code. Press **Preview**. If it asks to connect to `cdn.jsdelivr.net`, allow it: the look of the recap loads from there.
 - **Gemini** should open it in Canvas. If you only get code, choose Canvas and send it again.
+- **Claude** doesn't need the prompt. Paste only this line into a new chat, say yes when it asks to read your chats, and wait a while. (It can search old chats only on a paid plan.)
+
+  ```text
+  Read SKILL.md in https://github.com/Rednoselittledog/my-aura and make my recap of this year
+  ```
+
 - **Languages:** Thai and English are complete. For any other language your AI translates the page, and the class names on the cards stay in English. If you forget to type a language, it asks.
 
 I tried it and it opened in both ChatGPT and Gemini. If yours doesn't open, please tell me in [Issues](https://github.com/Rednoselittledog/my-aura/issues).
@@ -248,7 +260,7 @@ To do it by hand, copy `data/sample.en.json` to `data/me.json`, change it, and r
 ## <img src="docs/heads/en-know.svg" width="420" alt="Good to know">
 
 - **Your data:** the recap page sends nothing anywhere, but the AI you use does read about your chats to make it. The thorough way uses only chat titles and dates, or the first line of a chat with no title.
-- **Tried:** the thorough way from start to finish with Claude, on made-up history and once on real chat titles, where Claude could read only part of the year.
+- **Tried:** the line for Claude, from start to finish, on made-up history and twice on real chats. One of those times it could read only part of the year.
 - **Not tried:** Codex, Gemini CLI, real exports, and many phones. Antigravity's history can't be read yet.
 
 Made by แอดปลานิล for the Facebook page [ติดบัฟ AI ขึ้นแรงค์ S+](https://www.facebook.com/1459073940633487). Use it and change it under [MIT](LICENSE), except the logos (`docs/logo/` and `src/by.webp`). Fonts Mitr and Fredoka: SIL Open Font License.
