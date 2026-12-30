@@ -45,7 +45,7 @@
 
 แอดปลานิลทำเอง จากเพจ [ติดบัฟ AI ขึ้นแรงค์ S+](https://www.facebook.com/profile.php?id=61598343056367)
 
-เอาไปใช้หรือแก้ต่อได้ตาม [MIT](LICENSE) ยกเว้นโลโก้ (`docs/logo/` และ `src/by.webp`) ถ้าช่วยคงบรรทัดเครดิตไว้ด้วยจะขอบคุณมาก ฟอนต์ทั้งหมดใช้ตาม SIL Open Font License ([Mitr](src/fonts/OFL-Mitr.txt), [Fredoka](src/fonts/OFL-Fredoka.txt), [Grenze Gotisch](site/fonts/OFL-Grenze-Gotisch.txt), [Pridi](site/fonts/OFL-Pridi.txt))
+เอาไปใช้หรือแก้ต่อได้ตาม [MIT](LICENSE) ยกเว้นโลโก้ (`docs/logo/` และ `src/by.webp`) ถ้าช่วยคงบรรทัดเครดิตไว้ด้วยจะขอบคุณมาก ฟอนต์ทั้งหมดใช้ตาม SIL Open Font License ([Mitr](src/fonts/OFL-Mitr.txt), [Fredoka](src/fonts/OFL-Fredoka.txt), [Chango](site/fonts/OFL-Chango.txt))
 
 <details>
 <summary><b>สำหรับคนที่อยากแก้โค้ด</b></summary>
