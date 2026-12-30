@@ -84,8 +84,8 @@ JA_ = dict(lang='ja', list=['ask 猫が箱を好きな理由 @1', 'ask 猫の名
     yes=['暖かい色', '大きな文字'], no=['かたい言葉', '長い説明'], habits=[['again', 'もう一回', '気に入るまでロゴを直した'], ['lock', '猫は必ず', 'どのロゴにも猫がいる']], words=['猫', 'カフェ', 'ロゴ', 'サイト'], again='カフェ', odd=[['猫は夢を見るの', '1月'], ['パンは生きているの', '11月']], first=['1月', '猫と箱の話'], last=['11月', 'パンの作り方'])
 ZH_ = dict(JA_, lang='zh', list=['ask 猫为什么喜欢箱子 @1', 'ask 给猫起名字 @2', 'code 咖啡店点单网站 @4', 'code 咖啡店菜单页 @5', 'design 咖啡店标志 @6', 'learn 日语发音 @8', 'write 给学校的信 @10', 'ask 做面包的方法 @11'], shift=[['ask', '1月-3月', '每天都在问猫的事'], ['code', '4月-5月', '做了咖啡店的网站']], built=[['code', '点单网站', '咖啡店页面'], ['design', '猫的标志', '杯子和猫'], ['learn', '发音笔记', '每天早上练习'], ['write', '给学校的信', '写给老师']], yes=['暖色', '大字'], no=['官话', '太长的说明'], habits=[['again', '再来一版', '标志改到满意为止'], ['lock', '一定有猫', '每个标志里都有猫']], words=['猫', '咖啡店', '标志', '网站'], again='咖啡店', odd=[['猫会做梦吗', '1月'], ['面包是活的吗', '11月']], first=['1月', '猫和箱子'], last=['11月', '做面包的方法'])
 KO_ = dict(JA_, lang='ko', list=['ask 고양이가 상자를 좋아하는 이유 @1', 'ask 고양이 이름 짓기 @2', 'code 카페 주문 사이트 @4', 'code 카페 메뉴 화면 @5', 'design 카페 로고 @6', 'learn 일본어 발음 @8', 'write 학교에 보내는 편지 @10', 'ask 빵 굽는 법 @11'], shift=[['ask', '1월-3월', '매일 고양이 이야기를 물었다'], ['code', '4월-5월', '카페 사이트를 만들었다']], built=[['code', '주문 사이트', '카페 화면'], ['design', '고양이 로고', '컵과 고양이'], ['learn', '발음 노트', '아침 연습'], ['write', '학교 편지', '선생님께']], yes=['따뜻한 색', '큰 글자'], no=['딱딱한 말', '긴 설명'], habits=[['again', '한 번 더', '마음에 들 때까지 고쳤다'], ['lock', '고양이 필수', '로고마다 고양이가 있다']], words=['고양이', '카페', '로고', '사이트'], again='카페', odd=[['고양이도 꿈을 꾸나요', '1월'], ['빵은 살아 있나요', '11월']], first=['1월', '고양이와 상자'], last=['11월', '빵 굽는 법'])
-RUNS = [('th-Nina', dict(TH_, name='Nina')), ('th-มะลิ', dict(TH_, name='มะลิ')), ('th-none', dict(TH_, name='')), ('th-long', dict(TH_, name='Kanokwan Sri')), ('th-emoji', dict(TH_, name='มะลิ🐱')), ('th-🐱', dict(TH_, name='🐱')), ('th-mixed', dict(TH_, name='มะลิ99')), ('th-美咲', dict(TH_, name='美咲', list=TH_['list'] + ['ask 猫の名前 @7', 'write ป้ายภาษาจีน欢迎 @9'], yes=['สีแบบ和風', 'ตัวใหญ่'])),
-        ('en-Sam', dict(EN_, name='Sam')), ('en-none', dict(EN_, name='')), ('en-Thai-things', dict(TH_, lang='en', name='มะลิ')), ('ja', dict(JA_, name='美咲')), ('zh', dict(ZH_, name='小雨')), ('ko', dict(KO_, name='민지')), ('ko-no-lang', dict(KO_, lang='', name='민지'))]
+RUNS = [('th-Nina', dict(TH_, name='Nina')), ('th-ปลานิล', dict(TH_, name='ปลานิล')), ('th-none', dict(TH_, name='')), ('th-long', dict(TH_, name='Kanokwan Sri')), ('th-emoji', dict(TH_, name='ปลานิล🐱')), ('th-🐱', dict(TH_, name='🐱')), ('th-mixed', dict(TH_, name='ปลานิล99')), ('th-美咲', dict(TH_, name='美咲', list=TH_['list'] + ['ask 猫の名前 @7', 'write ป้ายภาษาจีน欢迎 @9'], yes=['สีแบบ和風', 'ตัวใหญ่'])),
+        ('en-Sam', dict(EN_, name='Sam')), ('en-none', dict(EN_, name='')), ('en-Thai-things', dict(TH_, lang='en', name='ปลานิล')), ('ja', dict(JA_, name='美咲')), ('zh', dict(ZH_, name='小雨')), ('ko', dict(KO_, name='민지')), ('ko-no-lang', dict(KO_, lang='', name='민지'))]
 HOOK = """(()=>{const T=window.DRAWN=new Set(),f=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(s,...a){T.add(String(s));if(this.canvas.width===1080)mark('text',this,()=>{const m=this.measureText(s),[x,y]=a,l=x-m.actualBoundingBoxLeft,r=x+m.actualBoundingBoxRight;return[l,y-m.actualBoundingBoxAscent,r,y+m.actualBoundingBoxDescent]},s);return f.call(this,s,...a)};
  const B=window.BOXES=[],mark=(kind,g,box,s='')=>{const m=g.getTransform(),[l,t,r,b]=box(),p=[[l,t],[r,t],[l,b],[r,b]].map(([x,y])=>[m.a*x+m.c*y+m.e,m.b*x+m.d*y+m.f]);B.push([kind,String(s),Math.min(...p.map(q=>q[0])),Math.min(...p.map(q=>q[1])),Math.max(...p.map(q=>q[0])),Math.max(...p.map(q=>q[1]))])},R=CanvasRenderingContext2D.prototype.roundRect;
  CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,...z){if(this.canvas.width===1080&&w===76&&h===107)mark('card',this,()=>[x,y,x+w,y+h]);return R.call(this,x,y,w,h,...z)}})()"""
@@ -225,7 +225,7 @@ if __name__ == '__main__':
             for i, kind in enumerate('code design story content game ask study system learn write'.split() if not small else []):
                 for l in ('th', 'en'):
                     others = [k for k in ('ask', 'code', 'design', 'learn', 'write', 'story') if k != kind][:2 + i % 4]
-                    data = dict(lang=l, name='Kanokwan Sri' if i % 2 else 'มะลิ', list=['%s thing %d @%d' % (kind, n, n % 12 + 1) for n in range(9 + 12 * (i % 3))] + ['%s other %d @%d' % (k, n, n + 2) for k in others for n in range(2)])
+                    data = dict(lang=l, name='Kanokwan Sri' if i % 2 else 'ปลานิล', list=['%s thing %d @%d' % (kind, n, n % 12 + 1) for n in range(9 + 12 * (i % 3))] + ['%s other %d @%d' % (k, n, n + 2) for k in others for n in range(2)])
                     g = c.new_page()
                     g.goto(url + '#' + l)
                     g.click('#paste')
@@ -245,7 +245,7 @@ if __name__ == '__main__':
             for l in () if only else ('th', 'en'):
                 d = read('data/sample.%s.json' % l)
                 ends = {x['page']: x for x in d['pages']}
-                for name in ('Nina', 'มะลิ', '美咲'):
+                for name in ('Nina', 'ปลานิล', '美咲'):
                     d2 = json.loads(json.dumps(d).replace(json.dumps(d['name'])[1:-1], json.dumps(name)[1:-1]))
                     d2['pages'] = [ends['cover']] + read('data/stock.%s.json' % l) + [ends[k] for k in ('tease', 'aura', 'summary')]
                     d2['pages'][0]['line'] = own[l]['cover']
