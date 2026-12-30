@@ -40,7 +40,7 @@ On their computer, name the places you found, and add a second line only when a 
 > ขออ่านประวัติของ Claude Code กับ Codex ในคอมนี้ได้ไหม ฉันใช้แค่ชื่องานกับวันที่ ข้อมูลจะผ่านฉันที่เป็น AI
 > รอบนี้ไม่รวม Antigravity เพราะยังอ่านไม่ได้
 
-Nothing else goes in this message: no how-to, no export, no offer.
+If they pasted a prompt and wrote no language of their own, ask for the language here too. Nothing else goes in this message: no how-to, no export, no offer.
 
 Wait for the yes. Before it, open nothing and call no tool that returns chats, not even to try it. After it, read only the places they agreed to, every page of the list back to January, and go on to the finished page without stopping:
 
@@ -54,9 +54,11 @@ Give an export by the full path that `--find` printed, never a whole folder or `
 
 **Know how much of the year you have.** Claude Code and Gemini CLI keep about 30 days by default. If no place covers the year, name the real span on the `cover` line and don't call it a whole year. If one place covers it and another is short, it is still a year.
 
-**The name on the card** is the one you already know them by. If you know none, write `ฉัน`, or `Me`.
+**The name on the card** is the one you already know them by. If you know none, write `ฉัน`, or `Me`, and let the `cover` line say "your year" (ปีนี้ของคุณกับ AI).
 
-**No history anywhere, or a no?** Only then may you ask for more. If a setting is off, offer that first (next paragraph). Otherwise offer an export (Claude: on a computer, Settings > Privacy > Export data. ChatGPT: Settings > Data controls > Export data), or let them tell you roughly how many jobs of each kind and in which months. Use exactly the numbers they say.
+**No history anywhere, or a no?** Only then may you ask for more. In a chat app with no tool for past chats, don't ask whether you may read: ask them straight away to type a few things they used AI for this year, in any words; two or three are enough. Each one is one job. Then put the things themselves on a `built` page with `"few": 1` and the kind as `text`, leave out every page and number that needs dates or more jobs, and go on to the finished page. When you hand it over, say that it is made from what they told you, and leave out months and exports.
+
+On their computer: If a setting is off, offer that first (next paragraph). Otherwise offer an export (Claude: on a computer, Settings > Privacy > Export data. ChatGPT: Settings > Data controls > Export data), or let them tell you roughly how many jobs of each kind and in which months. Use exactly the numbers they say.
 
 **A setting that is off.** When it is the only way to any history, ask whether they want it on. On a yes, show them where, step by step, and let them press it. Never change a setting yourself. On a no, go on without it. Menus move, so look at the app's own help page first if you can. As of 30 December 2026: Claude (paid plans): Settings > Your Claude > **Search and reference chats**, on a phone Settings > Capabilities. ChatGPT: Settings > Personalization > Memory > **Reference chat history**. Gemini: Settings > Personal Intelligence > **Memory**, with Keep Activity on. The last two only recall some chats, so they can't give a count.
 

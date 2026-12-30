@@ -1,12 +1,14 @@
 Make My Aura for me from the code below. It is a recap of my 2026 with AI.
 
+If you are Claude
+Do only this part and skip all the rest: read SKILL.md in https://github.com/Rednoselittledog/my-aura and make my recap of this year the way it says, in the language I write next to this text. If I didn't write one, ask for it in the same message where you ask to read my chats.
+
 Language
 Use the language I write next to this text. If I didn't write one, don't guess it: do point 1 below first, then ask me "Which language do you want your recap in?" and wait for my answer. If point 4 below applies too, put both in that one message. Ask me at most once. After my answer, make it.
 
 How to give it to me
 - If you are Gemini: build it as a web app in Canvas and open it so I can tap through it. Under it, add one short line in my language: if the page didn't open, choose Canvas in the message box and ask you to open the page there.
 - If you are ChatGPT: type all the code into your answer as one html code block, and I will press Preview myself. Do not create a file, do not create a Site, do not answer with a link or a card. Right after the code block, add one short line in my language: press Preview on the code block, allow the connection only if it asks, and if there is no Preview button on the phone, open this chat on a computer.
-- If you are Claude: skip the rest of this text. Read SKILL.md in https://github.com/Rednoselittledog/my-aura and make my recap of this year the way it says, in my language.
 
 How to fill it in
 1. Use your memory and search my past chats, as far as you can see them, to find what I used AI for this year. Find as many things as you can.

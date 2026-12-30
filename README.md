@@ -12,13 +12,15 @@
 ````text
 Make My Aura for me from the code below. It is a recap of my 2026 with AI.
 
+If you are Claude
+Do only this part and skip all the rest: read SKILL.md in https://github.com/Rednoselittledog/my-aura and make my recap of this year the way it says, in the language I write next to this text. If I didn't write one, ask for it in the same message where you ask to read my chats.
+
 Language
 Use the language I write next to this text. If I didn't write one, don't guess it: do point 1 below first, then ask me "Which language do you want your recap in?" and wait for my answer. If point 4 below applies too, put both in that one message. Ask me at most once. After my answer, make it.
 
 How to give it to me
 - If you are Gemini: build it as a web app in Canvas and open it so I can tap through it. Under it, add one short line in my language: if the page didn't open, choose Canvas in the message box and ask you to open the page there.
 - If you are ChatGPT: type all the code into your answer as one html code block, and I will press Preview myself. Do not create a file, do not create a Site, do not answer with a link or a card. Right after the code block, add one short line in my language: press Preview on the code block, allow the connection only if it asks, and if there is no Preview button on the phone, open this chat on a computer.
-- If you are Claude: skip the rest of this text. Read SKILL.md in https://github.com/Rednoselittledog/my-aura and make my recap of this year the way it says, in my language.
 
 How to fill it in
 1. Use your memory and search my past chats, as far as you can see them, to find what I used AI for this year. Find as many things as you can.
@@ -69,7 +71,7 @@ When you know my language and what to put in, go ahead
 
 </details>
 
-**2.** วางในแชทใหม่ของ ChatGPT หรือ Gemini (Claude ใช้บรรทัดสั้นข้างล่างแทน)
+**2.** วางในแชทใหม่ของ ChatGPT, Gemini หรือ Claude ใช้พรอมต์เดียวกันทุกแอป
 
 **3.** พิมพ์ต่อท้ายว่าอยากได้ภาษาอะไร เช่น "ภาษาไทย" แล้วกดส่ง
 
@@ -77,12 +79,7 @@ When you know my language and what to put in, go ahead
 
 - **ChatGPT** ตอบเป็นโค้ด ให้กด **Preview** ที่กล่องโค้ด รีแคปจะเปิดขึ้นมา ถ้าไม่เห็นปุ่มนี้ในมือถือ ลองเปิดแชทเดิมในคอม บางครั้งมันจะถามว่าจะเชื่อมต่อ `cdn.jsdelivr.net` ไหม ให้กดอนุญาต ถ้าไม่ถามก็ไม่ต้องรอ
 - **Gemini** ควรเปิดใน Canvas ให้เลย ถ้าได้มาแต่โค้ด ให้เลือก Canvas แล้วส่งใหม่อีกครั้ง
-- **Claude** ไม่ต้องใช้พรอมต์ วางแค่บรรทัดนี้ในแชทใหม่ พอมันขออ่านแชท ตอบว่าได้ แล้วรอสักพัก (ค้นแชทเก่าได้เฉพาะแพ็กเกจที่จ่ายเงิน)
-
-  ```text
-  อ่าน SKILL.md ใน https://github.com/Rednoselittledog/my-aura แล้วทำรีแคปปีนี้ให้หน่อย
-  ```
-
+- **Claude** จะขออ่านแชทก่อน ตอบว่าได้ แล้วรอสักพัก มันจะส่งรีแคปมาเป็นไฟล์ให้กดเปิด (ค้นแชทเก่าได้เฉพาะแพ็กเกจที่จ่ายเงิน)
 - **ถ้า AI บอกว่ามองไม่เห็นแชทเก่า** พิมพ์บอกมันว่าปีนี้ใช้ AI ทำอะไรบ้าง สองสามอย่างก็พอ หรือเปิดการตั้งค่านี้ แล้ววางใหม่ในแชทใหม่ Gemini: Settings > Personal Intelligence > Memory (ต้องเปิด Keep Activity และใช้บัญชี Google ส่วนตัว) ChatGPT: Settings > Personalization > Memory > Reference chat history
 - **ภาษา** ไทยกับอังกฤษมีครบ ภาษาอื่น AI จะแปลให้ ส่วนชื่ออาชีพบนการ์ดจะเป็นภาษาอังกฤษ ถ้าลืมพิมพ์ภาษา มันจะถามเอง
 
@@ -133,7 +130,7 @@ python3 build.py data/me.json out/index.html
 ## <img src="docs/heads/know.svg" width="420" alt="เรื่องที่ควรรู้ก่อน">
 
 - **ข้อมูลของคุณ** หน้ารีแคปไม่ส่งข้อมูลออกไปไหน แต่ AI ที่คุณใช้จะได้อ่านเรื่องในแชทของคุณเพื่อทำให้ แบบละเอียดใช้แค่ชื่อแชทกับวันที่ (หรือบรรทัดแรก ถ้าแชทไม่มีชื่อ)
-- **ลองแล้ว** บรรทัดของ Claude ผมทำจนจบทั้งกับประวัติจำลองและแชทจริง 2 รอบ มีรอบหนึ่งที่มันอ่านได้แค่บางส่วนของปี
+- **ลองแล้ว** ใน Claude ผมใช้บรรทัดสั้นของแบบละเอียด ทำจนจบทั้งกับประวัติจำลองและแชทจริง 2 รอบ มีรอบหนึ่งที่มันอ่านได้แค่บางส่วนของปี
 - **ยังไม่ได้ลอง** Codex, Gemini CLI ไฟล์ประวัติจริงจาก Claude กับ ChatGPT และมือถืออีกหลายรุ่น ส่วนประวัติของ Antigravity ยังอ่านไม่ได้
 - **ภาพข้างบน** ชื่อกับตัวเลขเป็นข้อมูลที่ผมแต่งขึ้น ถ้าอยากลองแตะเล่น โหลดโฟลเดอร์นี้แล้วเปิด `docs/index.html`
 
@@ -159,13 +156,15 @@ My Aura turns your year with AI into a story you tap through. At the end you tea
 ````text
 Make My Aura for me from the code below. It is a recap of my 2026 with AI.
 
+If you are Claude
+Do only this part and skip all the rest: read SKILL.md in https://github.com/Rednoselittledog/my-aura and make my recap of this year the way it says, in the language I write next to this text. If I didn't write one, ask for it in the same message where you ask to read my chats.
+
 Language
 Use the language I write next to this text. If I didn't write one, don't guess it: do point 1 below first, then ask me "Which language do you want your recap in?" and wait for my answer. If point 4 below applies too, put both in that one message. Ask me at most once. After my answer, make it.
 
 How to give it to me
 - If you are Gemini: build it as a web app in Canvas and open it so I can tap through it. Under it, add one short line in my language: if the page didn't open, choose Canvas in the message box and ask you to open the page there.
 - If you are ChatGPT: type all the code into your answer as one html code block, and I will press Preview myself. Do not create a file, do not create a Site, do not answer with a link or a card. Right after the code block, add one short line in my language: press Preview on the code block, allow the connection only if it asks, and if there is no Preview button on the phone, open this chat on a computer.
-- If you are Claude: skip the rest of this text. Read SKILL.md in https://github.com/Rednoselittledog/my-aura and make my recap of this year the way it says, in my language.
 
 How to fill it in
 1. Use your memory and search my past chats, as far as you can see them, to find what I used AI for this year. Find as many things as you can.
@@ -216,7 +215,7 @@ When you know my language and what to put in, go ahead
 
 </details>
 
-**2.** Paste it into a new chat in ChatGPT or Gemini. (Claude uses the short line below instead.)
+**2.** Paste it into a new chat in ChatGPT, Gemini or Claude. The prompt is the same for all three.
 
 **3.** Type the language you want after it, like "English", and send.
 
@@ -224,12 +223,7 @@ When you know my language and what to put in, go ahead
 
 - **ChatGPT** answers with code. Press **Preview** on the code box and the recap opens. If you can't see that button on your phone, try the same chat on a computer. Sometimes it asks to connect to `cdn.jsdelivr.net`: allow it. If it doesn't ask, there is nothing to wait for.
 - **Gemini** should open it in Canvas. If you only get code, choose Canvas and send it again.
-- **Claude** doesn't need the prompt. Paste only this line into a new chat, say yes when it asks to read your chats, and wait a while. (It can search old chats only on a paid plan.)
-
-  ```text
-  Read SKILL.md in https://github.com/Rednoselittledog/my-aura and make my recap of this year
-  ```
-
+- **Claude** asks to read your chats first. Say yes and wait a while. It sends the recap as a file you can open. (It can search old chats only on a paid plan.)
 - **If the AI says it can't see your old chats,** type what you used AI for this year, two or three things are enough. Or turn on this setting and paste the prompt again in a new chat. Gemini: Settings > Personal Intelligence > Memory (with Keep Activity on, in a personal Google account). ChatGPT: Settings > Personalization > Memory > Reference chat history.
 - **Languages:** Thai and English are complete. For any other language your AI translates the page, and the class names on the cards stay in English. If you forget to type a language, it asks.
 
@@ -270,7 +264,7 @@ To do it by hand, copy `data/sample.en.json` to `data/me.json`, change it, and r
 ## <img src="docs/heads/en-know.svg" width="420" alt="Good to know">
 
 - **Your data:** the recap page sends nothing anywhere, but the AI you use does read about your chats to make it. The thorough way uses only chat titles and dates, or the first line of a chat with no title.
-- **Tried:** the line for Claude, from start to finish, on made-up history and twice on real chats. One of those times it could read only part of the year.
+- **Tried:** in Claude, the short line of the thorough way, from start to finish, on made-up history and twice on real chats. One of those times it could read only part of the year.
 - **Not tried:** Codex, Gemini CLI, real exports, and many phones. Antigravity's history can't be read yet.
 
 Made by แอดปลานิล for the Facebook page [ติดบัฟ AI ขึ้นแรงค์ S+](https://www.facebook.com/1459073940633487). Use it and change it under [MIT](LICENSE), except the logos (`docs/logo/` and `src/by.webp`). Fonts Mitr and Fredoka: SIL Open Font License.

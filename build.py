@@ -43,7 +43,7 @@ def check(d):
         for x in p.get('phases', []) + p.get('things', []):
             if x.get('type') and x['type'] not in KINDS:
                 sys.exit('unknown kind "%s" on the page "%s"' % (x['type'], n))
-        if n in need and len(p.get(need[n][0], [])) < need[n][1] or n == 'taste' and len(p.get('no', [])) < 2 \
+        if n in need and len(p.get(need[n][0], [])) < (2 if p.get('few') else need[n][1]) or n == 'taste' and len(p.get('no', [])) < 2 \
                 or n == 'streak' and p.get('days', 0) < 5 or n == 'climb' and p.get('count', 0) < 3 \
                 or n == 'ends' and not (p.get('first') and p.get('last')) \
                 or n in ('bill', 'race') and len(d['work']) < (2 if n == 'bill' else 3) \
@@ -80,6 +80,9 @@ def page():
 def main(src, out):
     d = json.loads(text(src))
     check(d)
+    # a handful of jobs, told by the person: a bigger scale, or the graph is a speck
+    if sum(w['count'] for w in d['work']) < 30:
+        d.setdefault('yard', max(1, 60 / max(w['count'] for w in d['work'])))
     # most jobs wins; on a tie the later "last" date, then the order above (the page uses the same rule)
     mine = sorted(d['work'], key=lambda w: (w['count'], w.get('last', ''), -KINDS.index(w['type'])))[-1]['type']
     s = page().replace('@@card@@', look(mine))
