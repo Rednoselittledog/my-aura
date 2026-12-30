@@ -26,7 +26,7 @@ async function film(){const p=$('shot').querySelector('p'),AVC=['video/mp4;codec
     g.save();if(o<1.35&&m<H*1.2){g.beginPath();g.moveTo(-w,-h);g.lineTo(w*2,-h);for(let i=0;i<=20;i++){const v=1-i/10;g.lineTo(x+hw*v,m+hw*(.1+.135*(1-v*v)))}g.closePath();g.clip()}
     card(x,y+(1-up)*(q.y+U*8-(y-ch/2)),U*CS*(lerp(.84,1,smooth(f*1.3))+lift*.07),180*(1-e),Math.sin(o*1.5)*.8*lim(o-2),Math.sin(o*1.1)*.5*lim(o-2),0,(o-2.3)/1.1);g.restore();
     if(o>2.3)line(PG.find(p=>p.page==='aura')?.before||'',h*.078,h*.026,smooth((o-2.3)/.4),INK);return}
-   const v=T-REEL.over,m=smooth(v/.75),Q=w/1080;g.save();g.scale(Q,Q);overview(v,()=>{});g.restore();U=U0;card(lerp(x,382*Q,m),lerp(y,694*Q,m),lerp(U*CS,8.05*Q,m),0,Math.sin(T*1.3)*.7,Math.sin(T*.9)*.4,-.03*m,((v-1.2)%4.6)/1.1)});
+   const v=T-REEL.over,m=smooth(v/.75),Q=w/1080;g.save();g.scale(Q,Q);overview(v,()=>{});g.restore();U=U0;card(lerp(x,382*Q,m),lerp(y,764*Q,m),lerp(U*CS,8.05*Q,m),0,Math.sin(T*1.3)*.7,Math.sin(T*.9)*.4,-.03*m,((v-1.2)%4.6)/1.1)});
   draw(0);const st=c.captureStream(30);if(S)S.tape.stream.getAudioTracks().forEach(t=>st.addTrack(t));rec=new MediaRecorder(st,{mimeType:type,videoBitsPerSecond:7e6,audioBitsPerSecond:16e4});const bits=[];rec.ondataavailable=e=>e.data.size&&bits.push(e.data);const done=new Promise(r=>rec.onstop=r);rec.start(1000);
   const T1=now(),said={};if(S){const t=S.c.currentTime;S.d.run(t+.03);S.d.scene('tease',t,.2)}
   const once=(k,f)=>{if(S&&!said[k]){said[k]=1;f(S.c.currentTime)}};

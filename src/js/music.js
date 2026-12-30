@@ -23,19 +23,26 @@ const TUNE=(()=>{
   shake(c,o,n){for(let s=0;s<BARS*16;s++)puff(c,o,n,at(s),s%4===2?.4:s%2?.12:.21,s%4===2?.07:.04,7200,.8,'highpass')}
  };
  const PAN={lead:.05,bell:.35,pluck:-.35,shake:.25,snap:-.12},WET={pad:.35,lead:.22,bell:.45,pluck:.3,snap:.16};
- async function loops(OC){const out={};for(const k in PART){const tail=1.6,c=new OC(1,Math.ceil((LEN+tail)*RATE),RATE),n=noise(c),bus=c.createGain(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=k==='pad'?1100:k==='pluck'?3400:14000;bus.connect(lp).connect(c.destination);
+ async function loops(OC,on){const out={},one=async k=>{const tail=1.6,c=new OC(1,Math.ceil((LEN+tail)*RATE),RATE),n=noise(c),bus=c.createGain(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=k==='pad'?1100:k==='pluck'?3400:14000;bus.connect(lp).connect(c.destination);
    if(WET[k]){const v=c.createConvolver(),b=c.createBuffer(1,RATE*1.3,RATE),d=b.getChannelData(0),m=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=m[i*2%m.length]*Math.pow(1-i/d.length,3.2)*.9;v.buffer=b;const w=c.createGain();w.gain.value=WET[k];lp.connect(v).connect(w).connect(c.destination)}
    PART[k](c,bus,n);const r=await c.startRendering(),a=r.getChannelData(0),L=Math.round(LEN*RATE),z=new Float32Array(a.subarray(0,L));for(let i=L;i<a.length;i++)z[i-L]+=a[i]; // what still rings at the end rings on at the start
-   out[k]=z}return out}
+   out[k]=z;on?.(k,z)};
+  // the first page's own layers first, side by side; the rest in twos, so a phone keeps its hands free
+  const first=['pad','lead','shake'],rest=Object.keys(PART).filter(k=>!first.includes(k));await Promise.all(first.map(one));while(rest.length)await Promise.all(rest.splice(0,2).map(one));return out}
  // which layers a page wants, and how open the sound is
  const MIX={cover:{pad:.8,lead:.75,shake:.5},beat:{pad:.7,pluck:.9,shake:.6},level:{pad:.5,lead:.7,bass:.8,kick:.75,shake:.9},shift:{pad:.8,pluck:1,lead:.55,bass:.65,shake:.5},built:{pad:.5,lead:.75,bass:.85,kick:.8,snap:.7,shake:.8},series:{pad:.5,pluck:1,bass:.85,kick:.85,snap:.6,shake:.8,bell:.6},taste:{pad:.45,lead:.7,bass:.75,snap:.8,shake:.4},habits:{pad:.55,pluck:.8,lead:.7,bass:.85,kick:.8,snap:.7,shake:.8},
   tease:{pad:1.15,kick:.5,bell:.78,pluck:.42,f:1500},torn:{f:500},aura:{pad:.8,lead:.8,bell:1,pluck:.8,bass:.9,kick:.9,snap:.8,shake:.9},summary:{pad:.8,lead:.6,bell:.6,pluck:.6,bass:.6,shake:.4}};
  return{LEN,RATE,MIX,loops,hz,note,puff,noise,WOOD,BELL,SOFT,PAN,
  // the live desk. Works the same in a phone and in the offline check
  desk(c,bufs,song,to=c.destination){const out=c.createGain(),lp=c.createBiquadFilter(),squeeze=c.createDynamicsCompressor(),n=noise(c),fade={},src=[];lp.type='lowpass';lp.frequency.value=16000;out.gain.value=.8;squeeze.threshold.value=-14;squeeze.ratio.value=3;squeeze.attack.value=.006;squeeze.release.value=.18;lp.connect(out);out.connect(squeeze).connect(to);
-  for(const k in bufs){fade[k]=c.createGain();fade[k].gain.value=0;const p=c.createStereoPanner?.();if(p){p.pan.value=PAN[k]||0;fade[k].connect(p).connect(lp)}else fade[k].connect(lp)}
-  const D_={out,run(t){for(const s of src.splice(0))s.stop(t);for(const k in bufs){const s=c.createBufferSource();s.buffer=bufs[k];s.loop=true;s.connect(fade[k]);s.start(t);src.push(s)}},
-  scene(k,t,slow=.35){const m=MIX[k]||MIX.level;for(const q in fade){const v=song?(k==='torn'?0:k==='tease'?.5:1):m[q]||0;fade[q].gain.cancelScheduledValues(t);fade[q].gain.setTargetAtTime(v,t,slow)}lp.frequency.cancelScheduledValues(t);lp.frequency.setTargetAtTime(m.f||16000,t,slow)},
+  let T0=null,now_='cover';const lane=k=>{fade[k]=c.createGain();fade[k].gain.value=0;const p=c.createStereoPanner?.();if(p){p.pan.value=PAN[k]||0;fade[k].connect(p).connect(lp)}else fade[k].connect(lp)},want=q=>song?(now_==='torn'?0:now_==='tease'?.5:1):(MIX[now_]||MIX.level)[q]||0,
+   play=(k,t,from=0)=>{const s=c.createBufferSource();s.buffer=bufs[k];s.loop=true;s.connect(fade[k]);s.start(t,from);src.push(s)};for(const k in bufs)lane(k);
+  const D_={out,run(t){for(const s of src.splice(0))s.stop(t);T0=t;for(const k in bufs)play(k,t)},
+  // a layer that was finished later falls in at the right place in the tune
+  add(k,b,t=c.currentTime+.03){if(bufs[k])return;bufs[k]=b;lane(k);if(T0!=null)play(k,Math.max(t,T0),Math.max(0,t-T0)%LEN);fade[k].gain.setTargetAtTime(want(k),t,.3)},
+  // the first tap answers at once, whatever is still being made
+  hello(t){[65,69,72,77,81,84].forEach((m,i)=>note(c,out,t+i*.075,hz(m),.16+i*.008,.9,BELL));note(c,out,t,hz(41),.3,.7,SOFT);puff(c,out,n,t,.16,.5,2600,.7)},
+  scene(k,t,slow=.35){now_=k;const m=MIX[k]||MIX.level;for(const q in fade){fade[q].gain.cancelScheduledValues(t);fade[q].gain.setTargetAtTime(want(q),t,slow)}lp.frequency.cancelScheduledValues(t);lp.frequency.setTargetAtTime(m.f||16000,t,slow)},
   open(k,t){lp.frequency.setTargetAtTime(1500+k*k*4400,t,.05)},
   // paper giving way under a finger: soft hiss as loud as the finger is fast, and one small crackle for every bit torn. No movement, no sound
   rip(d,k,t){if(!this.paper){const s=c.createBufferSource(),b=c.createBiquadFilter(),h=c.createBiquadFilter(),e=c.createGain();s.buffer=n;s.loop=true;b.type='bandpass';b.frequency.value=3200;b.Q.value=.6;h.type='highpass';h.frequency.value=900;e.gain.value=0;s.connect(b).connect(h).connect(e).connect(out);s.start(t);this.paper={b,e};this.left=0;this.at=t-.05}

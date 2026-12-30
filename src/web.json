@@ -6,7 +6,7 @@
   "built": "สิ่งที่คุณลงมือทำ", "builtIntro": "คุยอย่างเดียวซะที่ไหน\nคุณลงมือทำจริงด้วย",
   "taste": "สไตล์ของคุณ", "tasteIntro": "เรื่องที่ชอบไม่ชอบ\nคุณก็มีทางของตัวเอง", "yes": "เอา", "no": "ไม่เอา",
   "habits": "ท่าไม้ตายที่ฉันเห็น", "habitsIntro": "แอบดูอยู่นาน\nเห็นท่าประจำคุณแล้ว",
-  "tease": "ทุกอย่างที่คุณทำ\nรวมกันเป็น…", "before": "ออร่าของคุณคือ",
+  "tease": "ทุกอย่างที่คุณทำ\nรวมกันเป็น…", "before": "ออร่าการใช้ AI ของคุณคือ",
   "seen": "เรื่องที่ AI เห็น", "kinds": "แบบที่คุณทำ",
   "wait": "กำลังเปิด My Aura…", "fail": "โหลดการ์ดไม่ได้ ลองเช็กเน็ตแล้วกดอีกครั้ง"
  },
@@ -17,7 +17,7 @@
   "built": "What you did", "builtIntro": "It was never just talk\nYou got to work, too",
   "taste": "Your style", "tasteIntro": "What you like and don't\nYou have a way of your own", "yes": "Yes", "no": "No",
   "habits": "Moves I noticed", "habitsIntro": "I've been watching\nand I know your moves now",
-  "tease": "Everything you did\nadds up to…", "before": "Your aura is",
+  "tease": "Everything you did\nadds up to…", "before": "Your AI aura is",
   "seen": "things seen", "kinds": "kinds of work",
   "wait": "Opening My Aura…", "fail": "The card didn't load. Check your connection and press again"
  }
