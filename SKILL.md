@@ -51,7 +51,7 @@ python3 titles.py 2026 claude-code codex gemini-cli path/to/export.zip --first-l
 
 Give an export by the full path that `--find` printed, never a whole folder or `*.zip`. The script writes `data/titles.tsv` (date, place, title), prints the months and the first and last date of each place. Helper sessions are skipped. From a chat tool, write the same three columns yourself, tabs between them, the date as YYYY-MM-DD. If it gives only the time of the last message, use that.
 
-**A chat tool that slows you down.** Many give only some pages at once and then make you wait. So don't read from the newest back: ask first for a page from the middle of every month, then fill in between, and drop doubles. Wait once if it asks for a few minutes, then go on with what you have. When months are thin or missing, say on the `cover` which part of the year it is, leave out `months`, `monthsTitle`, a busiest month and `shift`, and tell them at the end how many chats you could read.
+**A chat tool that slows you down.** Many give only some pages at once and then make you wait. So don't read from the newest back: ask first for the newest page, then for pages spread over the year (the end of June, March, September, then the other months), then fill in between, and drop doubles. At the first refusal stop calling, wait once as long as it says, try the rest, then go on with what you have. When months are thin or missing, say on the `cover` which part of the year it is, or "บางช่วงของปี 2026" (parts of 2026) when there are holes, leave out `months`, `monthsTitle`, a busiest month and `shift`, and tell them at the end how many chats you could read.
 
 **Know how much of the year you have.** Claude Code and Gemini CLI keep about 30 days by default. If no place covers the year, name the real span on the `cover` line and don't call it a whole year. If one place covers it and another is short, it is still a year.
 
@@ -113,7 +113,7 @@ python3 build.py --start th
 (`en` for English.) Then change `lang`, `name`, `year`, `per`, `work` and `pages`: all of that is made up. Keep `types`, `words` and `credit` as they are, unless you write in another language; then translate `types` and `words`. Leave `music` and `make` empty.
 
 - `work`: `type`, `count`, and `last` (YYYY-MM-DD, settles a tie). The biggest kind decides the card.
-- `per`: one little figure stands for this many jobs. Aim for 40 to 80 figures.
+- `per`: one little figure stands for this many jobs. Aim for 40 to 80 figures, or 1 when there are fewer jobs.
 - `types`: four texts for each of the ten kinds: class name, long label, short label, two lines for the card.
 - `facts` on `summary`: three at most.
 - `months` on `summary`: twelve counts. They add up to the same total as `work`. If you only have numbers they told you and no months, leave `months` and `monthsTitle` out.
