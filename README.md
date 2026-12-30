@@ -13,13 +13,18 @@
 Make My Aura for me from the code below. It is a recap of my 2026 with AI.
 
 If you are Claude
-Do only this part and skip all the rest: read SKILL.md in https://github.com/Rednoselittledog/my-aura and make my recap of this year the way it says, in the language I write next to this text. If I didn't write one, ask for it in the same message where you ask to read my chats.
+Do only this part and skip all the rest: read SKILL.md in https://github.com/Rednoselittledog/my-aura and make my recap of this year the way it says, in my language: one that I write next to this text, or else the one I write in most in our past chats. That this text is in English says nothing about it.
 
 Language
-Use the language I write next to this text. If I didn't write one, don't guess it: do point 1 below first, then ask me "Which language do you want your recap in?" and wait for my answer. If point 4 below applies too, put both in that one message. Ask me at most once. After my answer, make it.
+Don't ask me for it. This text is in English so that every AI can read it, and that says nothing about my language. Take the first of these that you have:
+- a language I write next to this text
+- the language I write in most in my own messages in our past chats
+- the language that your memory or your app has for me
+Only when none of them shows it, put the language into the one question of point 4 below, and ask it in English and in the language of the country I'm in, if you can see it. The language I answer in counts too.
+Everything you say to me is in that language, in the chat and on the page: the question, the advice on settings, the line on how to open it. Never answer in English just because this text is.
 
 How to give it to me
-- If you are Gemini: build it as a web app in Canvas and open it so I can tap through it. Under it, add one short line in my language: if the page didn't open, choose Canvas in the message box and ask you to open the page there.
+- If you are Gemini: build it as a web app in Canvas and open it so I can tap through it. Under it, add one short line in my language: if the page didn't open, press + in the message box, choose Canvas, and ask you to open the page there.
 - If you are ChatGPT: type all the code into your answer as one html code block, and I will press Preview myself. Do not create a file, do not create a Site, do not answer with a link or a card. Right after the code block, add one short line in my language: press Preview on the code block, allow the connection only if it asks, and if there is no Preview button on the phone, open this chat on a computer.
 
 How to fill it in
@@ -27,10 +32,10 @@ How to fill it in
 2. Put in only what you really saw. Never make anything up or guess. Leave a field as [] when you have nothing for it.
 3. Health and medical chats count too, but only in broad words: at most 3 different lines in list for all of them, like "ask health questions" or "learn how the body works", without a month, and in no other field. They count toward point 4. Never name a condition, medicine, symptom, test result or body part, or say whose health it is. A medical course, study or project is ordinary work and keeps its title.
    Leave out self-harm, eating disorders, abuse, money, relationships, job hunting, work for clients, and anything about other people. Do it without a word: never mention these topics, or that you left anything out or made it broad, in the chat or on the page. I may share my screen.
-4. With 3 things or more, just make it. With fewer, ask me first, in my language, in three short lines at most: that you found only a little from this year, that the easy way is to just type a few things I used AI for this year, in any words, and which setting lets you see old chats, in case I want to check it. You can't see whether it is on, so never say that it is off. Don't say how many things you need, or that some don't count. Give only the setting of the app you are:
+4. With 3 things or more, just make it. With fewer, ask me first, in my language, in three short lines at most: that you found little or nothing from this year, that the easy way is to just type a few things I used AI for this year, in any words, and which setting lets you see old chats, in case I want to check it. You can't see whether it is on, so never say that it is off. Don't say how many things you need, or that some don't count. Give only the setting of the app you are:
    - Gemini: Settings > Personal Intelligence > Memory, with Keep Activity on, in a personal Google account
    - ChatGPT: Settings > Personalization > Memory > Reference chat history
-   Then make it from what you have and whatever I type, one line in list for each thing, even if it is only one or two. Don't ask me anything more.
+   Then make it from what you have and whatever I type, one line in list for each thing, even if it is only one or two. Ask me at most once. After my answer, don't ask me anything more.
 5. Fill in only the values in AURA, in my language. Copy every other character as it is.
 6. Don't sum it up or tell me the result. I will open it and see for myself. The one line on how to open it is all you add.
 
@@ -39,7 +44,7 @@ code apps, sites, tools | design pictures, logos, layouts | story scripts, clips
 
 Words on the page. Skip this part if my language is Thai or English
 Translate all of these into say, like {yes: "...", no: "..."}. Keep them about as short as they are, and keep {name} and \n. Add the ten kinds too, one short word each, like code: "..."
-cover: {name}'s year with AI | coverYou: Your year with AI | level: things I remember you doing | levelIntro: What did we do this year?\nLet me think back | note: Only what your AI could see | shift: Where you went | shiftIntro: Each part of the year\ntook you somewhere else | built: What you did | builtIntro: It was never just talk\nYou got to work, too | taste: Your style | tasteIntro: What you like and don't\nYou have a way of your own | yes: Yes | no: No | habits: Moves I noticed | habitsIntro: I've been watching\nand I know your moves now | tease: Everything you did\nadds up to… | before: Your AI aura is | seen: things seen | kinds: kinds of work | byMonth: {n} things by month | bill: Your receipt | thanks: Thank you for stopping by | billIntro: I added up your year\nReceipt? | race: Who took the lead | raceIntro: Everything you worked on\nis at the starting line | ends: Then and now | endsLine: You came a long way | endsIntro: Remember the first things\nof this year? | words: The words you\nkeep using | unit: times | wordsIntro: Some words\njust kept coming back | gacha: Things you\nreally asked | gachaIntro: Some of your questions\nI still think about | climb: The one you\nkept coming back to | climbLine: things your AI saw | climbIntro: There is one thing\nyou never let go of | title: {name}’s AI aura | mine: My AI aura | start: Tap to start | go: Tap to go on | crank: Turn it | turn: Turn it and see | open: Slide along the line to open the pack | tilt: Drag to tilt | stats: tap for more | again: Again | keep: Save picture | video: Video | hold: If Save does nothing, hold the picture instead | close: Close
+cover: {name}'s year with AI | coverYou: Your year with AI | level: things I remember you doing | levelIntro: What did we do this year?\nLet me think back | note: Only what your AI could see | shift: Where you went | shiftIntro: Each part of the year\ntook you somewhere else | built: What you did | builtIntro: It was never just talk\nYou got to work, too | taste: Your style | tasteIntro: What you like and don't\nYou have a way of your own | yes: Yes | no: No | habits: Moves I noticed | habitsIntro: I've been watching\nand I know your moves now | tease: Everything you did\nadds up to… | before: Your AI aura is | seen: things seen | kinds: kinds of work | byMonth: {n} things by month | bill: Your receipt | thanks: Thank you for stopping by | billIntro: I added up your year\nReceipt? | race: Who took the lead | raceIntro: Everything you worked on\nis at the starting line | ends: Then and now | endsLine: You came a long way | endsIntro: Remember the first things\nof this year? | words: The words you\nkeep using | unit: times | wordsIntro: Some words\njust kept coming back | gacha: Things you\nreally asked | gachaIntro: Some of your questions\nI still think about | climb: The one you\nkept coming back to | climbLine: things your AI saw | climbIntro: There is one thing\nyou never let go of | title: {name}’s AI aura | mine: My AI aura | start: Tap to start | go: Tap to go on | crank: Turn it | turn: Turn it and see | open: Slide along the line to open the pack | tilt: Drag to tilt | stats: tap for more | again: Again | keep: Save picture | video: Video | save: Save | full: Full screen | hold: If Save does nothing, press Full screen and take a screenshot | filmed: If Save does nothing, press Full screen and record your screen | close: Close
 
 ```html
 <!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -61,10 +66,10 @@ AURA = {
  say: {} /* leave empty for Thai and English */
 }
 </script>
-<script src="https://cdn.jsdelivr.net/gh/Rednoselittledog/my-aura@57a7871/web/aura.js" onerror="document.body.textContent='This page could not load. Check your connection and open it again'"></script>
+<script src="https://cdn.jsdelivr.net/gh/Rednoselittledog/my-aura@e18866a/web/aura.js" onerror="document.body.textContent='This page could not load. Check your connection and open it again'"></script>
 ```
 
-When you know my language and what to put in, go ahead
+When you know what to put in, go ahead
 - Gemini: open this web app in Canvas.
 - ChatGPT: answer with one html code block that holds the whole code in this chat, not a file, a link or a card. Then the one line on Preview.
 ````
@@ -156,13 +161,18 @@ My Aura turns your year with AI into a story you tap through. At the end you tea
 Make My Aura for me from the code below. It is a recap of my 2026 with AI.
 
 If you are Claude
-Do only this part and skip all the rest: read SKILL.md in https://github.com/Rednoselittledog/my-aura and make my recap of this year the way it says, in the language I write next to this text. If I didn't write one, ask for it in the same message where you ask to read my chats.
+Do only this part and skip all the rest: read SKILL.md in https://github.com/Rednoselittledog/my-aura and make my recap of this year the way it says, in my language: one that I write next to this text, or else the one I write in most in our past chats. That this text is in English says nothing about it.
 
 Language
-Use the language I write next to this text. If I didn't write one, don't guess it: do point 1 below first, then ask me "Which language do you want your recap in?" and wait for my answer. If point 4 below applies too, put both in that one message. Ask me at most once. After my answer, make it.
+Don't ask me for it. This text is in English so that every AI can read it, and that says nothing about my language. Take the first of these that you have:
+- a language I write next to this text
+- the language I write in most in my own messages in our past chats
+- the language that your memory or your app has for me
+Only when none of them shows it, put the language into the one question of point 4 below, and ask it in English and in the language of the country I'm in, if you can see it. The language I answer in counts too.
+Everything you say to me is in that language, in the chat and on the page: the question, the advice on settings, the line on how to open it. Never answer in English just because this text is.
 
 How to give it to me
-- If you are Gemini: build it as a web app in Canvas and open it so I can tap through it. Under it, add one short line in my language: if the page didn't open, choose Canvas in the message box and ask you to open the page there.
+- If you are Gemini: build it as a web app in Canvas and open it so I can tap through it. Under it, add one short line in my language: if the page didn't open, press + in the message box, choose Canvas, and ask you to open the page there.
 - If you are ChatGPT: type all the code into your answer as one html code block, and I will press Preview myself. Do not create a file, do not create a Site, do not answer with a link or a card. Right after the code block, add one short line in my language: press Preview on the code block, allow the connection only if it asks, and if there is no Preview button on the phone, open this chat on a computer.
 
 How to fill it in
@@ -170,10 +180,10 @@ How to fill it in
 2. Put in only what you really saw. Never make anything up or guess. Leave a field as [] when you have nothing for it.
 3. Health and medical chats count too, but only in broad words: at most 3 different lines in list for all of them, like "ask health questions" or "learn how the body works", without a month, and in no other field. They count toward point 4. Never name a condition, medicine, symptom, test result or body part, or say whose health it is. A medical course, study or project is ordinary work and keeps its title.
    Leave out self-harm, eating disorders, abuse, money, relationships, job hunting, work for clients, and anything about other people. Do it without a word: never mention these topics, or that you left anything out or made it broad, in the chat or on the page. I may share my screen.
-4. With 3 things or more, just make it. With fewer, ask me first, in my language, in three short lines at most: that you found only a little from this year, that the easy way is to just type a few things I used AI for this year, in any words, and which setting lets you see old chats, in case I want to check it. You can't see whether it is on, so never say that it is off. Don't say how many things you need, or that some don't count. Give only the setting of the app you are:
+4. With 3 things or more, just make it. With fewer, ask me first, in my language, in three short lines at most: that you found little or nothing from this year, that the easy way is to just type a few things I used AI for this year, in any words, and which setting lets you see old chats, in case I want to check it. You can't see whether it is on, so never say that it is off. Don't say how many things you need, or that some don't count. Give only the setting of the app you are:
    - Gemini: Settings > Personal Intelligence > Memory, with Keep Activity on, in a personal Google account
    - ChatGPT: Settings > Personalization > Memory > Reference chat history
-   Then make it from what you have and whatever I type, one line in list for each thing, even if it is only one or two. Don't ask me anything more.
+   Then make it from what you have and whatever I type, one line in list for each thing, even if it is only one or two. Ask me at most once. After my answer, don't ask me anything more.
 5. Fill in only the values in AURA, in my language. Copy every other character as it is.
 6. Don't sum it up or tell me the result. I will open it and see for myself. The one line on how to open it is all you add.
 
@@ -182,7 +192,7 @@ code apps, sites, tools | design pictures, logos, layouts | story scripts, clips
 
 Words on the page. Skip this part if my language is Thai or English
 Translate all of these into say, like {yes: "...", no: "..."}. Keep them about as short as they are, and keep {name} and \n. Add the ten kinds too, one short word each, like code: "..."
-cover: {name}'s year with AI | coverYou: Your year with AI | level: things I remember you doing | levelIntro: What did we do this year?\nLet me think back | note: Only what your AI could see | shift: Where you went | shiftIntro: Each part of the year\ntook you somewhere else | built: What you did | builtIntro: It was never just talk\nYou got to work, too | taste: Your style | tasteIntro: What you like and don't\nYou have a way of your own | yes: Yes | no: No | habits: Moves I noticed | habitsIntro: I've been watching\nand I know your moves now | tease: Everything you did\nadds up to… | before: Your AI aura is | seen: things seen | kinds: kinds of work | byMonth: {n} things by month | bill: Your receipt | thanks: Thank you for stopping by | billIntro: I added up your year\nReceipt? | race: Who took the lead | raceIntro: Everything you worked on\nis at the starting line | ends: Then and now | endsLine: You came a long way | endsIntro: Remember the first things\nof this year? | words: The words you\nkeep using | unit: times | wordsIntro: Some words\njust kept coming back | gacha: Things you\nreally asked | gachaIntro: Some of your questions\nI still think about | climb: The one you\nkept coming back to | climbLine: things your AI saw | climbIntro: There is one thing\nyou never let go of | title: {name}’s AI aura | mine: My AI aura | start: Tap to start | go: Tap to go on | crank: Turn it | turn: Turn it and see | open: Slide along the line to open the pack | tilt: Drag to tilt | stats: tap for more | again: Again | keep: Save picture | video: Video | hold: If Save does nothing, hold the picture instead | close: Close
+cover: {name}'s year with AI | coverYou: Your year with AI | level: things I remember you doing | levelIntro: What did we do this year?\nLet me think back | note: Only what your AI could see | shift: Where you went | shiftIntro: Each part of the year\ntook you somewhere else | built: What you did | builtIntro: It was never just talk\nYou got to work, too | taste: Your style | tasteIntro: What you like and don't\nYou have a way of your own | yes: Yes | no: No | habits: Moves I noticed | habitsIntro: I've been watching\nand I know your moves now | tease: Everything you did\nadds up to… | before: Your AI aura is | seen: things seen | kinds: kinds of work | byMonth: {n} things by month | bill: Your receipt | thanks: Thank you for stopping by | billIntro: I added up your year\nReceipt? | race: Who took the lead | raceIntro: Everything you worked on\nis at the starting line | ends: Then and now | endsLine: You came a long way | endsIntro: Remember the first things\nof this year? | words: The words you\nkeep using | unit: times | wordsIntro: Some words\njust kept coming back | gacha: Things you\nreally asked | gachaIntro: Some of your questions\nI still think about | climb: The one you\nkept coming back to | climbLine: things your AI saw | climbIntro: There is one thing\nyou never let go of | title: {name}’s AI aura | mine: My AI aura | start: Tap to start | go: Tap to go on | crank: Turn it | turn: Turn it and see | open: Slide along the line to open the pack | tilt: Drag to tilt | stats: tap for more | again: Again | keep: Save picture | video: Video | save: Save | full: Full screen | hold: If Save does nothing, press Full screen and take a screenshot | filmed: If Save does nothing, press Full screen and record your screen | close: Close
 
 ```html
 <!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -204,10 +214,10 @@ AURA = {
  say: {} /* leave empty for Thai and English */
 }
 </script>
-<script src="https://cdn.jsdelivr.net/gh/Rednoselittledog/my-aura@57a7871/web/aura.js" onerror="document.body.textContent='This page could not load. Check your connection and open it again'"></script>
+<script src="https://cdn.jsdelivr.net/gh/Rednoselittledog/my-aura@e18866a/web/aura.js" onerror="document.body.textContent='This page could not load. Check your connection and open it again'"></script>
 ```
 
-When you know my language and what to put in, go ahead
+When you know what to put in, go ahead
 - Gemini: open this web app in Canvas.
 - ChatGPT: answer with one html code block that holds the whole code in this chat, not a file, a link or a card. Then the one line on Preview.
 ````
