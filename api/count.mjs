@@ -17,7 +17,10 @@ export async function POST(request) {
   const key = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
   if (!url || !key) return done(204);
   try {
-    await fetch(url, { method: 'POST', headers: { authorization: 'Bearer ' + key }, body: JSON.stringify(['HINCRBY', 'aura', what, 1]), signal: AbortSignal.timeout(3000) });
-  } catch {}
-  return done(204);
+    const r = await fetch(url, { method: 'POST', headers: { authorization: 'Bearer ' + key }, body: JSON.stringify(['HINCRBY', 'aura', what, 1]), signal: AbortSignal.timeout(3000) });
+    // 200 says that the store has counted it, 502 that it has not. The total itself is not given out
+    return done(r.ok && Number.isInteger((await r.json()).result) ? 200 : 502);
+  } catch {
+    return done(502);
+  }
 }
