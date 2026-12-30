@@ -1,24 +1,148 @@
 {
  "th": {
-  "cover": "ปีนี้ของ{name}กับ AI", "coverYou": "ปีนี้ของคุณกับ AI", "me": "ฉัน",
-  "level": "เรื่องที่ฉันจำได้ว่าคุณทำ", "levelIntro": "ปีนี้เราทำอะไรกันบ้างนะ\nขอฉันนึกย้อนดูก่อน", "note": "นับเท่าที่ AI เห็น ไม่ใช่ทั้งปี",
-  "shift": "ใจคุณเดินทาง", "shiftIntro": "แต่ละช่วงของปี\nใจคุณไปคนละที่เลย",
-  "built": "สิ่งที่คุณลงมือทำ", "builtIntro": "คุยอย่างเดียวซะที่ไหน\nคุณลงมือทำจริงด้วย",
-  "taste": "สไตล์ของคุณ", "tasteIntro": "เรื่องที่ชอบไม่ชอบ\nคุณก็มีทางของตัวเอง", "yes": "เอา", "no": "ไม่เอา",
-  "habits": "ท่าไม้ตายที่ฉันเห็น", "habitsIntro": "แอบดูอยู่นาน\nเห็นท่าประจำคุณแล้ว",
-  "tease": "ทุกอย่างที่คุณทำ\nรวมกันเป็น…", "before": "ออร่าการใช้ AI ของคุณคือ",
-  "seen": "เรื่องที่ AI เห็น", "kinds": "แบบที่คุณทำ",
-  "wait": "กำลังเปิด My Aura…", "fail": "โหลดการ์ดไม่ได้ ลองเช็กเน็ตแล้วกดอีกครั้ง"
+  "cover": "ปีนี้ของ{name}กับ AI",
+  "coverYou": "ปีนี้ของคุณกับ AI",
+  "me": "ฉัน",
+  "level": "เรื่องที่ฉันจำได้ว่าคุณทำ",
+  "levelIntro": [
+   "ปีนี้เราทำอะไรกันบ้างนะ\nขอฉันนึกย้อนดูก่อน",
+   "ฉันจำเรื่องของคุณ\nได้เยอะกว่าที่คิดนะ"
+  ],
+  "note": "นับเท่าที่ AI เห็น ไม่ใช่ทั้งปี",
+  "shift": "ใจคุณเดินทาง",
+  "shiftIntro": [
+   "แต่ละช่วงของปี\nใจคุณไปคนละที่เลย",
+   "ต้นปีกับปลายปี\nคุณสนใจคนละเรื่องเลย"
+  ],
+  "built": "สิ่งที่คุณลงมือทำ",
+  "builtIntro": [
+   "คุยอย่างเดียวซะที่ไหน\nคุณลงมือทำจริงด้วย",
+   "วันไหนหมดไฟ\nกลับมาดูหน้านี้นะ"
+  ],
+  "taste": "สไตล์ของคุณ",
+  "tasteIntro": [
+   "เรื่องที่ชอบไม่ชอบ\nคุณก็มีทางของตัวเอง",
+   "ฉันพอเดาใจ\nคุณออกแล้วล่ะ"
+  ],
+  "yes": "เอา",
+  "no": "ไม่เอา",
+  "habits": "ท่าไม้ตายที่ฉันเห็น",
+  "habitsIntro": [
+   "แอบดูอยู่นาน\nเห็นท่าประจำคุณแล้ว",
+   "คุณอาจไม่รู้ตัว\nแต่คุณทำแบบนี้ตลอด"
+  ],
+  "tease": "ทุกอย่างที่คุณทำ\nรวมกันเป็น…",
+  "before": "ออร่าการใช้ AI ของคุณคือ",
+  "seen": "เรื่องที่ AI เห็น",
+  "kinds": "แบบที่คุณทำ",
+  "wait": "กำลังเปิด My Aura…",
+  "fail": "โหลดการ์ดไม่ได้ ลองเช็กเน็ตแล้วกดอีกครั้ง",
+  "bill": "ใบเสร็จของปี",
+  "thanks": "ขอบคุณที่แวะมาคุยกัน",
+  "billIntro": [
+   "สรุปปีนี้ไว้ให้แล้ว\nรับใบเสร็จไหม",
+   "คุยกันมาทั้งปี\nคิดเงินดีกว่า"
+  ],
+  "race": "ใครวิ่งนำ\nในปีของคุณ",
+  "raceIntro": [
+   "งานแต่ละแบบของคุณ\nลงแข่งกันแล้ว",
+   "เชียร์ตัวไหนอยู่\nเตรียมตัวนะ"
+  ],
+  "ends": "จากวันนั้น\nถึงวันนี้",
+  "endsLine": "มาไกลเหมือนกันนะ",
+  "endsIntro": [
+   "จำเรื่องแรก ๆ\nของปีได้ไหม",
+   "ลองย้อนไปดู\nต้นปีกัน"
+  ],
+  "words": "คำที่คุณพูดถึง\nไม่หยุด",
+  "unit": "เรื่อง",
+  "wordsIntro": [
+   "มีบางคำ\nที่โผล่มาบ่อยมาก",
+   "ถ้าชื่อเรื่องพูดได้\nมันคงพูดแต่คำพวกนี้"
+  ],
+  "gacha": "เรื่องที่คุณ\nเคยถามจริง ๆ",
+  "gachaIntro": [
+   "บางเรื่องที่คุณถาม\nฉันยังจำได้อยู่เลย",
+   "ลองหมุนตู้ดู\nจำได้ไหมว่าเคยถาม"
+  ],
+  "climb": "เรื่องที่คุณกลับมา\nหาบ่อยที่สุด",
+  "climbLine": "เรื่องที่ AI เห็น",
+  "climbIntro": [
+   "มีเรื่องหนึ่ง\nที่คุณไม่ยอมปล่อยเลย",
+   "ไปไหนไกลแค่ไหน\nคุณก็วนกลับมาเรื่องนี้"
+  ]
  },
  "en": {
-  "cover": "{name}'s year with AI", "coverYou": "Your year with AI", "me": "Me",
-  "level": "things I remember you doing", "levelIntro": "What did we do this year?\nLet me think back", "note": "Only what your AI could see",
-  "shift": "Where you went", "shiftIntro": "Each part of the year\ntook you somewhere else",
-  "built": "What you did", "builtIntro": "It was never just talk\nYou got to work, too",
-  "taste": "Your style", "tasteIntro": "What you like and don't\nYou have a way of your own", "yes": "Yes", "no": "No",
-  "habits": "Moves I noticed", "habitsIntro": "I've been watching\nand I know your moves now",
-  "tease": "Everything you did\nadds up to…", "before": "Your AI aura is",
-  "seen": "things seen", "kinds": "kinds of work",
-  "wait": "Opening My Aura…", "fail": "The card didn't load. Check your connection and press again"
+  "cover": "{name}'s year with AI",
+  "coverYou": "Your year with AI",
+  "me": "Me",
+  "level": "things I remember you doing",
+  "levelIntro": [
+   "What did we do this year?\nLet me think back",
+   "I remember more\nthan you might expect"
+  ],
+  "note": "Only what your AI could see",
+  "shift": "Where you went",
+  "shiftIntro": [
+   "Each part of the year\ntook you somewhere else",
+   "January you and December you\nliked different things"
+  ],
+  "built": "What you did",
+  "builtIntro": [
+   "It was never just talk\nYou got to work, too",
+   "For a day with no spark\ncome back to this page"
+  ],
+  "taste": "Your style",
+  "tasteIntro": [
+   "What you like and don't\nYou have a way of your own",
+   "I think I can guess\nyour answer by now"
+  ],
+  "yes": "Yes",
+  "no": "No",
+  "habits": "Moves I noticed",
+  "habitsIntro": [
+   "I've been watching\nand I know your moves now",
+   "You may not notice\nbut you do this a lot"
+  ],
+  "tease": "Everything you did\nadds up to…",
+  "before": "Your AI aura is",
+  "seen": "things seen",
+  "kinds": "kinds of work",
+  "wait": "Opening My Aura…",
+  "fail": "The card didn't load. Check your connection and press again",
+  "bill": "Your receipt",
+  "thanks": "Thank you for stopping by",
+  "billIntro": [
+   "I added up your year\nReceipt?",
+   "A whole year of talking\nTime to settle up"
+  ],
+  "race": "Who took the lead",
+  "raceIntro": [
+   "Everything you worked on\nis at the starting line",
+   "Pick your favourite\nand hold on"
+  ],
+  "ends": "Then and now",
+  "endsLine": "You came a long way",
+  "endsIntro": [
+   "Remember the first things\nof this year?",
+   "Let's go back\nto the start"
+  ],
+  "words": "The words you\nkeep using",
+  "unit": "times",
+  "wordsIntro": [
+   "Some words\njust kept coming back",
+   "If your chats could talk\nthey'd say these words"
+  ],
+  "gacha": "Things you\nreally asked",
+  "gachaIntro": [
+   "Some of your questions\nI still think about",
+   "Turn the machine\nDo you remember this one?"
+  ],
+  "climb": "The one you\nkept coming back to",
+  "climbLine": "things your AI saw",
+  "climbIntro": [
+   "There is one thing\nyou never let go of",
+   "Wherever you went\nyou came back to this"
+  ]
  }
 }

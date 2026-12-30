@@ -1,0 +1,346 @@
+[
+ {
+  "page": "level",
+  "line": "jobs you did with AI this year",
+  "note": "one little one is about 5 jobs",
+  "intro": "You two talked\nquite a lot this year"
+ },
+ {
+  "page": "bill",
+  "title": "Your receipt",
+  "total": "Total",
+  "thanks": "Thank you for a whole year",
+  "intro": "I added up your year.\nReceipt?"
+ },
+ {
+  "page": "race",
+  "title": "Who took the lead",
+  "intro": "Everything you worked on\nis at the starting line",
+  "laps": {
+   "ask": [
+    10,
+    10,
+    16,
+    16,
+    12,
+    6,
+    7,
+    8,
+    11,
+    5,
+    10,
+    7
+   ],
+   "learn": [
+    1,
+    0,
+    5,
+    3,
+    2,
+    5,
+    6,
+    4,
+    5,
+    10,
+    11,
+    5
+   ],
+   "code": [
+    1,
+    3,
+    2,
+    8,
+    11,
+    9,
+    4,
+    2,
+    4,
+    1,
+    4,
+    0
+   ],
+   "system": [
+    5,
+    0,
+    0,
+    0,
+    1,
+    0,
+    6,
+    2,
+    1,
+    1,
+    6,
+    11
+   ],
+   "design": [
+    1,
+    1,
+    0,
+    1,
+    2,
+    3,
+    5,
+    2,
+    1,
+    1,
+    1,
+    3
+   ],
+   "write": [
+    3,
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1
+   ]
+  }
+ },
+ {
+  "page": "shift",
+  "title": "Where you went",
+  "note": "what stood out in each part of the year",
+  "intro": "Your mind travelled\nall year long",
+  "phases": [
+   {
+    "type": "learn",
+    "when": "Jan – Mar",
+    "text": "first steps\nin Rust"
+   },
+   {
+    "type": "code",
+    "when": "Apr – Jul",
+    "text": "a map app\nfor bike rides"
+   },
+   {
+    "type": "system",
+    "when": "Aug – Oct",
+    "text": "one home for\nall your notes"
+   },
+   {
+    "type": "code",
+    "when": "Nov – Dec",
+    "text": "rebuilt the map,\ntwice as quick"
+   }
+  ]
+ },
+ {
+  "page": "weather",
+  "title": "The weather of your year",
+  "months": [
+   21,
+   17,
+   24,
+   29,
+   31,
+   26,
+   30,
+   19,
+   22,
+   18,
+   34,
+   29
+  ],
+  "intro": "Some months it drizzled.\nSome months it poured"
+ },
+ {
+  "page": "built",
+  "title": "What you made",
+  "note": "for days when the spark is low",
+  "intro": "Not just talk.\nThings got finished",
+  "things": [
+   {
+    "type": "code",
+    "icon": "layers",
+    "name": "Slow Roads",
+    "text": "map app, live"
+   },
+   {
+    "type": "code",
+    "icon": "doc",
+    "name": "Tidy Logs",
+    "text": "tiny tool"
+   },
+   {
+    "type": "system",
+    "icon": "calendar",
+    "name": "Week Board",
+    "text": "plans the week"
+   },
+   {
+    "type": "design",
+    "icon": "brush",
+    "name": "Road icons",
+    "text": "24 drawn"
+   }
+  ]
+ },
+ {
+  "page": "series",
+  "title": "Floors you finished",
+  "line": "one lesson, one floor",
+  "unit": "lessons",
+  "intro": "And one thing you did\nto the very end",
+  "sets": [
+   {
+    "name": "Rust basics",
+    "count": 8
+   },
+   {
+    "name": "Map drawing",
+    "count": 5
+   }
+  ]
+ },
+ {
+  "page": "words",
+  "title": "Words that kept\ncoming back",
+  "unit": "chats",
+  "note": "counted in your chat titles",
+  "intro": "If your chats could talk\nthey'd say these words",
+  "words": [
+   {
+    "name": "map",
+    "count": 41
+   },
+   {
+    "name": "bike",
+    "count": 28
+   },
+   {
+    "name": "Rust",
+    "count": 22
+   },
+   {
+    "name": "notes",
+    "count": 16
+   },
+   {
+    "name": "icons",
+    "count": 11
+   },
+   {
+    "name": "rain",
+    "count": 7
+   }
+  ]
+ },
+ {
+  "page": "gacha",
+  "title": "Things you\nreally asked",
+  "intro": "Some of your questions\nI still think about",
+  "things": [
+   {
+    "text": "Do bikes get lonely in winter?",
+    "when": "Jan"
+   },
+   {
+    "text": "Name a road that goes nowhere",
+    "when": "Jun"
+   },
+   {
+    "text": "Is a hill just a slow wall?",
+    "when": "Oct"
+   }
+  ]
+ },
+ {
+  "page": "climb",
+  "title": "The one you\nkept coming back to",
+  "name": "Slow Roads",
+  "count": 34,
+  "line": "chats in 8 months",
+  "intro": "There is one thing\nyou never let go of"
+ },
+ {
+  "page": "ends",
+  "title": "Then and now",
+  "first": {
+   "when": "3 Jan, first of the year",
+   "text": "How do I start with Rust?"
+  },
+  "line": "359 days apart",
+  "last": {
+   "when": "28 Dec, the latest",
+   "text": "Make the map twice as quick"
+  },
+  "intro": "Let's go back\nto the very start"
+ },
+ {
+  "page": "taste",
+  "title": "Your style",
+  "yesWord": "Yes",
+  "noWord": "No",
+  "intro": "You know what\nyou like by now",
+  "yes": [
+   "Fast before fancy",
+   "Big quiet maps",
+   "Plain words"
+  ],
+  "no": [
+   "Pop-ups",
+   "Tiny grey text",
+   "Clever names"
+  ]
+ },
+ {
+  "page": "habits",
+  "title": "Moves I noticed",
+  "intro": "I watched a while.\nYou have signature moves",
+  "things": [
+   {
+    "icon": "again",
+    "name": "Again, better",
+    "text": "rebuilt the map\nfrom an empty file"
+   },
+   {
+    "icon": "lock",
+    "name": "One slip, one rule",
+    "text": "one lost file,\nthen daily copies"
+   },
+   {
+    "icon": "rest",
+    "name": "Knows when to rest",
+    "text": "left the game alone\nuntil next year"
+   }
+  ]
+ },
+ {
+  "page": "guess",
+  "title": "Your busiest month\nwith AI?",
+  "intro": "I counted them all.\nHave a guess",
+  "hint": "Tap your guess",
+  "options": [
+   {
+    "name": "May",
+    "count": 31
+   },
+   {
+    "name": "July",
+    "count": 30
+   },
+   {
+    "name": "November",
+    "count": 34
+   }
+  ],
+  "right": "Yes! 34 jobs in November",
+  "wrong": "Not quite. November, 34 jobs"
+ },
+ {
+  "page": "streak",
+  "title": "The days in a row",
+  "intro": "There was a stretch\nwhen you came daily",
+  "days": 10,
+  "from": "2026-05-04",
+  "line": "days in a row, 4–13 May",
+  "note": "149 days with AI this year"
+ }
+]

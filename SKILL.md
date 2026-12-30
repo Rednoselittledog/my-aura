@@ -51,7 +51,7 @@ python3 titles.py 2026 claude-code codex gemini-cli path/to/export.zip --first-l
 
 Give an export by the full path that `--find` printed, never a whole folder or `*.zip`. The script writes `data/titles.tsv` (date, place, title), prints the months and the first and last date of each place. Helper sessions are skipped. From a chat tool, write the same three columns yourself, tabs between them, the date as YYYY-MM-DD. If it gives only the time of the last message, use that.
 
-**A chat tool that slows you down.** Many give only some pages at once and then make you wait. So don't read from the newest back: ask first for the newest page, then for pages spread over the year (the end of June, March, September, then the other months), then fill in between, and drop doubles. At the first refusal stop calling, wait once as long as it says, try the rest, then go on with what you have. When months are thin or missing, say on the `cover` which part of the year it is, or "บางช่วงของปี 2026" (parts of 2026) when there are holes, leave out `months`, `monthsTitle`, a busiest month, `guess`, `streak` and `shift`, and tell them at the end how many chats you could read.
+**A chat tool that slows you down.** Many give only some pages at once and then make you wait. So don't read from the newest back: ask first for the newest page, then for pages spread over the year (the end of June, March, September, then the other months), then fill in between, and drop doubles. At the first refusal stop calling, wait once as long as it says, try the rest, then go on with what you have. When months are thin or missing, say on the `cover` which part of the year it is, or "บางช่วงของปี 2026" (parts of 2026) when there are holes, leave out `months`, `monthsTitle`, a busiest month, `laps`, `guess`, `streak`, `weather`, `ends` and `shift`, and tell them at the end how many chats you could read.
 
 **Know how much of the year you have.** Claude Code and Gemini CLI keep about 30 days by default. If no place covers the year, name the real span on the `cover` line and don't call it a whole year. If one place covers it and another is short, it is still a year.
 
@@ -63,7 +63,7 @@ Give an export by the full path that `--find` printed, never a whole folder or `
 
 Then sort:
 
-- Give every line one kind, and write the ones you keep to `data/sorted.tsv` (date, kind, title). `python3 titles.py --count data/sorted.tsv` then gives you every number: kinds, months, days, longest run. Don't add them up in your head.
+- Give every line one kind, and write the ones you keep to `data/sorted.tsv` (date, kind, title). `python3 titles.py --count data/sorted.tsv` then gives you every number: kinds, months, days, longest run, both ends of the year, and a set of pages for this person. Don't add them up in your head.
 - Titles and dates are enough. Don't open a chat, and don't use what a tool shows you of its text, except the first line of a chat with no title or one called "New chat".
 - One chat counts as one job, a follow-up chat too. Give it one kind, by what it was for. Between two kinds, take the one that says what they got out of it: to know a thing once is `ask`, to be able to do it is `learn`.
 
@@ -86,11 +86,20 @@ Then sort:
 
 ## 2. Choose the pages
 
-Always first `cover`; always last `tease`, `aura`, `summary`, in that order. In between choose 5 to 8 that suit this person, fewer when the titles don't support them, from what the titles show. A page with less than the smallest amount below is not shown. They are a stock to pick from, not a list to complete.
+Always first `cover`; always last `tease`, `aura`, `summary`, in that order. In between go 5 to 7 of the 15 kinds below, fewer when the titles don't support them. **No two people should get the same recap.** `--count` ends with a set and an order made from this person's own list: start from that. Swap a page for one in reserve when the titles don't support it, or when another one says more about this person. Of `level`, `bill` and `race` take only one: they show the same numbers. Never fall back on the pages of the sample.
+
+Then make each page theirs: write the `title` and the `intro` for what you found, not the sample's words again. A page with less than the smallest amount below is not shown.
 
 | page | shows | good when |
 |---|---|---|
 | `level` | the count, split into kinds | it is bigger than they would guess |
+| `bill` | the counts as a receipt, with a line of thanks | there are 3 kinds or more |
+| `race` | the kinds run against each other. With `laps` they pass each other month by month | 3 kinds or more, best when the lead changed |
+| `weather` | twelve months, one little figure falls for every job, a tap goes to a month | you read the whole year and some months were storms |
+| `words` | 4 to 8 words that come back in the titles, each with how many titles | the words tell who they are |
+| `gacha` | 2 to 5 odd or charming things they asked, in their own words, one for each turn of a machine | one of them makes you smile. Never something private or embarrassing |
+| `climb` | the one thing they came back to most, 3 times or more | they never let go of it |
+| `ends` | the first and the latest thing of the year | you read the whole year, and the two are far apart |
 | `shift` | 2 to 4 dated phases | they moved from one thing to another |
 | `built` | 4 or 6 things with a name that comes back in at least 2 titles. If you can't see that they are finished, call the page "สิ่งที่คุณลงมือทำ" (What you worked on), change its `intro` too, and write the months or the number of chats under each, never "done" | they forget how much is finished |
 | `series` | 1 to 4 sets, 6 to 20 parts in all | they finished something long |
@@ -112,16 +121,19 @@ Start from the sample. This writes `data/me.json` and shows it to you without th
 python3 build.py --start th
 ```
 
-(`en` for English.) Then change `lang`, `name`, `year`, `per`, `work` and `pages`: all of that is made up. Keep `types`, `words` and `credit` as they are, unless you write in another language; then translate `types` and `words`. Leave `music` and `make` empty.
+(`en` for English.) Then change `lang`, `name`, `year`, `per`, `work` and `pages`: all of that is made up. `pages` holds one example of each of the 15 kinds, to show their fields: keep the 5 to 7 you chose, put them in your order and delete the others. Keep `types`, `words` and `credit` as they are, unless you write in another language; then translate `types` and `words`. Leave `music` and `make` empty.
 
 - `work`: `type`, `count`, and `last` (YYYY-MM-DD, settles a tie). The biggest kind decides the card.
 - `guess`: `options` with `name` and `count`, `hint`, and what it says after a `right` or a `wrong` tap. `streak`: `days`, `from` (YYYY-MM-DD), `line` with the dates, and `note` with the days of the whole year.
+- `bill`: `total` (the word before the sum), `thanks`. `race`: `laps`, a line that `--count` prints; leave it out when the months are thin. `weather`: `months`, twelve counts, and `calls` if you want other words for clear, cloudy, rain and storm.
+- `words`: `words` with `name` and `count`, `unit`, `note`. `climb`: `name`, `count`, `line` (what the number counts, in how many months). Pick the words yourself, then let the script count them: `python3 titles.py --count data/sorted.tsv WORD WORD`.
+- `gacha`: `things` with `text` and `when`. `ends`: `first` and `last`, each with `when` and `text`, and `line` with the days between them. `--count` prints both ends.
 - `per`: one little figure stands for this many jobs. Aim for 40 to 80 figures, or 1 when there are fewer jobs.
 - `types`: four texts for each of the ten kinds: class name, long label, short label, two lines for the card.
 - `facts` on `summary`: three at most.
 - `months` on `summary`: twelve counts. They add up to the same total as `work`. If you only have numbers they told you and no months, leave `months` and `monthsTitle` out.
 - `things` on `built`: `type` is the kind that made it. `icon`: `doc` text, `calendar` plans and sheets, `layers` a site, app or set, `clap` film or story, `hand` something to tap or try, `brush` a picture or sign. For `habits`: `again` did it over, `lock` made a rule, `rest` stopped and came back.
-- Longest that sits well, for one line, not counting Thai marks above and below: page title 16, phase line 20, thing name 16, thing text 22, habit name 18, habit line 21, taste 18, fact label 14.
+- Longest that sits well, for one line, not counting Thai marks above and below: page title 16, phase line 20, thing name 16, thing text 22, habit name 18, habit line 21, taste 18, fact label 14, a word 12, a thing asked 44, an end 36, `climb` name 18.
 
 ## 4. Build and look
 

@@ -4,8 +4,9 @@
   python3 titles.py --find                       which places are there? looks at file names only
   python3 titles.py 2026 PLACE [...]             -> data/titles.tsv (date, place, title)
 
-  python3 titles.py --count data/sorted.tsv      kinds, months and longest run of days
-                                                 of the list after sorting (date, kind, title)
+  python3 titles.py --count data/sorted.tsv [WORD ...]
+                                                 every number of the list after sorting (date, kind, title),
+                                                 how many titles hold each WORD, and a set of pages for this person
 
 PLACE is claude-code, codex or gemini-cli, or an export: its .zip as it is, or the unzipped folder.
 
@@ -14,7 +15,7 @@ on this machine. It takes titles and dates only. A session without a title gets 
 add --first-line to take the first 80 characters of its first message instead.
 Nothing leaves this machine.
 """
-import collections, datetime as dt, io, json, os, pathlib, re, sys, zipfile
+import collections, datetime as dt, hashlib, io, json, os, pathlib, random, re, sys, zipfile
 
 home = pathlib.Path.home()
 TOOLS = {  # place: its folder, the names of its files, what it keeps by default
@@ -184,7 +185,28 @@ def find():
         print('  nothing')
 
 
-def count(p):
+def pages(rows, months, run):
+    """a set and an order that come from this person's own list, so two people hardly get the same"""
+    r = random.Random(hashlib.sha256(repr(rows).encode()).hexdigest())
+    kinds, full = len({x[1] for x in rows}), sum(n > 0 for n in months) >= 10
+    top = sorted(months)[-3:]
+    head = [x for x, ok in (('level', len(rows) >= 40), ('bill', kinds > 2), ('race', kinds > 2)) if ok] or ['bill']
+    when = [x for x, ok in (('weather', full), ('guess', full and top[2] > top[1] > top[0]), ('streak', full and run > 4), ('shift', True), ('ends', full)) if ok]
+    what, self_ = ['built', 'series', 'climb', 'words', 'gacha'], ['taste', 'habits']
+    if run >= 10 and 'streak' in when:
+        when.remove('streak')
+        r.shuffle(when)
+        when.insert(0, 'streak')
+    else:
+        r.shuffle(when)
+    r.shuffle(what), r.shuffle(self_)
+    a, b = when[:2], what[:2] + self_[:1]
+    r.shuffle(a), r.shuffle(b)
+    mid = [b[0], a[0], b[1], a[-1] if len(a) > 1 else what[2], b[2]] if r.random() < .5 else [a[0], b[0], b[1], a[-1] if len(a) > 1 else what[2], b[2]]
+    return [r.choice(head)] + mid, [x for x in when[2:] + what[2:] + self_[1:] if x not in mid]
+
+
+def count(p, find=()):
     rows = [x.split('\t') for x in pathlib.Path(p).read_text('utf-8').splitlines() if x.strip()]
     days = sorted({dt.date.fromisoformat(r[0]) for r in rows})
     by, kinds = collections.Counter(r[0][5:7] for r in rows), collections.Counter(r[1] for r in rows)
@@ -196,6 +218,14 @@ def count(p):
         run = run + [b] if (b - a).days == 1 else [b]
         best = max(best, run, key=len)
     print(f'days with a job: {len(days)}, longest run: {len(best)}, {best[0]} to {best[-1]}')
+    rows.sort()
+    print(f'first: {rows[0][0]} {rows[0][-1]}\nlast: {rows[-1][0]} {rows[-1][-1]}\ndays between them: {(days[-1] - days[0]).days}')
+    print('laps for "race":', json.dumps({k: [sum(r[1] == k and r[0][5:7] == f'{m:02}' for r in rows) for m in range(1, 13)] for k, _ in kinds.most_common(6)}))
+    for w in find:
+        hit = [r for r in rows if w.lower() in r[-1].lower()]
+        print(f'"{w}": {len(hit)} titles in {len({r[0][5:7] for r in hit})} months')
+    a, b = pages(rows, [by[f'{m:02}'] for m in range(1, 13)], len(best))
+    print('pages for this person, in this order:', ', '.join(a), '\n  in reserve, when the titles do not support one of them:', ', '.join(b))
 
 
 def main():
@@ -204,8 +234,8 @@ def main():
     FIRST = len(a) < len(sys.argv) - 1
     if a == ['--find']:
         return find()
-    if len(a) == 2 and a[0] == '--count':
-        return count(a[1])
+    if len(a) > 1 and a[0] == '--count':
+        return count(a[1], a[2:])
     if len(a) < 2 or not a[0].isdigit():
         sys.exit(__doc__)
     year, seen, rows = int(a[0]), set(), []

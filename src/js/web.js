@@ -16,20 +16,28 @@ const room=(v,n)=>{v=str(v,200);const w=x=>[...x].reduce((q,c)=>q+(/\p{M}/u.test
 // Thai and English are in this file. For any other language the AI fills AURA.say with short words of its own; a word it leaves out stays English. Class names stay English, so nobody reads them early
 const LANG=(()=>{try{return th?'th':Intl.getCanonicalLocales(String(d.lang||'en'))[0]}catch{return'en'}})(),own_=!th&&!/^en/i.test(LANG),said_=own_&&d.say&&typeof d.say==='object'?d.say:{},span=x=>[...x].length,
 tell=o=>Object.fromEntries(Object.entries(o).map(([k,e])=>{const one=Array.isArray(e)?e[0]:e,v=typeof one==='string'?str(said_[k],200):'';return[k,v&&(!one.includes('{name}')||v.includes('{name}'))?room(v,Math.max(28,span(one)*1.8)):e]}));
-const S=tell(L.say),WORDS=tell({title:'{name}’s AI aura',mine:'My AI aura',go:'Tap to go on',...L.words}),TYPES=Object.fromEntries(KINDS.map(k=>{const t=L.types[k],v=room(said_[k],14);return[k,v?[t[0],v,v,t[3]]:t]}));
+const S=tell(L.say),WORDS=tell({title:'{name}’s AI aura',mine:'My AI aura',go:'Tap to go on',crank:'Turn it',turn:'Turn it and see',...L.words}),TYPES=Object.fromEntries(KINDS.map(k=>{const t=L.types[k],v=room(said_[k],14);return[k,v?[t[0],v,v,t[3]]:t]}));
 const ICON={code:'layers',design:'brush',story:'clap',content:'layers',game:'hand',ask:'doc',study:'doc',system:'calendar',learn:'doc',write:'doc'};
 const list=(v,min,max,f)=>{const a=arr(v).map(f).filter(Boolean).slice(0,max);return a.length>=min?a:[]};
 const phases=list(d.shift,2,4,x=>kind(x[0])&&str(x[1])&&str(x[2])&&{type:kind(x[0]),when:room(x[1],20),text:room(x[2],38)});
 let things=list(d.built,4,6,x=>kind(x[0])&&str(x[1])&&{type:kind(x[0]),icon:ICON[kind(x[0])],name:room(x[1],18),text:room(x[2],20)});if(things.length===5)things.pop();
 const words=v=>list(v,2,3,x=>room(x,20)),yes=words(d.yes),no=words(d.no);
 const habits=list(d.habits,2,3,(x,i)=>str(x[1])&&{icon:['again','lock','rest'].includes(x[0])?x[0]:['again','lock','rest'][i%3],name:room(x[1],18),text:room(x[2],40)});
+// words and the returning thing: the AI names them, the page counts them in the list
+const lines=[...seen],hits=w=>lines.filter(t=>t.slice(t.indexOf(' ')+1).includes(w.toLowerCase())).length;
+const said=arr(d.words).map(x=>room(x,12)).filter((x,i,a)=>x.length>1&&a.indexOf(x)===i).map(x=>({name:x,count:hits(x)})).filter(x=>x.count>1).sort((a,b)=>b.count-a.count).slice(0,8);
+const odd=list(d.odd,2,5,x=>Array.isArray(x)?str(x[0])&&{text:room(x[0],44),when:room(x[1],14)}:str(x)&&{text:room(x,44),when:''});
+const back=str(d.again)&&{name:room(d.again,18),count:hits(str(d.again))},end=v=>Array.isArray(v)&&str(v[0])&&str(v[1])&&{when:room(v[0],24),text:room(v[1],36)},first=end(d.first),last=end(d.last);
 // some assistants write their own name here
-const own=/^(google\s*)?(gemini|bard|chat\s*gpt|gpt|open\s*ai|claude|anthropic|copilot|grok|ai|assistant|user|เจมินาย|แชทจีพีที|คลอด|ผู้ใช้|ผู้ช่วย)([\s\d.\-]|pro|flash|auto|plus|app|opus|sonnet|haiku)*$/i,name=own.test(str(d.name))?'':room(d.name,14),pages=[{page:'cover',line:name?S.cover.replace('{name}',name):S.coverYou},{page:'level',line:S.level,note:S.note,intro:S.levelIntro}];
-if(phases.length)pages.push({page:'shift',title:S.shift,note:S.note,intro:S.shiftIntro,phases});
-if(things.length)pages.push({page:'built',title:S.built,note:'',intro:S.builtIntro,things});
-if(yes.length&&no.length)pages.push({page:'taste',title:S.taste,yesWord:S.yes,noWord:S.no,intro:S.tasteIntro,yes,no});
-if(habits.length)pages.push({page:'habits',title:S.habits,intro:S.habitsIntro,things:habits});
-pages.push({page:'tease',line:S.tease},{page:'aura',before:S.before},{page:'summary',facts:[{value:total,label:S.seen},{value:work.length,label:S.kinds}],note:S.note});
+const own=/^(google\s*)?(gemini|bard|chat\s*gpt|gpt|open\s*ai|claude|anthropic|copilot|grok|ai|assistant|user|เจมินาย|แชทจีพีที|คลอด|ผู้ใช้|ผู้ช่วย)([\s\d.\-]|pro|flash|auto|plus|app|opus|sonnet|haiku)*$/i,name=own.test(str(d.name))?'':room(d.name,14);
+// what this person's data can carry, in groups; the choice and the order come from their own list, so two people hardly get the same
+let h=[...lines.join()+name].reduce((q,c)=>(q*31+c.charCodeAt(0))>>>0,7);const dice=()=>{h=(h+0x6D2B79F5)>>>0;let x=Math.imul(h^h>>>15,h|1);x^=x+Math.imul(x^x>>>7,x|61);return((x^x>>>14)>>>0)/4294967296},mixed=a=>{for(let i=a.length;i-->1;){const j=Math.floor(dice()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},pick=a=>Array.isArray(a)?a[Math.floor(dice()*a.length)]:a,intro=k=>own_&&!str(said_[k+'Intro'])?undefined:pick(S[k+'Intro']);
+const head=pick([work.length>2&&{page:'bill',title:S.bill,total:S.seen,thanks:S.thanks},work.length>2&&work[0].count>3&&{page:'race',title:S.race},{page:'level',line:S.level,note:S.note}].filter(Boolean));
+const when=mixed([phases.length&&{page:'shift',title:S.shift,note:S.note,phases},first&&last&&{page:'ends',title:S.ends,first,last,line:S.endsLine}].filter(Boolean));
+const what=mixed([things.length&&{page:'built',title:S.built,note:'',things},said.length>3&&{page:'words',title:S.words,note:S.note,unit:S.unit,words:said},odd.length&&{page:'gacha',title:S.gacha,things:odd},back&&back.count>2&&{page:'climb',title:S.climb,name:back.name,count:back.count,line:S.climbLine}].filter(Boolean));
+const self_=mixed([yes.length&&no.length&&{page:'taste',title:S.taste,yesWord:S.yes,noWord:S.no,yes,no},habits.length&&{page:'habits',title:S.habits,things:habits}].filter(Boolean));
+const take=[...when.slice(0,1),...what.slice(0,2),...self_.slice(0,1)],more=mixed([...when.slice(1),...what.slice(2),...self_.slice(1)]).slice(0,Math.max(1,5-take.length));
+const pages=[{page:'cover',line:name?S.cover.replace('{name}',name):S.coverYou},...[head,...mixed([...take,...more])].map(p=>({...p,intro:intro(p.page)})),{page:'tease',line:S.tease},{page:'aura',before:S.before},{page:'summary',facts:[{value:total,label:S.seen},{value:work.length,label:S.kinds}],note:S.note}];
 const D={lang:LANG,music:'',name:name||S.me,year:str(d.year,4)||'2026',per:Math.max(1,Math.ceil(total/80)),yard:Math.max(1,60/work[0].count),work,pages,words:th?L.words:WORDS,types:TYPES,credit:L.credit,make:''};
 const load=()=>{say(S.wait);const s=document.createElement('script');window.AURA_CARD=LOOK=>{s.remove();delete window.AURA_CARD;const y=document.createElement('style');const text=JSON.stringify([D.name,D.pages,D.words,D.types]);y.textContent=(/[\u0100-\u036f\u1e00-\u1eff]/.test(text)?CSS.replace(/@font-face\{(?![^}]*unicode-range)[^}]*\}/g,''):CSS)+(innerHeight<440?'html,body{height:auto}body{overflow:auto}#stage{height:660px}':'');document.head.append(y);document.documentElement.lang=D.lang;document.body.removeAttribute('style');document.body.innerHTML=BODY;app(LOOK,D);if(own_)fit()};
 s.onerror=()=>{s.remove();say(S.fail,load)};s.src=BASE+(KINDS.indexOf(work[0].type)+1)+'.js';document.head.append(s)};load();

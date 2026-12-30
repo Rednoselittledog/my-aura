@@ -26,15 +26,17 @@ def check(d):
     if not any(w['count'] > 0 for w in d['work']):
         sys.exit('"work" has no jobs in it')
     # what the page would drop or trip over without a word
-    need = {'shift': ('phases', 2), 'built': ('things', 4), 'habits': ('things', 2), 'taste': ('yes', 2), 'guess': ('options', 2)}
+    need = {'shift': ('phases', 2), 'built': ('things', 4), 'habits': ('things', 2), 'taste': ('yes', 2), 'guess': ('options', 2), 'words': ('words', 4), 'gacha': ('things', 2)}
     names = [p.get('page') for p in d['pages']]
-    known = 'cover level shift built series taste habits guess streak tease aura summary'.split()
+    known = 'cover level bill race shift weather built series words gacha climb ends taste habits guess streak tease aura summary'.split()
     for n in names:
         if n not in known:
             sys.exit('unknown page "%s". Use: %s' % (n, ', '.join(known)))
     for n in ('cover', 'tease', 'aura', 'summary'):
         if n not in names:
             sys.exit('the page "%s" is missing' % n)
+    if len(names) > 12 and not os.environ.get('AURA_ALL'):
+        sys.exit('%d pages are too many. Keep 5 to 7 between the cover and the pack, those that suit this person' % (len(names) - 4))
     total = sum(w['count'] for w in d['work'])
     for p in d['pages']:
         n = p['page']
@@ -42,12 +44,19 @@ def check(d):
             if x.get('type') and x['type'] not in KINDS:
                 sys.exit('unknown kind "%s" on the page "%s"' % (x['type'], n))
         if n in need and len(p.get(need[n][0], [])) < need[n][1] or n == 'taste' and len(p.get('no', [])) < 2 \
-                or n == 'streak' and p.get('days', 0) < 5 \
+                or n == 'streak' and p.get('days', 0) < 5 or n == 'climb' and p.get('count', 0) < 3 \
+                or n == 'ends' and not (p.get('first') and p.get('last')) \
+                or n in ('bill', 'race') and len(d['work']) < (2 if n == 'bill' else 3) \
                 or n == 'series' and sum(x['count'] for x in p.get('sets', [])) < 6:
             print('note: "%s" has too little on it, so it will not be shown (SKILL.md, step 2)' % n)
         c = [o['count'] for o in p.get('options', [])]
         if len(c) > 4 or len(set(c)) < len(c):
             sys.exit('"guess" needs 2 to 4 answers with different counts, the biggest one is right')
+        if len(p.get('months') or [0] * 12) != 12:
+            sys.exit('"months" on "%s" needs twelve counts' % n)
+        for k, v in p.get('laps', {}).items():
+            if len(v) != 12 or sum(v) != sum(w['count'] for w in d['work'] if w['type'] == k):
+                sys.exit('"laps" of "%s" need twelve counts that add up to its count in "work"' % k)
         if p.get('months') and sum(p['months']) != total:
             sys.exit('"months" add up to %d, "work" adds up to %d. They must be the same jobs.' % (sum(p['months']), total))
 
@@ -110,6 +119,9 @@ def start(lang):
     out = at('data', 'me.json')
     if os.path.exists(out):
         sys.exit(out + ' is there already')
+    # an example of every kind of page stands in the middle: keep the few that suit the person, delete the others
+    ends = {p['page']: p for p in d['pages']}
+    d['pages'] = [ends['cover']] + json.loads(text(at('data', 'stock.%s.json' % lang))) + [ends[k] for k in ('tease', 'aura', 'summary')]
     json.dump(d, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     d['types'] = '(in the file, not shown: the class names are a surprise)'
     d.pop('words')

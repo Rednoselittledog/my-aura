@@ -40,32 +40,44 @@
    "line": "Robin and AI, one year"
   },
   {
-   "page": "level",
-   "line": "jobs you did with AI this year",
-   "note": "one little one is about 5 jobs",
-   "intro": "You two talked\nquite a lot this year"
+   "page": "bill",
+   "title": "Your receipt",
+   "total": "Total",
+   "thanks": "Thank you for a whole year",
+   "intro": "I added up your year.\nReceipt?"
   },
   {
-   "page": "guess",
-   "title": "Your busiest month\nwith AI?",
-   "intro": "I counted them all.\nHave a guess",
-   "hint": "Tap your guess",
-   "options": [
+   "page": "words",
+   "title": "Words that kept\ncoming back",
+   "unit": "chats",
+   "note": "counted in your chat titles",
+   "intro": "If your chats could talk\nthey'd say these words",
+   "words": [
     {
-     "name": "May",
-     "count": 31
+     "name": "map",
+     "count": 41
     },
     {
-     "name": "July",
-     "count": 30
+     "name": "bike",
+     "count": 28
     },
     {
-     "name": "November",
-     "count": 34
+     "name": "Rust",
+     "count": 22
+    },
+    {
+     "name": "notes",
+     "count": 16
+    },
+    {
+     "name": "icons",
+     "count": 11
+    },
+    {
+     "name": "rain",
+     "count": 7
     }
-   ],
-   "right": "Yes! 34 jobs in November",
-   "wrong": "Not quite. November, 34 jobs"
+   ]
   },
   {
    "page": "shift",
@@ -96,38 +108,6 @@
    ]
   },
   {
-   "page": "built",
-   "title": "What you made",
-   "note": "for days when the spark is low",
-   "intro": "Not just talk.\nThings got finished",
-   "things": [
-    {
-     "type": "code",
-     "icon": "layers",
-     "name": "Slow Roads",
-     "text": "map app, live"
-    },
-    {
-     "type": "code",
-     "icon": "doc",
-     "name": "Tidy Logs",
-     "text": "tiny tool"
-    },
-    {
-     "type": "system",
-     "icon": "calendar",
-     "name": "Week Board",
-     "text": "plans the week"
-    },
-    {
-     "type": "design",
-     "icon": "brush",
-     "name": "Road icons",
-     "text": "24 drawn"
-    }
-   ]
-  },
-  {
    "page": "streak",
    "title": "The days in a row",
    "intro": "There was a stretch\nwhen you came daily",
@@ -135,23 +115,6 @@
    "from": "2026-05-04",
    "line": "days in a row, 4–13 May",
    "note": "149 days with AI this year"
-  },
-  {
-   "page": "taste",
-   "title": "Your style",
-   "yesWord": "Yes",
-   "noWord": "No",
-   "intro": "You know what\nyou like by now",
-   "yes": [
-    "Fast before fancy",
-    "Big quiet maps",
-    "Plain words"
-   ],
-   "no": [
-    "Pop-ups",
-    "Tiny grey text",
-    "Clever names"
-   ]
   },
   {
    "page": "habits",
@@ -174,6 +137,20 @@
      "text": "left the game alone\nuntil next year"
     }
    ]
+  },
+  {
+   "page": "ends",
+   "title": "Then and now",
+   "first": {
+    "when": "3 Jan, first of the year",
+    "text": "How do I start with Rust?"
+   },
+   "line": "359 days apart",
+   "last": {
+    "when": "28 Dec, the latest",
+    "text": "Make the map twice as quick"
+   },
+   "intro": "Let's go back\nto the very start"
   },
   {
    "page": "tease",
