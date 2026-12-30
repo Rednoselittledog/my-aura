@@ -1,0 +1,24 @@
+{
+ "th": {
+  "cover": "ปีนี้ของ{name}กับ AI", "coverYou": "ปีนี้ของคุณกับ AI", "me": "ฉัน",
+  "level": "เรื่องที่ฉันจำได้ว่าคุณทำ", "levelIntro": "ปีนี้เราทำอะไรกันบ้างนะ\nขอฉันนึกย้อนดูก่อน", "note": "นับเท่าที่ AI เห็น ไม่ใช่ทั้งปี",
+  "shift": "ใจคุณเดินทาง", "shiftIntro": "แต่ละช่วงของปี\nใจคุณไปคนละที่เลย",
+  "built": "สิ่งที่คุณลงมือทำ", "builtIntro": "คุยอย่างเดียวซะที่ไหน\nคุณลงมือทำจริงด้วย",
+  "taste": "สไตล์ของคุณ", "tasteIntro": "เรื่องที่ชอบไม่ชอบ\nคุณก็มีทางของตัวเอง", "yes": "เอา", "no": "ไม่เอา",
+  "habits": "ท่าไม้ตายที่ฉันเห็น", "habitsIntro": "แอบดูอยู่นาน\nเห็นท่าประจำคุณแล้ว",
+  "tease": "ทุกอย่างที่คุณทำ\nรวมกันเป็น…", "before": "ออร่าของคุณคือ",
+  "seen": "เรื่องที่ AI เห็น", "kinds": "แบบที่คุณทำ",
+  "wait": "กำลังเปิด My Aura…", "fail": "โหลดการ์ดไม่ได้ ลองเช็กเน็ตแล้วกดอีกครั้ง"
+ },
+ "en": {
+  "cover": "{name}'s year with AI", "coverYou": "Your year with AI", "me": "Me",
+  "level": "things I remember you doing", "levelIntro": "What did we do this year?\nLet me think back", "note": "Only what your AI could see",
+  "shift": "Where you went", "shiftIntro": "Each part of the year\ntook you somewhere else",
+  "built": "What you did", "builtIntro": "It was never just talk\nYou got to work, too",
+  "taste": "Your style", "tasteIntro": "What you like and don't\nYou have a way of your own", "yes": "Yes", "no": "No",
+  "habits": "Moves I noticed", "habitsIntro": "I've been watching\nand I know your moves now",
+  "tease": "Everything you did\nadds up to…", "before": "Your aura is",
+  "seen": "things seen", "kinds": "kinds of work",
+  "wait": "Opening My Aura…", "fail": "The card didn't load. Check your connection and press again"
+ }
+}

@@ -3,6 +3,7 @@
 
     python3 build.py data/sample.th.json docs/index.html
     python3 build.py --start th        copy the sample to data/me.json and show it without the class names
+    python3 build.py --web app1        write web/ for chat apps that show a small page (the tag it is served from)
 
 Only needs Python 3. The card is the drawn one of the kind with the most jobs.
 """
@@ -51,25 +52,57 @@ def check(d):
             sys.exit('"months" add up to %d, "work" adds up to %d. They must be the same jobs.' % (sum(p['months']), total))
 
 
-def main(src, out):
-    d = json.loads(text(src))
-    check(d)
-    # most jobs wins; on a tie the later "last" date, then the order above (the page uses the same rule)
-    mine = sorted(d['work'], key=lambda w: (w['count'], w.get('last', ''), -KINDS.index(w['type'])))[-1]['type']
-    card = json.loads(text(at('cards', mine, 'kit.json')))
-    card['img'] = {os.path.basename(f)[:-5]: 'data:image/webp;base64,' + b64(f) for f in sorted(glob.glob(at('cards', mine, '*.webp')))}
+def look(kind):
+    card = json.loads(text(at('cards', kind, 'kit.json')))
+    card['img'] = {os.path.basename(f)[:-5]: 'data:image/webp;base64,' + b64(f) for f in sorted(glob.glob(at('cards', kind, '*.webp')))}
+    return json.dumps(card)
+
+
+def page():
     s = text(at('src', 'page.html'))
     for k in ('music', 'card', 'face', 'picture', 'film', 'live'):
         s = s.replace('@@%sjs@@' % k, text(at('src', 'js', k + '.js')).strip())
     s = s.replace('@@by@@', b64(at('src', 'by.webp')))
     for f in glob.glob(at('src', 'fonts', '*.woff2')):
         s = s.replace('@@%s@@' % os.path.basename(f)[:-6], b64(f))
-    s = s.replace('@@card@@', json.dumps(card))
+    return s
+
+
+def main(src, out):
+    d = json.loads(text(src))
+    check(d)
+    # most jobs wins; on a tie the later "last" date, then the order above (the page uses the same rule)
+    mine = sorted(d['work'], key=lambda w: (w['count'], w.get('last', ''), -KINDS.index(w['type'])))[-1]['type']
+    s = page().replace('@@card@@', look(mine))
     s = s.replace('<html lang="th">', '<html lang="%s">' % d['lang'])
     s = s.replace('@@data@@', json.dumps(d, ensure_ascii=False, indent=1).replace('<', '\\u003c'))
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     open(out, 'w', encoding='utf-8').write(s)
     print('%s: ready, %d KB' % (out, len(s.encode()) // 1024))  # the class stays a surprise
+
+
+def web(tag):
+    """web/aura.js is the whole page without data, web/1.js to web/10.js are the cards. See src/js/web.js."""
+    s = page()
+    cut = lambda a, b: s[s.index(a) + len(a):s.index(b, s.index(a))]
+    app = s[s.rindex('<script>') + 8:s.rindex('</script>')]
+    app = app.replace('LOOK=/*card*/@@card@@,', '').replace("D=JSON.parse($('data').textContent),", '')
+    assert '@@' not in app and 'LOGO=' in app
+    words = {}
+    for l in ('th', 'en'):
+        d = json.loads(text(at('data', 'sample.%s.json' % l)))
+        words[l] = {k: d[k] for k in ('words', 'types', 'credit')}
+        words[l]['say'] = json.loads(text(at('src', 'web.json')))[l]
+    js = lambda v: json.dumps(v, ensure_ascii=False)
+    out = text(at('src', 'js', 'web.js')).replace('@@@tag@@', '@' + tag)
+    for k, v in (('kinds', js(KINDS)), ('words', js(words)), ('css', js(cut('<style>', '</style>'))),
+                 ('body', js(cut('<body>', '<script>'))), ('app', app)):
+        out = out.replace('@@%s@@' % k, v)
+    os.makedirs(at('web'), exist_ok=True)
+    open(at('web', 'aura.js'), 'w', encoding='utf-8').write(out)
+    for i, k in enumerate(KINDS):
+        open(at('web', '%d.js' % (i + 1)), 'w', encoding='utf-8').write('AURA_CARD(%s)' % look(k))
+    print('web/: ready for the tag %s, aura.js is %d KB' % (tag, len(out.encode()) // 1024))
 
 
 def start(lang):
@@ -86,6 +119,8 @@ def start(lang):
 if __name__ == '__main__':
     if len(sys.argv) == 3 and sys.argv[1] == '--start' and sys.argv[2] in ('th', 'en'):
         sys.exit(start(sys.argv[2]))
+    if len(sys.argv) == 3 and sys.argv[1] == '--web':
+        sys.exit(web(sys.argv[2]))
     if len(sys.argv) != 3:
         sys.exit(__doc__)
     main(*sys.argv[1:])
