@@ -31,9 +31,17 @@ Look, without opening anything yet:
 
   It knows Claude Code, Codex, Gemini CLI, and exports of Claude or ChatGPT in Downloads. Antigravity can't be read yet.
 
-**Then ask, in two or three lines:** may I read these? Name the places you found. Say that you use only titles and dates (the first line, where a chat has no title), that they go through you, the AI, and, if a tool also returns what was said in the chats, that it does. Nothing else goes in this message. For example:
+**Then ask, in three short lines:**
 
-> เจอประวัติแชทของคุณในแอปนี้ กับ Claude Code ในเครื่อง ขออ่านได้ไหม ฉันจะใช้แค่ชื่อแชทกับวันที่ ถ้าไม่มีชื่อจะดูบรรทัดแรก ข้อมูลจะผ่านฉันที่เป็น AI และเครื่องมือของแอปนี้ส่งเนื้อหาแชทมาด้วย
+1. The question: may I read your chats here? Name the place you found.
+2. What you use: titles and dates, and that they go through you, the AI. If the tool also returns what was said in the chats, say so in the same line.
+3. What this round leaves out, such as a computer that isn't connected or an app that can't be read yet. Only that it is left out: no how-to, no export, no offer.
+
+> ขออ่านแชทของคุณในแอปนี้ได้ไหม
+> ฉันใช้แค่ชื่อแชทกับวันที่ ข้อมูลจะผ่านฉันที่เป็น AI และเครื่องมือนี้ส่งเนื้อหาแชทมาด้วย
+> รอบนี้ไม่รวมงานในคอมของคุณ
+
+Drop line 3 when nothing is left out. Nothing else goes in this message.
 
 Wait for the yes. Before it, open nothing and call no tool that returns chats, not even to try it. After it, read only the places they agreed to, every page of the list back to January, and go on to the finished page without stopping:
 
@@ -41,7 +49,9 @@ Wait for the yes. Before it, open nothing and call no tool that returns chats, n
 python3 titles.py 2026 claude-code codex gemini-cli path/to/export.zip --first-line
 ```
 
-Give an export by the full path that `--find` printed, never a whole folder or `*.zip`. The script writes `data/titles.tsv` (date, place, title), prints the months and the first and last date of each place. Helper sessions are skipped. From a chat tool, write the same three columns yourself, tabs between them, the date as YYYY-MM-DD.
+Give an export by the full path that `--find` printed, never a whole folder or `*.zip`. The script writes `data/titles.tsv` (date, place, title), prints the months and the first and last date of each place. Helper sessions are skipped. From a chat tool, write the same three columns yourself, tabs between them, the date as YYYY-MM-DD. If it gives only the time of the last message, use that.
+
+**A chat tool that slows you down.** Many give only some pages at once and then make you wait. So don't read from the newest back: ask first for a page from the middle of every month, then fill in between, and drop doubles. Wait once if it asks for a few minutes, then go on with what you have. When months are thin or missing, say on the `cover` which part of the year it is, leave out `months`, `monthsTitle`, a busiest month and `shift`, and tell them at the end how many chats you could read.
 
 **Know how much of the year you have.** Claude Code and Gemini CLI keep about 30 days by default. If no place covers the year, name the real span on the `cover` line and don't call it a whole year. If one place covers it and another is short, it is still a year.
 
@@ -82,7 +92,7 @@ Always first `cover`; always last `tease`, `aura`, `summary`, in that order. In 
 |---|---|---|
 | `level` | the count, split into kinds | it is bigger than they would guess |
 | `shift` | 2 to 4 dated phases | they moved from one thing to another |
-| `built` | 4 or 6 things with a name that comes back in the titles. If you can't see that they are finished, call the page "สิ่งที่คุณลงมือทำ" (What you worked on), change its `intro` too, and write the months or the number of chats under each, never "done" | they forget how much is finished |
+| `built` | 4 or 6 things with a name that comes back in at least 2 titles. If you can't see that they are finished, call the page "สิ่งที่คุณลงมือทำ" (What you worked on), change its `intro` too, and write the months or the number of chats under each, never "done" | they forget how much is finished |
 | `series` | 1 to 4 sets, 6 to 20 parts in all | they finished something long |
 | `taste` | 2 or 3 likes and as many dislikes, from their own corrections or what you already know of them. Titles alone rarely tell: then skip it | they design or edit |
 | `habits` | 2 or 3 things that come back in the titles, with how often or when as the line under each | the same work comes back in the titles |
@@ -116,7 +126,7 @@ python3 build.py --start th
 python3 build.py data/me.json out/index.html
 ```
 
-Look at it yourself, at phone size (about 411 x 750), if you can open a browser. A tap on the right half goes on, the pack opens with a slide along its dashed line. Check on every page that no text is cut or covered, the card too. Then hand it over in a few lines and nothing more:
+Look at it yourself, at phone size (about 411 x 750), if you can open a browser. A tap on the right half or the right arrow key goes on, the pack opens with a slide along its dashed line or that key. Give each page 5 seconds, the count on `level` takes a while. Check on every page that no text is cut or covered, the card too. Then hand it over in a few lines and nothing more:
 
 - the page: on their computer the full path; in a chat app the file itself, or a private page in the app if it makes those, because a path is no use there. Tell them to tap to go on and slide along the line to open the pack
 - which months it covers, how many chats it counts, how many you left out as private and how many you couldn't sort; if months are missing, that an export would fill them
