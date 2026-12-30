@@ -5,13 +5,13 @@ th:`ค้นแชทเก่าของฉันในปี 2026 ว่า�
 
 แล้วตอบเป็น JSON ก้อนเดียวในกล่องโค้ดตามแบบนี้ ฉันจะก๊อปไปวางในเว็บ My Aura เอง ไม่ต้องเขียนเว็บ ไม่ต้องสร้างไฟล์ และไม่ต้องพิมพ์อะไรนอกกล่อง
 
-{"lang":"","name":"","list":[],"shift":[],"built":[],"yes":[],"no":[],"habits":[],"words":[],"again":"","odd":[],"first":[],"last":[]}
+{"lang":"","name":"","list":[],"shift":[],"built":[],"yes":[],"no":[],"habits":[],"words":[],"again":"","odd":[],"first":[],"last":[],"life":[]}
 
 กฎ
 - ใส่เฉพาะเรื่องที่เห็นจริง ห้ามเดา ช่องไหนไม่มีหรือได้ไม่ถึงจำนวนที่บอก ให้เว้นว่างแบบเดิม
 - ถ้าเห็นไม่ถึง 3 เรื่อง พิมพ์แค่บรรทัดเดียวว่า "พิมพ์มา 2-3 อย่างที่ปีนี้ใช้ AI ทำ" พอฉันตอบแล้วให้ทำเลย ถามได้ครั้งเดียว
-- เรื่องสุขภาพใส่ได้แค่คำกว้าง ๆ ใน list เช่น "ask ถามเรื่องสุขภาพ" ไม่เกิน 3 บรรทัด ไม่ใส่เดือน ห้ามมีชื่อโรค ยา อาการ ผลตรวจ หรืออวัยวะ ถ้าเป็นวิชาเรียนหรืองานวิจัยใส่ชื่อได้ตามปกติ
-- ไม่ใส่เรื่องเงิน ความรัก การหางาน งานลูกค้า การทำร้ายตัวเอง การกินผิดปกติ การถูกทำร้าย การย้ายประเทศ และเรื่องของคนอื่น ไม่ต้องบอกว่าไม่ได้ใส่อะไร
+- เรื่องสุขภาพ เงิน ความรัก การหางาน และการย้ายประเทศ ใส่แค่คำกว้าง ๆ และเฉพาะใน list กับ life เช่น "ask เรื่องความรัก" "write เรซูเม่สมัครงาน" ห้ามมีชื่อโรค ยา อาการ ผลตรวจ อวัยวะ จำนวนเงิน หนี้ วีซ่า ชื่อคน หรือชื่อบริษัท สุขภาพไม่เกิน 3 บรรทัด ไม่ใส่เดือน ถ้าเป็นวิชาเรียน งานวิจัย หรือแอปที่ทำ ใส่ชื่อได้ตามปกติ
+- ไม่ใส่งานลูกค้า การทำร้ายตัวเอง การกินผิดปกติ การถูกทำร้าย และเรื่องของคนอื่น ไม่ต้องบอกว่าไม่ได้ใส่อะไร
 
 แต่ละช่อง
 lang: รหัสภาษาที่ฉันพิมพ์คุยบ่อยที่สุด เช่น th en และเขียนทุกช่องเป็นภาษานั้น
@@ -26,19 +26,20 @@ words: 5-8 คำที่ซ้ำใน list ตั้งแต่ 2 บรร
 again: คำเดียวที่ซ้ำใน list ตั้งแต่ 3 บรรทัด
 odd: 2-5 คำถามแปลกหรือน่ารักที่ฉันถามจริง แบบ ["คำถาม ไม่เกิน 40 ตัว","มี.ค."]
 first, last: เรื่องแรกและเรื่องล่าสุดที่รู้เดือนจริง ต้องคนละเรื่อง แบบ ["ม.ค.","เรื่องอะไร ไม่เกิน 30 ตัว"]
+life: 1-3 เรื่องใหญ่ในชีวิตที่เห็นชัดว่าฉันเจอเองปีนี้ แบบ ["job",3] คือ คำอังกฤษกับเลขเดือน ไม่รู้เดือนไม่ต้องใส่ เลือกได้แค่ 7 คำนี้: job หางาน | money เรื่องเงิน | love ความรัก | home ย้ายบ้าน | country ย้ายประเทศ | exam สอบ | tired เหนื่อยกับงาน
 
 #my-aura`,
 en:`Search my past chats from 2026. What did I use AI for? Search several times with different words, use your memory of me too, and find as much as you can.
 
 Then answer with one JSON object in a code box, in the shape below. I will paste it into the My Aura site myself, so don't build a page, don't make a file and don't type anything outside the box.
 
-{"lang":"","name":"","list":[],"shift":[],"built":[],"yes":[],"no":[],"habits":[],"words":[],"again":"","odd":[],"first":[],"last":[]}
+{"lang":"","name":"","list":[],"shift":[],"built":[],"yes":[],"no":[],"habits":[],"words":[],"again":"","odd":[],"first":[],"last":[],"life":[]}
 
 Rules
 - Put in only what you really saw. Never guess. Leave a field empty, as it is, when you have nothing for it or fewer than it asks for.
 - If you see fewer than 3 things, say only this one line: "Type 2 or 3 things you used AI for this year." When I answer, make it. Ask only once.
-- Health goes in only as broad words in list, like "ask health questions": 3 lines at most, no month, and no condition, medicine, symptom, test result or body part. A course or research project keeps its title.
-- Leave out money, relationships, job hunting, work for clients, self-harm, eating disorders, abuse, immigration, and anything about other people. Don't say that you left anything out.
+- Health, money, love, job hunting and moving country go in only as broad words, and only in list and life, like "ask about love" or "write a resume". No condition, medicine, symptom, test result, body part, amount, debt, visa, or name of a person or company. Health: 3 lines at most, no month. A course, research project or app keeps its title.
+- Leave out work for clients, self-harm, eating disorders, abuse, and anything about other people. Don't say that you left anything out.
 
 Fields
 lang: the code of the language I type in most, like en or th. Write every field in that language.
@@ -53,6 +54,7 @@ words: 5-8 words that come up in 2 or more lines of list, spelled as they are th
 again: the one word that comes up in 3 or more lines of list
 odd: 2-5 strange or cute things I really asked, like ["the question, 40 letters at most","Mar"]
 first, last: the first and the latest thing whose month you know, two different ones, like ["Jan","what it was, 30 letters at most"]
+life: 1-3 big things in life that I plainly went through myself this year, like ["job",3]: the word and the number of the month, or no month if you don't know it. Only these 7 words: job (looking for one) | money | love | home (moving) | country (moving) | exam | tired (from work)
 
 #my-aura`};
 const WORDS={

@@ -80,15 +80,15 @@ Then sort:
 | `learn` | lessons, practice |
 | `write` | documents, translation |
 
-**Health and medical chats count, in broad words only.** Give each its kind like any other, and write the title in `data/sorted.tsv` as "health questions", "how the body works" or something as wide. Never a condition, medicine, symptom, test result or body part, or whose health it is. They are only counted: no page shows them, so no `words`, `gacha`, `climb`, `habits`, `taste`, `ends`, `built` or `shift` text about them, and no joke. A medical course, study or project is ordinary work and keeps its title.
+**Health, money, love, job hunting and moving country count, in broad words only.** Give each its kind like any other, and write the title in `data/sorted.tsv` as "health questions", "saving money", "about love", "a resume" or something as wide. Never a condition, medicine, symptom, test result or body part, never an amount, debt, salary or visa, never the name of a person or company, or whose it is. They are only counted: no `words`, `gacha`, `climb`, `habits`, `taste`, `ends`, `built` or `shift` text about them, and no joke. The one page that may name them is `life`, and never health. A course, study, project or app on one of these is ordinary work and keeps its title.
 
-**Leave out completely:** self-harm, eating disorders, abuse, money, job hunting, relationships, immigration, clients, and what is about other people. When in doubt, leave it out: nobody checks before the page is made. Do it without a word: never name these topics, say that you left something out, or count it, in the chat or on the page. People share their screens.
+**Leave out completely:** self-harm, eating disorders, abuse, clients, and what is about other people. When in doubt, leave it out: nobody checks before the page is made. Do it without a word: never name these topics, say that you left something out, or count it, in the chat or on the page. People share their screens.
 
 **Every number is counted from titles and dates, or told by the person.** Never estimate one to fill a page. If the titles don't support a page, skip it: two good pages are better than a guessed third. A title that says nothing goes to "could not sort", not to a guess.
 
 ## 2. Choose the pages
 
-Always first `cover`; always last `tease`, `aura`, `summary`, in that order. In between go 5 to 7 of the 15 kinds below, fewer when the titles don't support them. **No two people should get the same recap.** `--count` ends with a set and an order made from this person's own list: start from that. Swap a page for one in reserve when the titles don't support it, or when another one says more about this person. Of `level`, `bill` and `race` take only one: they show the same numbers. Never fall back on the pages of the sample.
+Always first `cover`; always last `tease`, `aura`, `summary`, in that order. In between go 5 to 7 of the 16 kinds below, fewer when the titles don't support them. **No two people should get the same recap.** `--count` ends with a set and an order made from this person's own list: start from that. Swap a page for one in reserve when the titles don't support it, or when another one says more about this person. Of `level`, `bill` and `race` take only one: they show the same numbers. Never fall back on the pages of the sample.
 
 Then make each page theirs: write the `title` and the `intro` for what you found, not the sample's words again. A page with less than the smallest amount below is not shown.
 
@@ -102,6 +102,7 @@ Then make each page theirs: write the `title` and the `intro` for what you found
 | `gacha` | 2 to 5 odd or charming things they asked, in their own words, one for each turn of a machine | one of them makes you smile. Never something private or embarrassing |
 | `climb` | the one thing they came back to most, 3 times or more | they never let go of it |
 | `ends` | the first and the latest thing of the year | you read the whole year, and the two are far apart |
+| `life` | 1 to 3 big things of life that they came through themselves, big wisp, small clouds. It goes last, right before `tease` | the chats plainly show them. Never guess one |
 | `shift` | 2 to 4 dated phases | they moved from one thing to another |
 | `built` | 4 or 6 things with a name that comes back in at least 2 titles. If you can't see that they are finished, call the page "สิ่งที่คุณลงมือทำ" (What you worked on), change its `intro` too, and write the months or the number of chats under each, never "done" | they forget how much is finished |
 | `series` | 1 to 4 sets, 6 to 20 parts in all | they finished something long |
@@ -113,6 +114,7 @@ Then make each page theirs: write the `title` and the `intro` for what you found
 - `intro` on a page adds a short teasing line before it. Use `\n` to break it.
 - Put lively pages (`cover`, `level`, `tease`) between quiet ones.
 - In `habits`, describe acts, never character. In every `intro`, tease, but claim nothing you didn't count.
+- `life` is warm: the person comes first, the hard thing is small. Say that they came this far, never how a thing ended, never "remember when", no pity and no advice. Keep the sample's `title`, `note`, `line` and `intro`, or stay that close. It has no share button and is not in the film.
 - In `shift`, the kind of a phase is the one whose share there is clearly above its share of the year, half as much again or more, with at least 5 chats. If fewer than two phases have one, leave the page out.
 
 ## 3. Write `data/me.json`
@@ -123,13 +125,14 @@ Start from the sample. This writes `data/me.json` and shows it to you without th
 python3 build.py --start th
 ```
 
-(`en` for English.) Then change `lang`, `name`, `year`, `per`, `work` and `pages`: all of that is made up. `pages` holds one example of each of the 15 kinds, to show their fields: keep the 5 to 7 you chose, put them in your order and delete the others. Keep `types`, `words` and `credit` as they are, unless you write in another language; then translate `types` and `words`. Leave `music` and `make` empty.
+(`en` for English.) Then change `lang`, `name`, `year`, `per`, `work` and `pages`: all of that is made up. `pages` holds one example of each of the 16 kinds, to show their fields: keep the 5 to 7 you chose, put them in your order and delete the others. Keep `types`, `words` and `credit` as they are, unless you write in another language; then translate `types` and `words`. Leave `music` and `make` empty.
 
 - `work`: `type`, `count`, and `last` (YYYY-MM-DD, settles a tie). The biggest kind decides the card.
 - `guess`: `options` with `name` and `count`, `hint`, and what it says after a `right` or a `wrong` tap. `streak`: `days`, `from` (YYYY-MM-DD), `line` with the dates, and `note` with the days of the whole year.
 - `bill`: `total` (the word before the sum), `thanks`. `race`: `laps`, a line that `--count` prints; leave it out when the months are thin. `weather`: `months`, twelve counts, and `calls` if you want other words for clear, cloudy, rain and storm.
 - `words`: `words` with `name` and `count`, `unit`, `note`. `climb`: `name`, `count`, `line` (what the number counts, in how many months). Pick the words yourself, then let the script count them: `python3 titles.py --count data/sorted.tsv WORD WORD`.
 - `gacha`: `things` with `text` and `when`. `ends`: `first` and `last`, each with `when` and `text`, and `line` with the days between them. `--count` prints both ends.
+- `life`: `things` with `topic`, `name` and `when` (a month, or empty). `topic` is one of `job`, `money`, `love`, `home` (moved home), `country` (moved country), `exam`, `tired` (from work), and `name` says just that and nothing more. `note`, `line`.
 - `per`: one little figure stands for this many jobs. Aim for 40 to 80 figures, or 1 when there are fewer jobs.
 - `types`: four texts for each of the ten kinds: class name, long label, short label, two lines for the card.
 - `facts` on `summary`: three at most.

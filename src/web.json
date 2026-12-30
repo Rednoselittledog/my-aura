@@ -71,7 +71,23 @@
    "มีเรื่องหนึ่ง\nที่คุณไม่ยอมปล่อยเลย",
    "ไปไหนไกลแค่ไหน\nคุณก็วนกลับมาเรื่องนี้"
   ],
-  "byMonth": "{n} เรื่องที่รู้เดือน"
+  "byMonth": "{n} เรื่องที่รู้เดือน",
+  "life": "คุณผ่านมา\nถึงตรงนี้แล้ว",
+  "lifeNote": "ทั้งที่ปีนี้มีเรื่องแบบนี้เข้ามา",
+  "lifeLine": "เก่งมากเลยนะ",
+  "lifeIntro": [
+   "ปีนี้ไม่ได้มีแค่งาน\nแต่คุณก็ผ่านมาได้",
+   "ชีวิตมีเรื่องเข้ามา\nแต่คุณก็ยังเดินต่อ"
+  ],
+  "topics": {
+   "job": "หางาน",
+   "money": "เรื่องเงิน",
+   "love": "ความรัก",
+   "home": "ย้ายบ้าน",
+   "country": "ย้ายประเทศ",
+   "exam": "สอบ",
+   "tired": "เหนื่อยกับงาน"
+  }
  },
  "en": {
   "cover": "{name}'s year with AI",
@@ -145,6 +161,22 @@
    "There is one thing\nyou never let go of",
    "Wherever you went\nyou came back to this"
   ],
-  "byMonth": "{n} things by month"
+  "byMonth": "{n} things by month",
+  "life": "You made it\nthis far",
+  "lifeNote": "with all this going on, too",
+  "lifeLine": "That is no small thing",
+  "lifeIntro": [
+   "This year was not all work\nand you came through it",
+   "Life came knocking, too\nand you kept going"
+  ],
+  "topics": {
+   "job": "Job hunting",
+   "money": "Money",
+   "love": "Love",
+   "home": "Moving home",
+   "country": "Moving abroad",
+   "exam": "Exams",
+   "tired": "Tiring work"
+  }
  }
 }

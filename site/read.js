@@ -18,7 +18,7 @@ const line=x=>{ // "code login page @3", in any of the ways an AI may write it
   if(x&&typeof x==='object'&&!Array.isArray(x)){const m=x.month??x.at??'';x=[x.kind??x.type??x.category??'',x.title??x.name??x.text??'',m!==''?'@'+m:''].join(' ')}
   if(Array.isArray(x))x=x.join(' ');
   const m=String(x).slice(0,300).match(/^[\s\-*•"'“\d.)]*([\p{L}\p{M}]+)[\s:|,\-–]+(\S.*)$/u),k=m&&kind(m[1]);return k?k+' '+m[2].replace(/["'”,\s]+$/,''):''};
-const FIELDS=['shift','built','yes','no','habits','words','odd','first','last'];
+const FIELDS=['shift','built','yes','no','habits','words','odd','first','last','life'];
 return raw=>{
   const t=String(raw||'').slice(0,200000).normalize('NFC');if(!t.trim())return{why:'empty'};
   let best=null,bare=false;

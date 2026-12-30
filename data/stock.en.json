@@ -274,6 +274,25 @@
   "intro": "Let's go back\nto the very start"
  },
  {
+  "page": "life",
+  "title": "You made it\nthis far",
+  "intro": "This year was not all work\nand you came through it",
+  "note": "with all this going on, too",
+  "line": "That is no small thing",
+  "things": [
+   {
+    "topic": "home",
+    "name": "Moving home",
+    "when": "Apr"
+   },
+   {
+    "topic": "exam",
+    "name": "Exams",
+    "when": "Sep"
+   }
+  ]
+ },
+ {
   "page": "taste",
   "title": "Your style",
   "yesWord": "Yes",

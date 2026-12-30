@@ -13,6 +13,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 at = lambda *p: os.path.join(here, *p)
 b64 = lambda f: base64.b64encode(open(f, 'rb').read()).decode()
 text = lambda f: open(f, encoding='utf-8').read()
+LIFE = 'job money love home country exam tired'.split()  # the only things of life a page may name
 KINDS = 'code design story content game ask study system learn write'.split()
 
 
@@ -28,7 +29,7 @@ def check(d):
     # what the page would drop or trip over without a word
     need = {'shift': ('phases', 2), 'built': ('things', 4), 'habits': ('things', 2), 'taste': ('yes', 2), 'guess': ('options', 2), 'words': ('words', 4), 'gacha': ('things', 2)}
     names = [p.get('page') for p in d['pages']]
-    known = 'cover level bill race shift weather built series words gacha climb ends taste habits guess streak tease aura summary'.split()
+    known = 'cover level bill race shift weather built series words gacha climb ends life taste habits guess streak tease aura summary'.split()
     for n in names:
         if n not in known:
             sys.exit('unknown page "%s". Use: %s' % (n, ', '.join(known)))
@@ -49,6 +50,8 @@ def check(d):
                 or n in ('bill', 'race') and len(d['work']) < (2 if n == 'bill' else 3) \
                 or n == 'series' and sum(x['count'] for x in p.get('sets', [])) < 6:
             print('note: "%s" has too little on it, so it will not be shown (SKILL.md, step 2)' % n)
+        if n == 'life' and (not 0 < len(p.get('things', [])) < 4 or any(x.get('topic') not in LIFE for x in p['things'])):
+            sys.exit('"life" takes 1 to 3 things, each with a "topic" from: ' + ', '.join(LIFE))
         c = [o['count'] for o in p.get('options', [])]
         if len(c) > 4 or len(set(c)) < len(c):
             sys.exit('"guess" needs 2 to 4 answers with different counts, the biggest one is right')

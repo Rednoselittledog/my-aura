@@ -75,10 +75,10 @@ for f in ('index', 'terms'):
 # ---- the words as they stand on the screen
 TH_ = dict(lang='th', list=['ask ทำไมแมวชอบนอนในกล่อง @1', 'ask ใช้ChatGPTแปลป้าย @2', 'ask ตั้งชื่อแมว @3', 'code เว็บร้านกาแฟ v2 @4', 'code แก้ปุ่มสั่งกาแฟ @5', 'design โลโก้ร้านกาแฟ @6', 'learn ฝึกภาษาญี่ปุ่นN5 @8', 'write จดหมายถึงโรงเรียน @10'],
     shift=[['ask', 'ม.ค. - มี.ค.', 'ถามAIเรื่องแมว3ตัวทุกวัน'], ['code', 'เม.ย. - พ.ค.', 'ลงมือทำเว็บด้วยReact']], built=[['code', 'เว็บร้านกาแฟ', 'ทำด้วยNext.js'], ['design', 'โลโก้ร้าน', 'รูปถ้วยกับแมว'], ['learn', 'ตารางคันจิ', 'ครบ80ตัว'], ['write', 'จดหมาย', '2หน้า']],
-    yes=['สีอุ่น', 'ฟอนต์ใหญ่18px'], no=['ภาษาทางการ', 'รูปรก'], habits=[['again', 'ขออีกแบบ', 'ขอโลโก้7รอบจนพอใจ'], ['lock', 'ต้องมีแมว', 'ทุกโลโก้มีแมวอยู่ด้วย']], words=['แมว', 'กาแฟ', 'โลโก้', 'เว็บ'], again='แมว', odd=[['แมวฝันไหม', 'ม.ค.'], ['AIกินข้าวหรือยัง', 'มี.ค.']], first=['ม.ค.', 'ถามเรื่องแมวกับกล่อง'], last=['ต.ค.', 'จดหมายถึงโรงเรียน'])
+    yes=['สีอุ่น', 'ฟอนต์ใหญ่18px'], no=['ภาษาทางการ', 'รูปรก'], habits=[['again', 'ขออีกแบบ', 'ขอโลโก้7รอบจนพอใจ'], ['lock', 'ต้องมีแมว', 'ทุกโลโก้มีแมวอยู่ด้วย']], words=['แมว', 'กาแฟ', 'โลโก้', 'เว็บ'], again='แมว', odd=[['แมวฝันไหม', 'ม.ค.'], ['AIกินข้าวหรือยัง', 'มี.ค.']], first=['ม.ค.', 'ถามเรื่องแมวกับกล่อง'], last=['ต.ค.', 'จดหมายถึงโรงเรียน'], life=[['tired', 3], ['country', 9]])
 EN_ = dict(lang='en', list=['story the fox who sold clouds @1', 'story chapter two of the fox @2', 'study notes on tides @4', 'study tide data table @5', 'learn guitar chords @6', 'game a tiny fishing game @7', 'game fish names @8', 'story fox ending @10'],
     shift=[['story', 'Jan - Mar', 'wrote about a fox and its clouds'], ['game', 'Jul - Sep', 'made a small game about fishing']], built=[['story', 'The cloud fox', 'a short story'], ['game', 'Tiny fishing', 'a web game'], ['study', 'Tide table', '12 months'], ['learn', 'Chord book', '20 chords']],
-    yes=['short lines', 'warm colours'], no=['long intros', 'grey pages'], habits=[['again', 'One more ending', 'asked for the end five times'], ['rest', 'Sleep on it', 'came back to the game a week later']], words=['fox', 'tide', 'game', 'fish'], again='fox', odd=[['can a cloud be owned', 'Jan'], ['do fish get bored', 'Aug']], first=['Jan', 'the fox who sold clouds'], last=['Oct', 'the fox gets an ending'])
+    yes=['short lines', 'warm colours'], no=['long intros', 'grey pages'], habits=[['again', 'One more ending', 'asked for the end five times'], ['rest', 'Sleep on it', 'came back to the game a week later']], words=['fox', 'tide', 'game', 'fish'], again='fox', odd=[['can a cloud be owned', 'Jan'], ['do fish get bored', 'Aug']], first=['Jan', 'the fox who sold clouds'], last=['Oct', 'the fox gets an ending'], life=[['job', 3], ['country', 5], ['tired', 11]])
 JA_ = dict(lang='ja', list=['ask 猫が箱を好きな理由 @1', 'ask 猫の名前を考える @2', 'code カフェの注文サイト @4', 'code カフェのメニュー @5', 'design カフェのロゴ @6', 'learn 英語の発音 @8', 'write 学校への手紙 @10', 'ask パンの作り方 @11'],
     shift=[['ask', '1月～3月', '毎日猫のことを聞いていた'], ['code', '4月～5月', 'カフェのサイトを作った']], built=[['code', '注文サイト', 'カフェのページ'], ['design', '猫のロゴ', 'カップと猫'], ['learn', '発音ノート', '毎朝の練習'], ['write', '学校への手紙', '先生あて']],
     yes=['暖かい色', '大きな文字'], no=['かたい言葉', '長い説明'], habits=[['again', 'もう一回', '気に入るまでロゴを直した'], ['lock', '猫は必ず', 'どのロゴにも猫がいる']], words=['猫', 'カフェ', 'ロゴ', 'サイト'], again='カフェ', odd=[['猫は夢を見るの', '1月'], ['パンは生きているの', '11月']], first=['1月', '猫と箱の話'], last=['11月', 'パンの作り方'])
@@ -124,6 +124,9 @@ def walk(g, run, data, small):
         g.evaluate("document.getElementById('next').click()")
     else:
         bad.append(run + ': did not get to the end, ' + ' '.join(seen))
+    # the page of what they came through is there only for those who have it
+    if 'list' in data and ('life' in seen) != bool(data.get('life')):
+        bad.append(run + ': the page "life" is %s' % ('there without a reason' if 'life' in seen else 'missing'))
     # what is on the page has to be there whole
     bare = lambda s: re.sub(r'\s+', '', s)
     all_ = bare(got)
