@@ -1,4 +1,4 @@
-// ---------- sound on the page: a browser keeps it silent until the first tap, so that tap opens the first page and the music with it; stops when the page is hidden, one button turns it off ----------
+// ---------- sound on the page: it starts with the page where the browser lets it, else with the first tap; stops when the page is hidden, one button turns it off ----------
 const snd=(()=>{const AC=window.AudioContext||window.webkitAudioContext,OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;let ac,desk,made,laid={},off=false,n=0,drop=0;
  try{off=localStorage.getItem('aura-sound')==='off'}catch{}
  const song=async()=>{const s=atob(D.music.split(',')[1]),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return{song:await new OC(2,1,44100).decodeAudioData(u.buffer)}};
@@ -6,10 +6,11 @@ const snd=(()=>{const AC=window.AudioContext||window.webkitAudioContext,OC=windo
  const tape=(c,a)=>{if(!(a instanceof Float32Array))return a;const b=c.createBuffer(1,a.length,TUNE.RATE);b.copyToChannel(a,0);return b},lay=(k,a)=>{laid[k]=a;if(desk&&!desk.all)desk.add(k,tape(ac,a))};
  const paint=()=>{const b=$('sound');b.setAttribute('aria-pressed',String(!off));b.ariaLabel=off?W.soundOn:W.soundOff;b.classList.toggle('off',off)};
  const fill=(c,l)=>{const b={};for(const k in l){b[k]=tape(c,l[k])}return b};
- function start(hi){if(off||!AC||!OC)return;ac??=new AC();if(ac.state!=='running'&&!document.hidden)ac.resume();if(desk)return;make();
-  desk=TUNE.desk(ac,fill(ac,laid),!!D.music);desk.out.gain.value=.8;const t=ac.currentTime+.04;desk.run(t);desk.scene(name(),t,.12);if(hi)desk.hello(t)}
+ function start(){if(off||!AC||!OC)return;ac??=window.AURA_SOUND||new AC();if(ac.state!=='running'&&!document.hidden)ac.resume();if(desk)return;make();
+  desk=TUNE.desk(ac,fill(ac,laid),!!D.music);desk.out.gain.value=.8;const t=ac.currentTime+.04;desk.run(t);desk.scene(name(),t,.12)}
  const live=()=>desk&&!off&&ac.state==='running';
- return{start,paint,prepare(){if(off||!OC||!AC)return;setTimeout(make,60);/* some places allow sound at once: then it plays by itself */try{ac=new AC();setTimeout(()=>{if(ac.state==='running'&&!desk&&!document.hidden){start();hello()}},200)}catch{}},
+ return{start,paint,prepare(){if(off||!OC||!AC)return;setTimeout(make,60);/* the site opens this at the tap on Paste, as some phones let sound in only from there; elsewhere it plays by itself where it may */try{ac=window.AURA_SOUND||new AC();const on=()=>{if(ac.state==='running'&&!desk&&!document.hidden)start()};ac.addEventListener('statechange',on);if(ac.state!=='running')ac.resume().catch(()=>{});on()}catch{}},
+ hello(){if(live())desk.hello(ac.currentTime+.005)},
  page(k,quiet){if(!desk)return;clearTimeout(drop);desk.scene(k,ac.currentTime);if(live()&&!quiet)desk.tap(ac.currentTime+.005,n++)},
  open(k){if(live())desk.open(k,ac.currentTime)},
  rip(d,k){if(live())desk.rip(d,k,ac.currentTime+.005)},

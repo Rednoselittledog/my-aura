@@ -6,12 +6,16 @@ const canvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height
 function creditLine(y,z=32,ink='#FFF9EC'){const C=D.credit;if(!C)return;const lo=$('by').querySelector('img'),lh=z*1.9,lw=lh*lo.naturalWidth/lo.naturalHeight,q=[['fb: ',400],[C.page,600],[' · '+C.by,400]].map(([t,b])=>{font(z,b);return[t,b,g.measureText(t).width]});let X=(1080-lw-18-q.reduce((n,x)=>n+x[2],0))/2;g.drawImage(lo,X,y-lh*.68,lw,lh);X+=lw+18;g.fillStyle=ink;for(const[t,b,n]of q){say(t,X,y,z,b);X+=n}}
 // the line on top of every shared picture. Stories cover the top 170
 function head(s,ink,al=1){g.save();g.globalAlpha*=al;g.fillStyle=ink;const z=Math.min(60,60*900/(font(60),g.measureText(s).width));say(s,540,236,z,600,'center');g.globalAlpha*=.8;say(String(D.year),540,290,34,400,'center');g.restore()}
+// four groups with the same air between them, about 75: title and year, the card with its numbers, the graphs, the credit. The card stays where CARD_Y puts its middle
+const CARD_Y=816,GRAPHS=[1330,1742];
 // the overview in 1080 x 1920. t: seconds since it opened; the card is drawn by whoever asks
 function overview(t,card){const w=1080,h=1920,P=PG.find(p=>p.page==='summary')||{},ink='#FFF9EC',come=(i,f)=>{const k=calm?1:lim((t-.75-i*.12)/.45);if(k<=0)return;g.save();g.globalAlpha*=smooth(k);g.translate(0,(1-spring(k*.6))*50);f();g.restore()};
- const v=g.createLinearGradient(0,0,0,h);v.addColorStop(0,SKY.mine[0]);v.addColorStop(1,SKY.mine[1]);g.fillStyle=v;g.fillRect(0,0,w,h);backdrop(t,w,h,10);glow(382,740,760,LOOK.light,.4);head(TITLE,ink,smooth(t/.6));card();g.fillStyle=ink;
- const f=(P.facts||[]).slice(0,3);f.forEach((x,i)=>come(i,()=>{const y=760+(i-(f.length-1)/2)*250,a=g.globalAlpha;g.fillStyle=ink;say(typeof x.value==='number'?fmt(x.value):x.value,752,y+10,104);g.globalAlpha=a*.8;say(x.label,754,y+62,38,400)}));
- U=10;graph(P.months?318:w/2,1434,170,t-.9,ink);if(P.months)months(P.months,P.monthsTitle,672,1318,336,270,t-1.1,ink);creditLine(1742)}
-async function picture(){await loadCard();const c=canvas(1080,1920);onto(c,1080,1920,10.8,()=>overview(99,()=>cardPicture(382,764,8.05)));return png(c)}
+ const v=g.createLinearGradient(0,0,0,h);v.addColorStop(0,SKY.mine[0]);v.addColorStop(1,SKY.mine[1]);g.fillStyle=v;g.fillRect(0,0,w,h);backdrop(t,w,h,10);glow(382,CARD_Y-24,760,LOOK.light,.4);head(TITLE,ink,smooth(t/.6));card();g.fillStyle=ink;
+ const f=(P.facts||[]).slice(0,3);f.forEach((x,i)=>come(i,()=>{const y=CARD_Y-8+(i-(f.length-1)/2)*250,a=g.globalAlpha;g.fillStyle=ink;say(typeof x.value==='number'?fmt(x.value):x.value,752,y+10,104);g.globalAlpha=a*.8;say(x.label,754,y+62,38,400)}));
+ U=10;const [a,b]=GRAPHS,n=corner.length,reach=corner.map(([k],i)=>{const q=-Math.PI/2+i*TAU/n,v=mark5(corner[i][1])/5,K=(v>1?v+.04:1)*1.06*Math.sin(q),up=Math.abs(Math.cos(q))<.2;return K<0?[-K,up?60:24]:[-K,up?42:22]}),
+ R=Math.min(156,...reach.flatMap(([k,p])=>k>0?reach.filter(z=>z[0]<0).map(([l,q])=>(b-a-p-q)/(k-l)):[])),top=Math.max(...reach.filter(z=>z[0]>0).map(([k,p])=>k*R+p));
+ graph(P.months?318:w/2,a+top,R,t-.9,ink);if(P.months)months(P.months,P.monthsTitle,672,1412,336,250,t-1.1,ink);g.save();g.globalAlpha*=.72;creditLine(1840,26);g.restore()}
+async function picture(){await loadCard();const c=canvas(1080,1920);onto(c,1080,1920,10.8,()=>overview(99,()=>cardPicture(382,CARD_Y,8.05)));return png(c)}
 // the card, flat, in 1080 x 1920 or any other canvas: x y its middle, k canvas units a card unit
 function cardPicture(x,y,k){g.save();g.translate(x,y);g.rotate(-.03);g.scale(k,k);g.translate(-38,-53.5);g.save();g.shadowColor='rgba(20,20,60,.4)';g.shadowBlur=60;g.shadowOffsetY=24;g.fillStyle=LOOK.deep;PLATE();g.fill();g.restore();
  const c=cardFace(k*1.25,2,.12,0);g.drawImage(c,-BOX[0],-BOX[1],BOX[2],BOX[3]);g.restore()}

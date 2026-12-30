@@ -195,7 +195,6 @@
   }
  ],
  "words": {
-  "start": "Tap to start",
   "open": "Slide along the line to open the pack",
   "tilt": "Drag to tilt",
   "stats": "tap for more",
@@ -231,6 +230,9 @@
   "send": "Share",
   "save": "Save",
   "full": "Full screen",
+  "fan": "Aura done. Next, AI buffs (in Thai)",
+  "follow": "Follow",
+  "home": "First page",
   "video": "Video",
   "filming": "Making the video. Keep this page open, {n} s left",
   "filmed": "If Save does nothing, press Full screen and record your screen",
@@ -301,7 +303,7 @@
  "credit": {
   "page": "ติดบัฟ AI ขึ้นแรงค์ S+",
   "by": "made by แอดปลานิล",
-  "link": ""
+  "link": "https://www.facebook.com/profile.php?id=61598343056367"
  },
  "make": ""
 }

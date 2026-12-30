@@ -56,16 +56,18 @@ first, last: the first and the latest thing whose month you know, two different 
 
 #my-aura`};
 const WORDS={
-th:{line:'ปีนี้คุณใช้ AI จนได้การ์ดใบไหน',copy:'1. ก๊อปพรอมต์',copied:'ก๊อปแล้ว',how:'ส่งให้ AI ที่คุณใช้ แล้วก๊อปคำตอบมา',paste:'2. วางคำตอบ',keep:'คำตอบไม่ออกจากเครื่องคุณ',terms:'ข้อกำหนด',lang:'English',to:'en',shut:'กลับ',
+th:{line:'ปีนี้คุณใช้ AI จนได้การ์ดใบไหน',copy:'1. ก๊อปพรอมต์',copied:'ก๊อปแล้ว',how:'ส่งให้ AI ที่คุณใช้ แล้วก๊อปคำตอบมา',paste:'2. วางคำตอบ',keep:'คำตอบไม่ออกจากเครื่องคุณ',terms:'ข้อกำหนด',lang:'English',to:'en',shut:'กลับ',more:'เปิดรีแคปเมื่อกี้อีกครั้ง',
  box:'แตะค้างในช่องนี้ แล้วกดวาง',here:'วางคำตอบของ AI ในช่องนี้',empty:'ยังไม่ได้ก๊อปคำตอบมา',none:'อ่านไม่ออก\nก๊อปคำตอบของ AI มาใหม่ทั้งกล่อง',prompt:'นี่คือพรอมต์ ส่งให้ AI ก่อน\nแล้วก๊อปคำตอบมาวาง',bare:'AI ยังไม่เห็นเรื่องของคุณ\nพิมพ์บอกมัน 2-3 อย่าง แล้วขอคำตอบใหม่',self:'ก๊อปเองได้จากช่องนี้',fail:'เปิดไม่ได้ เช็กเน็ตแล้วกดอีกครั้ง'},
-en:{line:'Your year with AI, in one card',copy:'1. Copy the prompt',copied:'Copied',how:'Send it to your AI, copy its answer',paste:'2. Paste the answer',keep:'Your answer stays on your device',terms:'Terms',lang:'ไทย',to:'th',shut:'Back',
+en:{line:'Your year with AI, in one card',copy:'1. Copy the prompt',copied:'Copied',how:'Send it to your AI, copy its answer',paste:'2. Paste the answer',keep:'Your answer stays on your device',terms:'Terms',lang:'ไทย',to:'th',shut:'Back',more:'Open my recap again',
  box:'Press and hold here, then paste',here:'Paste your AI’s answer here',empty:'You haven’t copied an answer yet',none:'I can’t read that. Copy the whole box from your AI again',prompt:'That is the prompt. Send it to your AI, then paste its answer',bare:'Your AI saw nothing yet. Tell it 2 or 3 things, then ask again',self:'Copy it from this box',fail:'It didn’t open. Check your connection and press again'}};
 // one more for a total: "open", or the number of a card. Nothing else is ever sent, and the page doesn't care whether it arrives
 const count=what=>{try{fetch('api/count',{method:'POST',body:what,keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{})}catch{}};
 let L,W;
 const thai=()=>navigator.languages?.some(x=>/^th/i.test(x))||/Bangkok/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'');
-const words=()=>{const h=location.hash.slice(1);L=h==='th'||h==='en'?h:thai()?'th':'en';W=WORDS[L];document.documentElement.lang=L;for(const k of['line','copy','how','paste','keep','terms','lang','shut'])$(k).textContent=W[k];$('lang').lang=W.to;$('lang').href='#'+W.to;$('terms').href='terms.html#'+L;$('box').placeholder=W.box};
+const words=()=>{const h=location.hash.slice(1);L=h==='th'||h==='en'?h:thai()?'th':'en';W=WORDS[L];document.documentElement.lang=L;for(const k of['line','copy','how','paste','keep','terms','lang','shut','more'])$(k).textContent=W[k];$('lang').lang=W.to;$('lang').href='#'+W.to;$('terms').href='terms.html#'+L;$('box').placeholder=W.box};
 words();addEventListener('hashchange',words);
+// in place, so that Back never walks through languages
+$('lang').onclick=e=>{e.preventDefault();history.replaceState(history.state,'',$('lang').href);words()};
 const step=n=>{$('copy').classList.toggle('now',n===1);$('paste').classList.toggle('now',n===2)};
 const sheet=(say,text)=>{$('say').textContent=say;$('box').value=text||'';$('box').readOnly=!!text;$('sheet').hidden=false;$('box').focus();if(text)$('box').select()};
 $('shut').onclick=()=>{$('sheet').hidden=true};
@@ -77,20 +79,29 @@ $('copy').onclick=async()=>{
   $('copy').textContent=W.copied;step(2);early()};
 // the big parts are fetched while the person is away with their AI
 let soon;const early=()=>{if(soon)return;soon=document.createElement('link');soon.rel='prefetch';soon.as='script';soon.href='web/aura.js';document.head.append(soon)};
+// sound has to be asked for inside a tap, so it is opened at Paste and handed to the recap. A browser that says no is asked again there at the next tap
+const sound=()=>{try{const A=window.AudioContext||window.webkitAudioContext;if(A)(window.AURA_SOUND??=new A()).resume().catch(()=>{})}catch{}};
 let busy=false;
-const take=text=>{
-  if(busy)return true;const r=READ(text);if(!r.data)return r.why;
+// Back, the house on every page and a reload all work through this tab's own history: the first page is one step in it, the recap the next.
+// The answer waits there so that it can be opened again; it goes when the tab is closed, and is sent nowhere
+const show=(data,back)=>{
   busy=true;$('sheet').hidden=true;$('box').value='';$('pack').classList.add('open');$('panel').inert=true;
-  window.AURA=r.data;
-  let id=7;for(const c of JSON.stringify(r.data))id=(id*31+c.charCodeAt(0))>>>0;
+  window.AURA=structuredClone(data);window.AURA_HOME=()=>history.back();
+  let id=7;for(const c of JSON.stringify(data))id=(id*31+c.charCodeAt(0))>>>0;
   // called by web/aura.js when the recap is on the screen. The same recap opened again in this tab is not counted twice
-  window.AURA_OPENED=n=>{const was=history.state?.seen||[];if(!was.includes(id))count(String(n));const now={home:1,seen:[...was,id].slice(-20)};history.replaceState(now,'');history.pushState(now,'');addEventListener('popstate',()=>location.reload())};
+  window.AURA_OPENED=n=>{const was=history.state?.seen||[];if(!was.includes(id))count(String(n));const now={home:1,seen:[...new Set([...was,id])].slice(-20),data};if(!back){history.replaceState(now,'');history.pushState({...now,open:1},'')}};
   const s=document.createElement('script');s.src='web/aura.js';s.onerror=()=>{s.remove();busy=false;$('pack').classList.remove('open');$('panel').inert=false;$('how').textContent=W.fail;step(2)};
-  setTimeout(()=>document.head.append(s),200);return true};
+  setTimeout(()=>document.head.append(s),back?0:200)};
+const take=text=>{if(busy)return true;const r=READ(text);if(!r.data)return r.why;show(r.data);return true};
+addEventListener('popstate',e=>{if(!!e.state?.open!==!!window.AURA)location.reload()});
+$('more').hidden=!history.state?.data;$('more').onclick=()=>{sound();if(!busy)show(history.state.data)};
 $('paste').onclick=async()=>{
+  sound();
   let t=null;try{t=await navigator.clipboard.readText()}catch{}
   if(t===null)return sheet(W.here);
-  const r=take(t);if(r!==true)sheet(W[r])};
+  const r=take(t);if(r!==true){sheet(W[r]);window.AURA_SOUND?.suspend()}};
+$('box').addEventListener('paste',sound);
 $('box').addEventListener('input',()=>{if($('box').readOnly)return;const t=$('box').value;if(!t.trim())return;const r=take(t);if(r!==true){$('say').textContent=W[r]}});
+if(history.state?.open)show(history.state.data,true);
 if(!history.state?.home){count('open');history.replaceState({...history.state,home:1},'')}
 })();
