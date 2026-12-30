@@ -68,7 +68,7 @@ for f, th, en in pairs:
             bad.append('%s: Thai in the English %s' % (f, k))
         if a[k] == b[k] and re.search('[A-Za-z]{3}', a[k]):
             bad.append('%s: %s is the same in both languages, "%s"' % (f, k, a[k]))
-        look(f + ' ' + k, b[k].replace('{name}', 'Sam').replace('{n}', '9'))
+        look(f + ' ' + k, b[k].replace('{name}', 'Sam').replace('{n}', '9').replace('{m}', 'Mar').replace('{k}', 'May'))
 for f in ('index', 'terms'):
     for s in re.findall(r'content="([^"]*)"|>([^<]+)<', re.sub(r'(?s)<style>.*?</style>|<script.*?</script>', '', (here / 'site' / (f + '.html')).read_text(encoding='utf-8'))):
         look('site/%s.html' % f, re.sub(r'\s+', ' ', s[0] or s[1]))
