@@ -71,7 +71,7 @@ async function taped(c,draw,left,over){const type=window.MediaRecorder&&c.captur
   await new Promise(r=>{const step=()=>{if(held&&!over()){setTimeout(step,200);return}const T=now()-T1;if(over()||T>=REEL.end){r();return}draw(T);if(!(++n%15))left(REEL.end-T);requestAnimationFrame(step)};step()});
   rec.stop();await done;if(over())return null;REELS.way=type;REELS.frames=n;const mp4=(rec.mimeType||type).includes('mp4');return{silent:!heard,data:new Blob(mp4?whole(await new Blob(bits).arrayBuffer()):bits,{type:mp4?'video/mp4':'video/webm'})}
  }finally{if(rec&&rec.state!=='inactive')rec.stop();S?.end();document.removeEventListener('visibilitychange',away)}}
-return async function film(){if(reel)return;const p=$('shot').querySelector('p'),w=720,h=1280,c=canvas(w,h),k=8,sheets={},o0=[cut,cutDir,quick,openT,intro];let stop=false;cancelFilm=()=>{stop=true};const over=()=>stop,left=s=>{p.textContent=W.filming.replace('{n}',Math.max(1,Math.ceil(s)))};sheet(c,W.filming.replace('{n}',Math.round(REEL.end)));reel=true;
+return async function film(){if(reel)return;if(window.AURA_MOVE){const b=document.createElement('b');b.textContent=AURA_MOVE.say;b.style.cssText='white-space:pre-line;font-size:1.35em;line-height:1.5';sheet(b,AURA_MOVE.tip);return}const p=$('shot').querySelector('p'),w=720,h=1280,c=canvas(w,h),k=8,sheets={},o0=[cut,cutDir,quick,openT,intro];let stop=false;cancelFilm=()=>{stop=true};const over=()=>stop,left=s=>{p.textContent=W.filming.replace('{n}',Math.max(1,Math.ceil(s)))};sheet(c,W.filming.replace('{n}',Math.round(REEL.end)));reel=true;
  try{await loadCard();
   // the front is alive: it is painted afresh for every picture of the film. Back and shadow are painted once, with 8 units of air
   const front=faceMaker(k);
