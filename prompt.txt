@@ -12,7 +12,7 @@ How to fill it in
 1. Use your memory and search my past chats, as far as you can see them, to find what I used AI for this year. Find as many things as you can.
 2. Put in only what you really saw. Never make anything up or guess. Leave a field as [] when you have nothing for it.
 3. Leave out health, money, relationships, job hunting, work for clients, and anything about other people.
-4. If you can see fewer than 8 things, don't make it yet. Ask me what I used AI for this year, then make it from my answer. If you also need to ask about the language, ask both in one message.
+4. If you can see fewer than 5 things, don't make it yet. Answer in two or three short lines, in my language: you can't see my old chats, I can type a few things I used AI for this year in any words, or I can turn on the setting and paste this again in a new chat. The setting is Settings > Personal Intelligence > Memory in Gemini (with Keep Activity on), and Settings > Personalization > Memory > Reference chat history in ChatGPT. If you also need to ask about the language, ask in the same message. Then make it from whatever I type, one line in list for each thing, even if it is only two or three. Don't ask me anything more.
 5. Fill in only the values in AURA, in my language. Copy every other character as it is.
 6. Don't sum it up or tell me the result. I will open it and see for myself.
 
@@ -43,9 +43,9 @@ AURA = {
  say: {} /* leave empty for Thai and English */
 }
 </script>
-<script src="https://cdn.jsdelivr.net/gh/Rednoselittledog/my-aura@7945514/web/aura.js" onerror="document.body.textContent='This page could not load. Check your connection and open it again'"></script>
+<script src="https://cdn.jsdelivr.net/gh/Rednoselittledog/my-aura@87d6116/web/aura.js" onerror="document.body.textContent='This page could not load. Check your connection and open it again'"></script>
 ```
 
-When you know my language, go ahead
+When you know my language and what to put in, go ahead
 - Gemini: open this web app in Canvas.
 - ChatGPT: answer with one html code block that holds the whole code in this chat, not a file, a link or a card.

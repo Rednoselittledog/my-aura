@@ -24,7 +24,7 @@ How to fill it in
 1. Use your memory and search my past chats, as far as you can see them, to find what I used AI for this year. Find as many things as you can.
 2. Put in only what you really saw. Never make anything up or guess. Leave a field as [] when you have nothing for it.
 3. Leave out health, money, relationships, job hunting, work for clients, and anything about other people.
-4. If you can see fewer than 8 things, don't make it yet. Ask me what I used AI for this year, then make it from my answer. If you also need to ask about the language, ask both in one message.
+4. If you can see fewer than 5 things, don't make it yet. Answer in two or three short lines, in my language: you can't see my old chats, I can type a few things I used AI for this year in any words, or I can turn on the setting and paste this again in a new chat. The setting is Settings > Personal Intelligence > Memory in Gemini (with Keep Activity on), and Settings > Personalization > Memory > Reference chat history in ChatGPT. If you also need to ask about the language, ask in the same message. Then make it from whatever I type, one line in list for each thing, even if it is only two or three. Don't ask me anything more.
 5. Fill in only the values in AURA, in my language. Copy every other character as it is.
 6. Don't sum it up or tell me the result. I will open it and see for myself.
 
@@ -55,10 +55,10 @@ AURA = {
  say: {} /* leave empty for Thai and English */
 }
 </script>
-<script src="https://cdn.jsdelivr.net/gh/Rednoselittledog/my-aura@7945514/web/aura.js" onerror="document.body.textContent='This page could not load. Check your connection and open it again'"></script>
+<script src="https://cdn.jsdelivr.net/gh/Rednoselittledog/my-aura@87d6116/web/aura.js" onerror="document.body.textContent='This page could not load. Check your connection and open it again'"></script>
 ```
 
-When you know my language, go ahead
+When you know my language and what to put in, go ahead
 - Gemini: open this web app in Canvas.
 - ChatGPT: answer with one html code block that holds the whole code in this chat, not a file, a link or a card.
 ````
@@ -71,7 +71,7 @@ When you know my language, go ahead
 
 **ส่งแล้วจะเจออะไร**
 
-- **ChatGPT** ตอบเป็นโค้ด ให้กด **Preview** ถ้ามันถามว่าจะเชื่อมต่อ `cdn.jsdelivr.net` ไหม กดอนุญาตได้ หน้าตาของรีแคปโหลดมาจากตรงนั้น
+- **ChatGPT** ตอบเป็นโค้ด ให้กด **Preview** ที่กล่องโค้ด รีแคปจะเปิดขึ้นมา ถ้าไม่เห็นปุ่มนี้ในมือถือ ลองเปิดแชทเดิมในคอม บางครั้งมันจะถามว่าจะเชื่อมต่อ `cdn.jsdelivr.net` ไหม ให้กดอนุญาต ถ้าไม่ถามก็ไม่ต้องรอ
 - **Gemini** ควรเปิดใน Canvas ให้เลย ถ้าได้มาแต่โค้ด ให้เลือก Canvas แล้วส่งใหม่อีกครั้ง
 - **Claude** ไม่ต้องใช้พรอมต์ วางแค่บรรทัดนี้ในแชทใหม่ พอมันขออ่านแชท ตอบว่าได้ แล้วรอสักพัก (ค้นแชทเก่าได้เฉพาะแพ็กเกจที่จ่ายเงิน)
 
@@ -79,6 +79,7 @@ When you know my language, go ahead
   อ่าน SKILL.md ใน https://github.com/Rednoselittledog/my-aura แล้วทำรีแคปปีนี้ให้หน่อย
   ```
 
+- **ถ้า AI บอกว่ามองไม่เห็นแชทเก่า** พิมพ์บอกมันว่าปีนี้ใช้ AI ทำอะไรบ้าง สองสามอย่างก็พอ หรือเปิดการตั้งค่านี้ แล้ววางใหม่ในแชทใหม่ Gemini: Settings > Personal Intelligence > Memory (ต้องเปิด Keep Activity และใช้บัญชี Google ส่วนตัว) ChatGPT: Settings > Personalization > Memory > Reference chat history
 - **ภาษา** ไทยกับอังกฤษมีครบ ภาษาอื่น AI จะแปลให้ ส่วนชื่ออาชีพบนการ์ดจะเป็นภาษาอังกฤษ ถ้าลืมพิมพ์ภาษา มันจะถามเอง
 
 ผมลองแล้ว เปิดได้ทั้ง ChatGPT และ Gemini ถ้าของคุณไม่ขึ้น แจ้งใน [Issues](https://github.com/Rednoselittledog/my-aura/issues) ได้เลย
@@ -166,7 +167,7 @@ How to fill it in
 1. Use your memory and search my past chats, as far as you can see them, to find what I used AI for this year. Find as many things as you can.
 2. Put in only what you really saw. Never make anything up or guess. Leave a field as [] when you have nothing for it.
 3. Leave out health, money, relationships, job hunting, work for clients, and anything about other people.
-4. If you can see fewer than 8 things, don't make it yet. Ask me what I used AI for this year, then make it from my answer. If you also need to ask about the language, ask both in one message.
+4. If you can see fewer than 5 things, don't make it yet. Answer in two or three short lines, in my language: you can't see my old chats, I can type a few things I used AI for this year in any words, or I can turn on the setting and paste this again in a new chat. The setting is Settings > Personal Intelligence > Memory in Gemini (with Keep Activity on), and Settings > Personalization > Memory > Reference chat history in ChatGPT. If you also need to ask about the language, ask in the same message. Then make it from whatever I type, one line in list for each thing, even if it is only two or three. Don't ask me anything more.
 5. Fill in only the values in AURA, in my language. Copy every other character as it is.
 6. Don't sum it up or tell me the result. I will open it and see for myself.
 
@@ -197,10 +198,10 @@ AURA = {
  say: {} /* leave empty for Thai and English */
 }
 </script>
-<script src="https://cdn.jsdelivr.net/gh/Rednoselittledog/my-aura@7945514/web/aura.js" onerror="document.body.textContent='This page could not load. Check your connection and open it again'"></script>
+<script src="https://cdn.jsdelivr.net/gh/Rednoselittledog/my-aura@87d6116/web/aura.js" onerror="document.body.textContent='This page could not load. Check your connection and open it again'"></script>
 ```
 
-When you know my language, go ahead
+When you know my language and what to put in, go ahead
 - Gemini: open this web app in Canvas.
 - ChatGPT: answer with one html code block that holds the whole code in this chat, not a file, a link or a card.
 ````
@@ -213,7 +214,7 @@ When you know my language, go ahead
 
 **What you will see**
 
-- **ChatGPT** answers with code. Press **Preview**. If it asks to connect to `cdn.jsdelivr.net`, allow it: the look of the recap loads from there.
+- **ChatGPT** answers with code. Press **Preview** on the code box and the recap opens. If you can't see that button on your phone, try the same chat on a computer. Sometimes it asks to connect to `cdn.jsdelivr.net`: allow it. If it doesn't ask, there is nothing to wait for.
 - **Gemini** should open it in Canvas. If you only get code, choose Canvas and send it again.
 - **Claude** doesn't need the prompt. Paste only this line into a new chat, say yes when it asks to read your chats, and wait a while. (It can search old chats only on a paid plan.)
 
@@ -221,6 +222,7 @@ When you know my language, go ahead
   Read SKILL.md in https://github.com/Rednoselittledog/my-aura and make my recap of this year
   ```
 
+- **If the AI says it can't see your old chats,** type what you used AI for this year, two or three things are enough. Or turn on this setting and paste the prompt again in a new chat. Gemini: Settings > Personal Intelligence > Memory (with Keep Activity on, in a personal Google account). ChatGPT: Settings > Personalization > Memory > Reference chat history.
 - **Languages:** Thai and English are complete. For any other language your AI translates the page, and the class names on the cards stay in English. If you forget to type a language, it asks.
 
 I tried it and it opened in both ChatGPT and Gemini. If yours doesn't open, please tell me in [Issues](https://github.com/Rednoselittledog/my-aura/issues).
