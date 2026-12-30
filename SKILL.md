@@ -33,16 +33,13 @@ You write one JSON file, `build.py` turns it into one HTML page. Work in the per
 
   It knows Claude Code, Codex, Gemini CLI, and exports of Claude or ChatGPT in Downloads. Antigravity can't be read yet.
 
-**Then ask.** In a chat app it is one short question about this app's chats, and what you use. If the tool also returns what was said in the chats, say so in the same breath. Say nothing of what is left out:
+**Then ask, in one short line.** People don't want to read much. Say that you read their chats and what you use, and nothing else: not how it works, what is left out, an export or an offer. If the chat tool also returns what was said in the chats, or you can't tell, say so in the same line.
 
-> ขออ่านแชทของคุณในแอปนี้ได้ไหม ฉันใช้แค่ชื่อแชทกับวันที่ แต่เครื่องมือจะส่งเนื้อหาบางส่วนมาให้ฉันเห็นด้วย
+> ขออ่านแชทเก่าในแอปนี้ได้ไหม ใช้แค่ชื่อกับวันที่ แต่ฉันจะเห็นเนื้อหาบางส่วนด้วย
 
-On their computer, name the places you found, and add a second line only when a place they may expect can't be read yet:
+On their computer, name the places you found:
 
-> ขออ่านประวัติของ Claude Code กับ Codex ในคอมนี้ได้ไหม ฉันใช้แค่ชื่องานกับวันที่ ข้อมูลจะผ่านฉันที่เป็น AI
-> รอบนี้ไม่รวม Antigravity เพราะยังอ่านไม่ได้
-
-Nothing else goes in this message: no how-to, no export, no offer.
+> ขออ่านประวัติ Claude Code กับ Codex ในคอมนี้ได้ไหม ใช้แค่ชื่องานกับวันที่
 
 Wait for the yes. Before it, open nothing and call no tool that returns chats, not even to try it. After it, read only the places they agreed to, every page of the list back to January, and go on to the finished page without stopping:
 
@@ -52,17 +49,17 @@ python3 titles.py 2026 claude-code codex gemini-cli path/to/export.zip --first-l
 
 Give an export by the full path that `--find` printed, never a whole folder or `*.zip`. The script writes `data/titles.tsv` (date, place, title), prints the months and the first and last date of each place. Helper sessions are skipped. From a chat tool, write the same three columns yourself, tabs between them, the date as YYYY-MM-DD. If it gives only the time of the last message, use that.
 
-**A chat tool that slows you down.** Many give only some pages at once and then make you wait. So don't read from the newest back: ask first for the newest page, then for pages spread over the year (the end of June, March, September, then the other months), then fill in between, and drop doubles. At the first refusal stop calling, wait once as long as it says, try the rest, then go on with what you have. When months are thin or missing, say on the `cover` which part of the year it is, or "บางช่วงของปี 2026" (parts of 2026) when there are holes, leave out `months`, `monthsTitle`, a busiest month, `laps`, `guess`, `streak`, `weather`, `ends` and `shift`, and tell them at the end how many chats you could read.
+**A chat tool that slows you down.** Many give only some pages at once and then make you wait. So don't read from the newest back: ask first for the newest page, then for pages spread over the year (the end of June, March, September, then the other months), then fill in between, and drop doubles. At the first refusal stop calling, wait once as long as it says, try the rest, then go on with what you have. When months are thin or missing, say on the `cover` which part of the year it is, or "บางช่วงของปี 2026" (parts of 2026) when there are holes, leave out `months`, `monthsTitle`, a busiest month, `laps`, `guess`, `streak`, `weather`, `ends` and `shift`, and say at the end, in one short line, that you could read only part of the year.
 
 **Know how much of the year you have.** Claude Code and Gemini CLI keep about 30 days by default. If no place covers the year, name the real span on the `cover` line and don't call it a whole year. If one place covers it and another is short, it is still a year.
 
 **The name on the card** is the one you already know them by. If you know none, write `ฉัน`, or `Me`, and let the `cover` line say "your year" (ปีนี้ของคุณกับ AI).
 
-**No history anywhere, or a no?** Only then may you ask for more. In a chat app with no tool for past chats, don't ask whether you may read: ask them straight away to type a few things they used AI for this year, in any words; two or three are enough. Each one is one job. Then put the things themselves on a `built` page with `"few": 1` and the kind as `text`, leave out every page and number that needs dates or more jobs, and go on to the finished page. When you hand it over, say that it is made from what they told you, and leave out months and exports.
+**No history anywhere, or a no?** Only then may you ask for more. In a chat app with no tool for past chats, don't ask whether you may read: say this one line and nothing else: "Type 2 or 3 things you used AI for this year." Each one is one job. Then put the things themselves on a `built` page with `"few": 1` and the kind as `text`, leave out every page and number that needs dates or more jobs, and go on to the finished page.
 
 On their computer: If a setting is off, offer that first (next paragraph). Otherwise offer an export (Claude: on a computer, Settings > Privacy > Export data. ChatGPT: Settings > Data controls > Export data), or let them tell you roughly how many jobs of each kind and in which months. Use exactly the numbers they say.
 
-**A setting that is off.** When it is the only way to any history, ask whether they want it on. On a yes, show them where, step by step, and let them press it. Never change a setting yourself. On a no, go on without it. Menus move, so look at the app's own help page first if you can. As of 30 December 2026: Claude (paid plans): Settings > Your Claude > **Search and reference chats**, on a phone Settings > Capabilities. ChatGPT: Settings > Personalization > Memory > **Reference chat history**. Gemini: Settings > Personal Intelligence > **Memory**, with Keep Activity on. The last two only recall some chats, so they can't give a count.
+**A setting that is off.** When it is the only way to any history, ask in one line whether they want it on. Only on a yes, show them where, step by step, and let them press it. Never change a setting yourself. On a no, go on without it. Menus move, so look at the app's own help page first if you can. As of 30 December 2026: Claude (paid plans): Settings > Your Claude > **Search and reference chats**, on a phone Settings > Capabilities. ChatGPT: Settings > Personalization > Memory > **Reference chat history**. Gemini: Settings > Personal Intelligence > **Memory**, with Keep Activity on. The last two only recall some chats, so they can't give a count.
 
 Then sort:
 
@@ -154,11 +151,11 @@ python3 shots.py out/index.html out/my-aura.png
 
 It shows their card, so keep it to yourself for now. Don't send it, show it or say what is on it before they have opened the pack. If it says "no picture", go on without it.
 
-Then hand the page over in a few lines and nothing more:
+Then hand the page over: on their computer the full path; in a chat app the file itself, or a private page in the app if it makes those, because a path is no use there. With it go two short lines at most:
 
-- the page: on their computer the full path; in a chat app the file itself, or a private page in the app if it makes those, because a path is no use there. Tell them to tap to go on and slide along the line to open the pack
-- which months it covers, how many chats it counts; if months are missing, that an export would fill them
-- if you have the picture: when they have opened the pack, they can type "ขอรูป" (send the picture) and get it as a file. Send `my-aura.png` then, as an image and not inside the text. Some apps let a page save nothing
-- that they can tell you what to change once they have opened it, and, if you couldn't look at the page yourself, that you haven't
+> เปิดแล้วแตะไปทีละหน้า พอถึงซองให้เลื่อนนิ้วตามรอยประ
+> เปิดซองแล้วอยากได้รูป พิมพ์ว่า "ขอรูป"
+
+The second line only if you have the picture. When they ask for it, send `my-aura.png` as an image, not inside the text; some apps let a page save nothing. If you could read only part of the year, or couldn't look at the page yourself, say that in one more short line. Counts, months, exports and changes only when they ask.
 
 Say nothing about the class, not even that you have seen it. Never upload or post the page for them.
