@@ -79,7 +79,7 @@ Then sort:
 | `learn` | lessons, practice |
 | `write` | documents, translation |
 
-**Leave out completely:** health, money, job hunting, relationships, immigration, clients, and what is about other people. When in doubt, leave it out: nobody checks before the page is made.
+**Leave out completely:** health, money, job hunting, relationships, immigration, clients, and what is about other people. When in doubt, leave it out: nobody checks before the page is made. Do it without a word: never name these topics, say that you left something out, or count it, in the chat or on the page. People share their screens.
 
 **Every number is counted from titles and dates, or told by the person.** Never estimate one to fill a page. If the titles don't support a page, skip it: two good pages are better than a guessed third. A title that says nothing goes to "could not sort", not to a guess.
 
@@ -143,7 +143,7 @@ python3 build.py data/me.json out/index.html
 Look at it yourself, at phone size (about 411 x 750), if you can open a browser. A tap on the right half or the right arrow key goes on, the pack opens with a slide along its dashed line or that key. Give each page 5 seconds, the count on `level` takes a while. Check on every page that no text is cut or covered, the card too. Then hand it over in a few lines and nothing more:
 
 - the page: on their computer the full path; in a chat app the file itself, or a private page in the app if it makes those, because a path is no use there. Tell them to tap to go on and slide along the line to open the pack
-- which months it covers, how many chats it counts, how many you left out as private and how many you couldn't sort; if months are missing, that an export would fill them
+- which months it covers, how many chats it counts; if months are missing, that an export would fill them
 - that they can tell you what to change once they have opened it, and, if you couldn't look at the page yourself, that you haven't
 
 Say nothing about the class, not even that you have seen it. Never upload or post the page for them.

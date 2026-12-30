@@ -13,7 +13,7 @@
 Make My Aura for me from the code below. It is a recap of my 2026 with AI.
 
 Language
-Use the language I write next to this text. If I didn't write one, don't guess it. Ask me one question first, "Which language do you want your recap in?", and wait for my answer. If point 4 below applies too, put both in one message.
+Use the language I write next to this text. If I didn't write one, don't guess it: do point 1 below first, then ask me "Which language do you want your recap in?" and wait for my answer. If point 4 below applies too, put both in that one message. Ask me at most once. After my answer, make it.
 
 How to give it to me
 - If you are Gemini: build it as a web app in Canvas and open it so I can tap through it. Under it, add one short line in my language: if the page didn't open, choose Canvas in the message box and ask you to open the page there.
@@ -23,11 +23,11 @@ How to give it to me
 How to fill it in
 1. Use your memory and search my past chats, as far as you can see them, to find what I used AI for this year. Find as many things as you can.
 2. Put in only what you really saw. Never make anything up or guess. Leave a field as [] when you have nothing for it.
-3. Leave out health, money, relationships, job hunting, work for clients, and anything about other people.
-4. If you can see fewer than 5 things, don't make it yet. Answer in my language, in three short lines at most: that you can't see my old chats, where I turn that on in your app (then I paste this again in a new chat), and that the easy way is to just type a few things I used AI for this year, in any words. Give only the steps of the app you are:
+3. Leave out health, money, relationships, job hunting, work for clients, and anything about other people. Do it without a word: never mention these topics, or that you left anything out, in the chat or on the page. I may share my screen.
+4. With 3 things or more, just make it. With fewer, ask me first, in my language, in three short lines at most: that you found only a little from this year, that the easy way is to just type a few things I used AI for this year, in any words, and which setting lets you see old chats, in case I want to check it. You can't see whether it is on, so never say that it is off. Don't say how many things you need, or that some don't count. Give only the setting of the app you are:
    - Gemini: Settings > Personal Intelligence > Memory, with Keep Activity on, in a personal Google account
    - ChatGPT: Settings > Personalization > Memory > Reference chat history
-   Then make it from whatever I type, one line in list for each thing, even if it is only two or three. Don't ask me anything more.
+   Then make it from what you have and whatever I type, one line in list for each thing, even if it is only one or two. Don't ask me anything more.
 5. Fill in only the values in AURA, in my language. Copy every other character as it is.
 6. Don't sum it up or tell me the result. I will open it and see for myself. The one line on how to open it is all you add.
 
@@ -54,7 +54,7 @@ AURA = {
  words: [], /* 5-8 short words that come up in 2 or more lines of list, spelled as they are there */
  again: "", /* the one thing I kept coming back to: a word that is in 3 or more lines of list */
  odd: [], /* 2-5 cute or strange things I really asked, like ["the question, 40 letters at most", "Mar"]. Use "" if you don't know the month */
- first: [], last: [], /* the first and the latest thing of my year, only when you know the real month, like ["Jan", "what it was, 30 letters at most"] */
+ first: [], last: [], /* the earliest and the latest of the things in list, two different ones, only when you know the real month, like ["Jan", "what it was, 30 letters at most"] */
  say: {} /* leave empty for Thai and English */
 }
 </script>
@@ -159,7 +159,7 @@ My Aura turns your year with AI into a story you tap through. At the end you tea
 Make My Aura for me from the code below. It is a recap of my 2026 with AI.
 
 Language
-Use the language I write next to this text. If I didn't write one, don't guess it. Ask me one question first, "Which language do you want your recap in?", and wait for my answer. If point 4 below applies too, put both in one message.
+Use the language I write next to this text. If I didn't write one, don't guess it: do point 1 below first, then ask me "Which language do you want your recap in?" and wait for my answer. If point 4 below applies too, put both in that one message. Ask me at most once. After my answer, make it.
 
 How to give it to me
 - If you are Gemini: build it as a web app in Canvas and open it so I can tap through it. Under it, add one short line in my language: if the page didn't open, choose Canvas in the message box and ask you to open the page there.
@@ -169,11 +169,11 @@ How to give it to me
 How to fill it in
 1. Use your memory and search my past chats, as far as you can see them, to find what I used AI for this year. Find as many things as you can.
 2. Put in only what you really saw. Never make anything up or guess. Leave a field as [] when you have nothing for it.
-3. Leave out health, money, relationships, job hunting, work for clients, and anything about other people.
-4. If you can see fewer than 5 things, don't make it yet. Answer in my language, in three short lines at most: that you can't see my old chats, where I turn that on in your app (then I paste this again in a new chat), and that the easy way is to just type a few things I used AI for this year, in any words. Give only the steps of the app you are:
+3. Leave out health, money, relationships, job hunting, work for clients, and anything about other people. Do it without a word: never mention these topics, or that you left anything out, in the chat or on the page. I may share my screen.
+4. With 3 things or more, just make it. With fewer, ask me first, in my language, in three short lines at most: that you found only a little from this year, that the easy way is to just type a few things I used AI for this year, in any words, and which setting lets you see old chats, in case I want to check it. You can't see whether it is on, so never say that it is off. Don't say how many things you need, or that some don't count. Give only the setting of the app you are:
    - Gemini: Settings > Personal Intelligence > Memory, with Keep Activity on, in a personal Google account
    - ChatGPT: Settings > Personalization > Memory > Reference chat history
-   Then make it from whatever I type, one line in list for each thing, even if it is only two or three. Don't ask me anything more.
+   Then make it from what you have and whatever I type, one line in list for each thing, even if it is only one or two. Don't ask me anything more.
 5. Fill in only the values in AURA, in my language. Copy every other character as it is.
 6. Don't sum it up or tell me the result. I will open it and see for myself. The one line on how to open it is all you add.
 
@@ -200,7 +200,7 @@ AURA = {
  words: [], /* 5-8 short words that come up in 2 or more lines of list, spelled as they are there */
  again: "", /* the one thing I kept coming back to: a word that is in 3 or more lines of list */
  odd: [], /* 2-5 cute or strange things I really asked, like ["the question, 40 letters at most", "Mar"]. Use "" if you don't know the month */
- first: [], last: [], /* the first and the latest thing of my year, only when you know the real month, like ["Jan", "what it was, 30 letters at most"] */
+ first: [], last: [], /* the earliest and the latest of the things in list, two different ones, only when you know the real month, like ["Jan", "what it was, 30 letters at most"] */
  say: {} /* leave empty for Thai and English */
 }
 </script>
