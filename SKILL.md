@@ -79,7 +79,9 @@ Then sort:
 | `learn` | lessons, practice |
 | `write` | documents, translation |
 
-**Leave out completely:** health, money, job hunting, relationships, immigration, clients, and what is about other people. When in doubt, leave it out: nobody checks before the page is made. Do it without a word: never name these topics, say that you left something out, or count it, in the chat or on the page. People share their screens.
+**Health and medical chats count, in broad words only.** Give each its kind like any other, and write the title in `data/sorted.tsv` as "health questions", "how the body works" or something as wide. Never a condition, medicine, symptom, test result or body part, or whose health it is. They are only counted: no page shows them, so no `words`, `gacha`, `climb`, `habits`, `taste`, `ends`, `built` or `shift` text about them, and no joke. A medical course, study or project is ordinary work and keeps its title.
+
+**Leave out completely:** self-harm, eating disorders, abuse, money, job hunting, relationships, immigration, clients, and what is about other people. When in doubt, leave it out: nobody checks before the page is made. Do it without a word: never name these topics, say that you left something out, or count it, in the chat or on the page. People share their screens.
 
 **Every number is counted from titles and dates, or told by the person.** Never estimate one to fill a page. If the titles don't support a page, skip it: two good pages are better than a guessed third. A title that says nothing goes to "could not sort", not to a guess.
 

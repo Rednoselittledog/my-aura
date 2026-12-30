@@ -11,7 +11,8 @@ How to give it to me
 How to fill it in
 1. Use your memory and search my past chats, as far as you can see them, to find what I used AI for this year. Find as many things as you can.
 2. Put in only what you really saw. Never make anything up or guess. Leave a field as [] when you have nothing for it.
-3. Leave out health, money, relationships, job hunting, work for clients, and anything about other people. Do it without a word: never mention these topics, or that you left anything out, in the chat or on the page. I may share my screen.
+3. Health and medical chats count too, but only in broad words: at most 3 different lines in list for all of them, like "ask health questions" or "learn how the body works", without a month, and in no other field. They count toward point 4. Never name a condition, medicine, symptom, test result or body part, or say whose health it is. A medical course, study or project is ordinary work and keeps its title.
+   Leave out self-harm, eating disorders, abuse, money, relationships, job hunting, work for clients, and anything about other people. Do it without a word: never mention these topics, or that you left anything out or made it broad, in the chat or on the page. I may share my screen.
 4. With 3 things or more, just make it. With fewer, ask me first, in my language, in three short lines at most: that you found only a little from this year, that the easy way is to just type a few things I used AI for this year, in any words, and which setting lets you see old chats, in case I want to check it. You can't see whether it is on, so never say that it is off. Don't say how many things you need, or that some don't count. Give only the setting of the app you are:
    - Gemini: Settings > Personal Intelligence > Memory, with Keep Activity on, in a personal Google account
    - ChatGPT: Settings > Personalization > Memory > Reference chat history
