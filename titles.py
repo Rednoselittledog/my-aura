@@ -19,7 +19,7 @@ TOOLS = {  # place: its folder, the names of its files, what it keeps by default
     'codex': (pathlib.Path(os.environ.get('CODEX_HOME') or home / '.codex'), '*sessions/**/rollout-*.jsonl', ''),
     'gemini-cli': (home / '.gemini' / 'tmp', '*/chats/session-*.json*', 'keeps about 30 days by default'),
 }
-FIRST = False
+FIRST, SKIP = False, []
 
 
 def day(v):
@@ -106,7 +106,9 @@ def codex(p, names={}):
         elif x.get('type') == 'user_message':
             said = said or words(x.get('message'))
     helper = isinstance(head.get('source'), dict) or head.get('thread_source') in ('subagent', 'guardian_review', 'memory_consolidation')
-    if head and not helper:
+    if helper:
+        SKIP.append(p)
+    elif head:
         key = head.get('id') or p.stem
         yield day(head.get('timestamp')), 'codex', name(names.get(index, {}).get(key), last(head.get('cwd') or ''), said), key
 
@@ -208,6 +210,8 @@ def main():
     for place in sorted({r[1] for r in rows}):
         d = [r[0] for r in rows if r[1] == place]
         print(f'  {place}: {len(d)}, from {d[0]} to {d[-1]}')
+    if SKIP:
+        print(f'  skipped {len(SKIP)} sessions of helper agents')
     bare = sum(r[2].startswith('(no title') for r in rows)
     if bare:
         print(f'{bare} have no title. Their first lines come with --first-line.')

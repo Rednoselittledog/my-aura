@@ -18,7 +18,7 @@ You write one JSON file, `build.py` turns it into one HTML page. Work in the per
 
 ## 1. Collect
 
-**You do the work, not the person.** Look for the history yourself, ask one short message, then make a draft they can correct.
+**One question, then the finished page.** The only thing you ask is whether you may read. Everything else you find out yourself from the titles: what they did, finished, kept coming back to. Never ask them what they did this year, what they like, which name to use or what to leave out, and never show a draft, the counts or the words before the page. That spoils the surprise.
 
 Look, without opening anything yet:
 
@@ -31,17 +31,11 @@ Look, without opening anything yet:
 
   It knows Claude Code, Codex, Gemini CLI, and exports of Claude or ChatGPT in Downloads. Antigravity can't be read yet.
 
-**Then ask, in one message of a few lines, two questions at most:**
+**Then ask, in two or three lines:** may I read these? Name the places you found. Say that you use only titles and dates (the first line, where a chat has no title), that they go through you, the AI, and, if a tool also returns what was said in the chats, that it does. Nothing else goes in this message. For example:
 
-1. May I read the chat titles and dates in these places? Name what you found. For coding tools say "or the first line, where a chat has no title". If the chat tool also returns what was said in the chats, tell them so here.
-2. Which name goes on the card? Offer the one you already know. If you know none, ask.
+> เจอประวัติแชทของคุณในแอปนี้ กับ Claude Code ในเครื่อง ขออ่านได้ไหม ฉันจะใช้แค่ชื่อแชทกับวันที่ ถ้าไม่มีชื่อจะดูบรรทัดแรก ข้อมูลจะผ่านฉันที่เป็น AI และเครื่องมือของแอปนี้ส่งเนื้อหาแชทมาด้วย
 
-One more line, not a question: an export makes the count more complete (Claude: Settings > Privacy > Export data on a computer. ChatGPT: Settings > Data controls > Export data). Ask nothing else, now or later: no list of achievements, tastes or things to leave out. You work those out in step 2. For example:
-
-> เจอแชทของคุณในแอปนี้ กับ Claude Code ในเครื่อง ขออ่านชื่อแชทกับวันที่ของปีนี้ได้ไหม ถ้าแชทไหนไม่มีชื่อจะดูบรรทัดแรกแทน (เครื่องมือของแอปนี้ส่งเนื้อหาแชทมาด้วย ฉันจะใช้แค่ชื่อกับวันที่) แล้วบนการ์ดใช้ชื่อ "ปุ้ย" เลยไหม
-> ถ้าอยากให้ครบทั้งปี แนบไฟล์ export มาด้วยได้
-
-Wait for the yes. Before it, open nothing and call no tool that returns chats. After it, read only the places they agreed to, every page of the list back to January:
+Wait for the yes. Before it, open nothing and call no tool that returns chats, not even to try it. After it, read only the places they agreed to, every page of the list back to January, and go on to the finished page without stopping:
 
 ```bash
 python3 titles.py 2026 claude-code codex gemini-cli path/to/export.zip --first-line
@@ -49,16 +43,18 @@ python3 titles.py 2026 claude-code codex gemini-cli path/to/export.zip --first-l
 
 Give an export by the full path that `--find` printed, never a whole folder or `*.zip`. The script writes `data/titles.tsv` (date, place, title), prints the months and the first and last date of each place. Helper sessions are skipped. From a chat tool, write the same three columns yourself.
 
-**Say how much of the year you have**, in the draft. Claude Code and Gemini CLI keep about 30 days by default. If no place covers the year, name the real span on the `cover` line and don't call it a whole year. Chats inside projects may be missing from a chat tool.
+**Know how much of the year you have.** Claude Code and Gemini CLI keep about 30 days by default. If no place covers the year, name the real span on the `cover` line and don't call it a whole year. If one place covers it and another is short, it is still a year.
 
-**Nothing found, or a no?** Say so in one line and let them tell you: roughly which kinds of jobs, how many of each, and in which months. Use exactly the numbers they say.
+**The name on the card** is the one you already know them by. If you know none, write `ฉัน`, or `Me`.
 
-**A setting that is off.** Ask whether they want it on. On a yes, show them where, step by step, and let them press it. Never change a setting yourself. On a no, go on without it. Menus move, so look at the app's own help page first if you can. As of 30 December 2026: Claude (paid plans): Settings > Your Claude > **Search and reference chats**, on a phone Settings > Capabilities. ChatGPT: Settings > Personalization > Memory > **Reference chat history**. Gemini: Settings > Personal Intelligence > **Memory**, with Keep Activity on. The last two only recall some chats, so they can't give a count.
+**No history anywhere, or a no?** Only then may you ask for more. If a setting is off, offer that first (next paragraph). Otherwise offer an export (Claude: on a computer, Settings > Privacy > Export data. ChatGPT: Settings > Data controls > Export data), or let them tell you roughly how many jobs of each kind and in which months. Use exactly the numbers they say.
+
+**A setting that is off.** When it is the only way to any history, ask whether they want it on. On a yes, show them where, step by step, and let them press it. Never change a setting yourself. On a no, go on without it. Menus move, so look at the app's own help page first if you can. As of 30 December 2026: Claude (paid plans): Settings > Your Claude > **Search and reference chats**, on a phone Settings > Capabilities. ChatGPT: Settings > Personalization > Memory > **Reference chat history**. Gemini: Settings > Personal Intelligence > **Memory**, with Keep Activity on. The last two only recall some chats, so they can't give a count.
 
 Then sort:
 
 - Give every line one kind, and keep your list in `data/`.
-- Titles and dates are enough. Open a chat only if they say so.
+- Titles and dates are enough. Don't open a chat, and don't use what a tool shows you of its text.
 - One chat counts as one job, a follow-up chat too. Give it one kind, by what it was for. Between two kinds, take the one that says what they got out of it: to know a thing once is `ask`, to be able to do it is `learn`.
 
 | kind | what it was for |
@@ -74,9 +70,9 @@ Then sort:
 | `learn` | lessons, practice |
 | `write` | documents, translation |
 
-**Leave out completely:** health, money, job hunting, relationships, immigration, clients, and what is about other people. Say how many you left out and how many you could not sort.
+**Leave out completely:** health, money, job hunting, relationships, immigration, clients, and what is about other people. When in doubt, leave it out: nobody checks before the page is made.
 
-**Every number is counted, or told by the person.** Never estimate one to fill a page. No number, no page. A title that says nothing goes to "could not sort", not to a guess.
+**Every number is counted from titles and dates, or told by the person.** Never estimate one to fill a page. If the titles don't support a page, skip it: three good pages are better than a guessed fourth. A title that says nothing goes to "could not sort", not to a guess.
 
 ## 2. Choose the pages
 
@@ -86,36 +82,44 @@ Always first `cover`; always last `tease`, `aura`, `summary`, in that order. In 
 |---|---|---|
 | `level` | the count, split into kinds | it is bigger than they would guess |
 | `shift` | 2 to 4 dated phases | they moved from one thing to another |
-| `built` | 4 or 6 things that exist now: a name that comes back over weeks, or a title that says it is done | they forget how much is finished |
+| `built` | 4 or 6 things with a name that comes back in the titles. If you can't see that they are finished, call the page "What you worked on" and write the months or the number of chats under each, never "done" | they forget how much is finished |
 | `series` | 1 to 4 sets, 6 to 20 parts in all | they finished something long |
-| `taste` | 2 or 3 likes and as many dislikes, from their own corrections or what you already know of them. Titles alone rarely tell: then leave it out | they design or edit |
-| `habits` | 2 or 3 things they did again and again, and what happened | the same work comes back in the titles |
+| `taste` | 2 or 3 likes and as many dislikes, from their own corrections or what you already know of them. Titles alone rarely tell: then skip it | they design or edit |
+| `habits` | 2 or 3 things that come back in the titles, with how often or when as the line under each | the same work comes back in the titles |
 
 - `intro` on a page adds a short teasing line before it. Use `\n` to break it.
 - Put lively pages (`cover`, `level`, `tease`) between quiet ones.
-- In `habits`, describe acts, never character.
+- In `habits`, describe acts, never character. In every `intro`, tease, but claim nothing you didn't count.
 - In `shift`, the kind of a phase is the one that stands out there against the rest of the year. If none does, leave the page out.
 
 ## 3. Write `data/me.json`
 
-Copy `data/sample.en.json` or `data/sample.th.json` with a command, without printing it, because `types` holds the class names. Then change `lang`, `name`, `year`, `per`, `work` and `pages`: all of that is made up. Keep `types`, `words` and `credit` as they are, unless you write in another language; then translate `types` and `words`. Leave `music` and `make` empty.
+Start from the sample. This writes `data/me.json` and shows it to you without the class names:
+
+```bash
+python3 build.py --start th
+```
+
+(`en` for English.) Then change `lang`, `name`, `year`, `per`, `work` and `pages`: all of that is made up. Keep `types`, `words` and `credit` as they are, unless you write in another language; then translate `types` and `words`. Leave `music` and `make` empty.
 
 - `work`: `type`, `count`, and `last` (YYYY-MM-DD, settles a tie). The biggest kind decides the card.
 - `per`: one little figure stands for this many jobs. Aim for 40 to 80 figures.
 - `types`: four texts for each of the ten kinds: class name, long label, short label, two lines for the card.
 - `facts` on `summary`: three at most.
-- `months` on `summary`: twelve counts. They add up to the same total as `work`. If they can't say, leave `months` and `monthsTitle` out.
+- `months` on `summary`: twelve counts. They add up to the same total as `work`. If you only have numbers they told you and no months, leave `months` and `monthsTitle` out.
 - `things` on `built`: `type` is the kind that made it. `icon`: `doc` text, `calendar` plans and sheets, `layers` a site, app or set, `clap` film or story, `hand` something to tap or try, `brush` a picture or sign. For `habits`: `again` did it over, `lock` made a rule, `rest` stopped and came back.
 - Longest that sits well, for one line, not counting Thai marks above and below: page title 16, phase line 20, thing name 16, thing text 22, habit name 18, habit line 21, taste 18, fact label 14.
 
 ## 4. Build and look
 
-Show a short draft first: the count and span, what you left out, and one line for each page with its words. Leave out `types`. Say which lines are your guess from the titles, such as what is finished, and that they can fix any of it or just say OK. Then wait for the answer. If they change something, change it and build; don't ask again.
-
 ```bash
 python3 build.py data/me.json out/index.html
 ```
 
-If you downloaded this folder into another one, say the full path of the page, so they can find it.
+Look at it yourself, at phone size (about 411 x 750), if you can open a browser. A tap on the right half goes on, the pack opens with a slide along its dashed line. Check on every page that no text is cut or covered, the card too. Then hand it over in a few lines and nothing more:
 
-Then open the page at phone size (about 411 x 750). A tap on the right half goes on, the pack opens with a slide along its dashed line. Check on every page that no text is cut or covered, the card too, but say only that it looks right. If you cannot open a browser, ask them to look. Never upload or post it for them.
+- where the page is, with the full path or as a file, and that they slide along the line to open the pack
+- which months it covers, how many chats it counts, how many you left out as private and how many you couldn't sort; if months are missing, that an export would fill them
+- that they can tell you what to change once they have opened it
+
+Say nothing about the class, not even that you have seen it. Never upload or post the page for them.

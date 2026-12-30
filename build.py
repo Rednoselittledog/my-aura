@@ -2,6 +2,7 @@
 """Make one self-contained recap page.
 
     python3 build.py data/sample.th.json docs/index.html
+    python3 build.py --start th        copy the sample to data/me.json and show it without the class names
 
 Only needs Python 3. The card is the drawn one of the kind with the most jobs.
 """
@@ -67,7 +68,20 @@ def main(src, out):
     print('%s: ready, %d KB' % (out, len(s.encode()) // 1024))  # the class stays a surprise
 
 
+def start(lang):
+    d = json.loads(text(at('data', 'sample.%s.json' % lang)))
+    out = at('data', 'me.json')
+    if os.path.exists(out):
+        sys.exit(out + ' is there already')
+    json.dump(d, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    d['types'] = '(in the file, not shown: the class names are a surprise)'
+    d.pop('words')
+    print(json.dumps(d, ensure_ascii=False, indent=1))
+
+
 if __name__ == '__main__':
+    if len(sys.argv) == 3 and sys.argv[1] == '--start' and sys.argv[2] in ('th', 'en'):
+        sys.exit(start(sys.argv[2]))
     if len(sys.argv) != 3:
         sys.exit(__doc__)
     main(*sys.argv[1:])

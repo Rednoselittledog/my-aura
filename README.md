@@ -40,7 +40,7 @@
 - ประวัติของ Claude Code, Codex และ Gemini CLI ในเครื่อง
 - ไฟล์ประวัติแชทของ Claude หรือ ChatGPT ที่โหลดไว้ในโฟลเดอร์ Downloads
 
-มันถามแค่ว่าขออ่านได้ไหม กับชื่อที่จะขึ้นบนการ์ด ที่เหลือมันคิดจากชื่อแชทเอง แล้วส่งร่างสั้น ๆ มาให้คุณแก้ ส่วนได้อาชีพอะไร ต้องฉีกซองดูเอง
+มันถามแค่ว่าขออ่านได้ไหม ที่เหลือมันดูจากชื่อแชทเอง แล้วทำจนเสร็จเลย ส่วนได้อาชีพอะไร ต้องฉีกซองดูเอง
 
 ### ถ้าประวัติไม่ครบปี
 
@@ -101,7 +101,7 @@ It has to be an AI that can read files and run Python on your computer, such as 
 - the history that Claude Code, Codex and Gemini CLI keep on your computer
 - an export of Claude or ChatGPT in your Downloads folder
 
-It asks only whether it may read them and which name goes on the card. It works out the rest from the titles and shows you a short draft to correct. Which class you got is for you to find out when you tear the pack.
+The only question is whether it may read them. It works out the rest from the titles and goes straight to the finished page. Which class you got is for you to find out when you tear the pack.
 
 **If the year isn't complete:** Claude Code and Gemini CLI keep only about 30 days by default. For a whole year, ask for your chat export first. Claude: on a computer, Settings > Privacy > Export data (the emailed link expires after 24 hours). ChatGPT: Settings > Data controls > Export data. With no history at all, you can tell your AI the numbers and stories yourself.
 
