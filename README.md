@@ -71,17 +71,16 @@ When you know my language and what to put in, go ahead
 
 </details>
 
-**2.** วางในแชทใหม่ของ ChatGPT, Gemini หรือ Claude ใช้พรอมต์เดียวกันทุกแอป
-
-**3.** พิมพ์ต่อท้ายว่าอยากได้ภาษาอะไร เช่น "ภาษาไทย" แล้วกดส่ง
+**2.** วางในแชทใหม่ของ ChatGPT, Gemini หรือ Claude แล้วกดส่ง ใช้พรอมต์เดียวกันทุกแอป
 
 **ส่งแล้วจะเจออะไร**
 
 - **ChatGPT** ตอบเป็นโค้ด ให้กด **Preview** ที่กล่องโค้ด รีแคปจะเปิดขึ้นมา ถ้าไม่เห็นปุ่มนี้ในมือถือ ลองเปิดแชทเดิมในคอม บางครั้งมันจะถามว่าจะเชื่อมต่อ `cdn.jsdelivr.net` ไหม ให้กดอนุญาต ถ้าไม่ถามก็ไม่ต้องรอ
-- **Gemini** ควรเปิดใน Canvas ให้เลย ถ้าได้มาแต่โค้ด ให้เลือก Canvas แล้วส่งใหม่อีกครั้ง
+- **Gemini** ควรเปิดใน Canvas ให้เลย ถ้าได้มาแต่โค้ด ให้กด **+** ในช่องพิมพ์ เลือก **Canvas** แล้วบอกให้มันเปิดหน้านี้
 - **Claude** จะขออ่านแชทก่อน ตอบว่าได้ แล้วรอสักพัก มันจะส่งรีแคปมาเป็นไฟล์ให้กดเปิด (ค้นแชทเก่าได้เฉพาะแพ็กเกจที่จ่ายเงิน)
 - **ถ้า AI บอกว่ามองไม่เห็นแชทเก่า** พิมพ์บอกมันว่าปีนี้ใช้ AI ทำอะไรบ้าง สองสามอย่างก็พอ หรือเปิดการตั้งค่านี้ แล้ววางใหม่ในแชทใหม่ Gemini: Settings > Personal Intelligence > Memory (ต้องเปิด Keep Activity และใช้บัญชี Google ส่วนตัว) ChatGPT: Settings > Personalization > Memory > Reference chat history
-- **ภาษา** ไทยกับอังกฤษมีครบ ภาษาอื่น AI จะแปลให้ ส่วนชื่ออาชีพบนการ์ดจะเป็นภาษาอังกฤษ ถ้าลืมพิมพ์ภาษา มันจะถามเอง
+- **ภาษา** AI ดูเองจากภาษาที่คุณใช้คุยกับมันบ่อยที่สุด ถ้าอยากได้ภาษาอื่น พิมพ์ต่อท้ายพรอมต์ เช่น "ภาษาญี่ปุ่น" ไทยกับอังกฤษมีครบ ภาษาอื่น AI จะแปลให้ ส่วนชื่ออาชีพบนการ์ดจะเป็นภาษาอังกฤษ
+- **เก็บภาพ** ถ้ากดบันทึกแล้วไม่ลงเครื่อง กดเต็มจอแล้วแคปหน้าจอได้เลย ส่วนวิดีโอให้อัดหน้าจอ ใน Claude เปิดซองแล้วพิมพ์ว่า "ขอรูป" ก็ได้
 
 รุ่นก่อนหน้านี้ผมลองแล้ว เปิดได้ทั้ง ChatGPT และ Gemini รุ่นนี้เพิ่งแก้ข้อความเพิ่ม ถ้าของคุณไม่ขึ้น แจ้งใน [Issues](https://github.com/Rednoselittledog/my-aura/issues) ได้เลย
 
@@ -215,17 +214,16 @@ When you know my language and what to put in, go ahead
 
 </details>
 
-**2.** Paste it into a new chat in ChatGPT, Gemini or Claude. The prompt is the same for all three.
-
-**3.** Type the language you want after it, like "English", and send.
+**2.** Paste it into a new chat in ChatGPT, Gemini or Claude and send. The prompt is the same for all three.
 
 **What you will see**
 
 - **ChatGPT** answers with code. Press **Preview** on the code box and the recap opens. If you can't see that button on your phone, try the same chat on a computer. Sometimes it asks to connect to `cdn.jsdelivr.net`: allow it. If it doesn't ask, there is nothing to wait for.
-- **Gemini** should open it in Canvas. If you only get code, choose Canvas and send it again.
+- **Gemini** should open it in Canvas. If you only get code, press **+** in the message box, choose **Canvas**, and ask it to open the page.
 - **Claude** asks to read your chats first. Say yes and wait a while. It sends the recap as a file you can open. (It can search old chats only on a paid plan.)
 - **If the AI says it can't see your old chats,** type what you used AI for this year, two or three things are enough. Or turn on this setting and paste the prompt again in a new chat. Gemini: Settings > Personal Intelligence > Memory (with Keep Activity on, in a personal Google account). ChatGPT: Settings > Personalization > Memory > Reference chat history.
-- **Languages:** Thai and English are complete. For any other language your AI translates the page, and the class names on the cards stay in English. If you forget to type a language, it asks.
+- **Languages:** the AI uses the language you write to it in most. For another one, type it after the prompt, like "Japanese". Thai and English are complete. For any other language your AI translates the page, and the class names on the cards stay in English.
+- **Keeping the picture:** if Save does nothing in your app, press Full screen and take a screenshot. For the video, record your screen. In Claude you can also type "send the picture" once you have opened the pack.
 
 I tried the version before this one and it opened in both ChatGPT and Gemini. I have just changed some of its words. If yours doesn't open, please tell me in [Issues](https://github.com/Rednoselittledog/my-aura/issues).
 

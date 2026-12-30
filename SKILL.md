@@ -7,6 +7,8 @@ description: Makes a tap-through story recap of what one person did with their A
 
 You write one JSON file, `build.py` turns it into one HTML page. Work in the person's own language, everything they read included. There is no language switch.
 
+**Which language?** Don't ask. The first of these that you have: one they named; the one their own messages and chat titles are mostly in; the one your memory or the app has for them; the one they answer you in. A prompt they pasted is in English for every AI to read, so it says nothing about their language. Until you have read their chats, write to them in your memory's language for them. If all you have is the app's language, put your question in that language and, under it, in the language of the country they are in, if you can see it. After that, everything you say and the whole page are in the language of their chats. Only when nothing at all shows it, put the language into the one question you ask.
+
 **The class is a surprise.** Until they have torn the pack themselves, never tell the person which class or card they get, what the other classes are called, or show a picture of the card. Do not hint at it either.
 
 ## 0. Start
@@ -40,7 +42,7 @@ On their computer, name the places you found, and add a second line only when a 
 > ขออ่านประวัติของ Claude Code กับ Codex ในคอมนี้ได้ไหม ฉันใช้แค่ชื่องานกับวันที่ ข้อมูลจะผ่านฉันที่เป็น AI
 > รอบนี้ไม่รวม Antigravity เพราะยังอ่านไม่ได้
 
-If they pasted a prompt and wrote no language of their own, ask for the language here too. Nothing else goes in this message: no how-to, no export, no offer.
+Nothing else goes in this message: no how-to, no export, no offer.
 
 Wait for the yes. Before it, open nothing and call no tool that returns chats, not even to try it. After it, read only the places they agreed to, every page of the list back to January, and go on to the finished page without stopping:
 
@@ -144,10 +146,19 @@ python3 build.py --start th
 python3 build.py data/me.json out/index.html
 ```
 
-Look at it yourself, at phone size (about 411 x 750), if you can open a browser. A tap on the right half or the right arrow key goes on, the pack opens with a slide along its dashed line or that key. Give each page 5 seconds, the count on `level` takes a while. Check on every page that no text is cut or covered, the card too. Then hand it over in a few lines and nothing more:
+Look at it yourself, at phone size (about 411 x 750), if you can open a browser. A tap on the right half or the right arrow key goes on, the pack opens with a slide along its dashed line or that key. Give each page 5 seconds, the count on `level` takes a while. Check on every page that no text is cut or covered, the card too. Then make the picture of the last page, so that you have it ready:
+
+```bash
+python3 shots.py out/index.html out/my-aura.png
+```
+
+It shows their card, so keep it to yourself for now. Don't send it, show it or say what is on it before they have opened the pack. If it says "no picture", go on without it.
+
+Then hand the page over in a few lines and nothing more:
 
 - the page: on their computer the full path; in a chat app the file itself, or a private page in the app if it makes those, because a path is no use there. Tell them to tap to go on and slide along the line to open the pack
 - which months it covers, how many chats it counts; if months are missing, that an export would fill them
+- if you have the picture: when they have opened the pack, they can type "ขอรูป" (send the picture) and get it as a file. Send `my-aura.png` then, as an image and not inside the text. Some apps let a page save nothing
 - that they can tell you what to change once they have opened it, and, if you couldn't look at the page yourself, that you haven't
 
 Say nothing about the class, not even that you have seen it. Never upload or post the page for them.
