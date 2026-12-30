@@ -499,7 +499,7 @@ function graph(x,y,R,t,ink=A.deep){if(t<=0)return;const n=corner.length,p=(i,k)=
 @@facejs@@
 // ---------- words ----------
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const seg=s=>{let i=0;return s.split('\n').map(l=>[...new Intl.Segmenter(D.lang,{granularity:'grapheme'}).segment(l)].map(x=>x.segment===' '?' ':`<b style="--i:${i++}">${esc(x.segment)}</b>`).join('')).join('<br>')};
+const seg=s=>{let i=0;return s.split('\n').map(l=>[...new Intl.Segmenter(D.lang,{granularity:/[\u0590-\u0dff\u1000-\u109f\u1780-\u17ff]/.test(l)?'word':'grapheme'}).segment(l)].map(x=>x.segment===' '?' ':`<b style="--i:${i++}">${esc(x.segment)}</b>`).join('')).join('<br>')};
 const title=(s,c='')=>`<h2 class="${c}" aria-label="${esc(s.replace(/\n/g,' '))}">${seg(s)}</h2>`,wide=s=>[...s].filter(c=>!/\p{M}/u.test(c)).length;
 const fg=c=>({'#FFC02E':INK,'#FFB4CC':INK}[c]||CREAM);
 const HTML={
