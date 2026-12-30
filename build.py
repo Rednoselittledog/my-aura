@@ -88,7 +88,7 @@ def main(src, out):
         d.setdefault('yard', max(1, 60 / max(w['count'] for w in d['work'])))
     # most jobs wins; on a tie the later "last" date, then the order above (the page uses the same rule)
     mine = sorted(d['work'], key=lambda w: (w['count'], w.get('last', ''), -KINDS.index(w['type'])))[-1]['type']
-    s = page().replace('@@card@@', look(mine)).replace('@@pack@@', 'data:image/webp;base64,' + b64(at('site', 'art', 'pack.webp')))
+    s = page().replace("'@@tape@@'", "''").replace('@@card@@', look(mine)).replace('@@pack@@', 'data:image/webp;base64,' + b64(at('site', 'art', 'pack.webp')))
     s = s.replace('<html lang="th">', '<html lang="%s">' % d['lang'])
     s = s.replace('@@data@@', json.dumps(d, ensure_ascii=False, indent=1).replace('<', '\\u003c'))
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
@@ -103,6 +103,7 @@ def web(tag):
     app = s[s.rindex('<script>') + 8:s.rindex('</script>')]
     app = app.replace('LOOK=/*card*/@@card@@,', '').replace("D=JSON.parse($('data').textContent),", '')
     app = app.replace("'@@pack@@'", "BASE+'../art/pack.webp'")  # the same file the first page has already fetched
+    app = app.replace("'@@tape@@'", "BASE+'reel.aac'")  # the sound of the film, the same for everyone: python3 check.py --tape
     assert '@@' not in app and 'LOGO=' in app
     words = {}
     for l in ('th', 'en'):

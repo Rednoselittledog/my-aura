@@ -230,7 +230,7 @@
   "send": "Share",
   "save": "Save",
   "full": "Full screen",
-  "fan": "Aura done. Next, AI buffs (in Thai)",
+  "fan": "Follow (in Thai)",
   "follow": "Follow",
   "home": "First page",
   "video": "Video",
@@ -302,8 +302,8 @@
  },
  "credit": {
   "page": "ติดบัฟ AI ขึ้นแรงค์ S+",
-  "by": "made by แอดปลานิล",
-  "link": "https://www.facebook.com/profile.php?id=61598343056367"
+  "link": "https://www.facebook.com/profile.php?id=61598343056367",
+  "ig": "ai.to.splus"
  },
  "make": ""
 }

@@ -2,7 +2,8 @@
 """Read every page of the recap as a person would see it, and fail on words that look wrong.
 
     python3 build.py --web site && python3 check.py        add --shots DIR to keep a picture of every page,
-                                                              --picture for the saved pictures alone
+                                                              --picture for the saved pictures alone,
+                                                              --tape to make the film's sound again
 
   spacing   Thai has a space where it meets any other letters or digits, and round a name that isn't Thai.
             In every language a name never sticks to the word beside it, and there are no double spaces.
@@ -199,8 +200,24 @@ def film(g, run, hide=False):
         bad.append('%s: the video says %s seconds instead of %.1f, or has no sound, or is in pieces' % (run, says, want))
 
 
+def tape():
+    """The sound of the film is the same for everyone: worked out once here, kept as site/web/reel.aac."""
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path=os.environ.get('CHROME') or shutil.which('google-chrome') or shutil.which('chromium'), args=['--no-sandbox'])
+        g = b.new_page()
+        g.set_content((here / 'docs/index.html').read_text(encoding='utf-8').replace('const hot=window.claude', 'window.the_sound=snd;const hot=window.claude', 1))
+        g.wait_for_function('window.the_sound')
+        raw = g.evaluate('''async()=>{const b=await the_sound.track(44100),l=b.getChannelData(0),r=b.getChannelData(1),o=new Float32Array(l.length*2);for(let i=0;i<l.length;i++){o[i*2]=l[i];o[i*2+1]=r[i]}const u=new Uint8Array(o.buffer);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)}''')
+        b.close()
+    import base64
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', '44100', '-ac', '2', '-i', '-', '-c:a', 'aac', '-b:a', '128k', '-f', 'adts', str(here / 'site/web/reel.aac')], input=base64.b64decode(raw), check=True)
+    print('site/web/reel.aac: %d KB' % ((here / 'site/web/reel.aac').stat().st_size // 1024))
+
+
 if __name__ == '__main__':
     from playwright.sync_api import sync_playwright
+    if '--tape' in sys.argv:
+        sys.exit(tape())
     if shots:
         shots.mkdir(parents=True, exist_ok=True)
     srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=str(here / 'site')))

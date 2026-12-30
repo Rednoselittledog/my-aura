@@ -16,6 +16,8 @@ const snd=(()=>{const AC=window.AudioContext||window.webkitAudioContext,OC=windo
  rip(d,k){if(live())desk.rip(d,k,ac.currentTime+.005)},
  // a second desk for the film: same tune, straight into the recording, and to the speakers only when sound is on
  async reel(){if(!AC||!OC)return null;const c=new AC();c.resume();if(ac)ac.suspend();const l=await make();if(!l){c.close();return null}const to=c.createGain(),tape=c.createMediaStreamDestination();to.connect(tape);if(!off)to.connect(c.destination);const d=TUNE.desk(c,fill(c,l),!!D.music,to);return{c,d,to,tape,end(){c.close();if(ac&&!off&&!document.hidden)ac.resume()}}},
+ // the same, laid out ahead and worked out at once: the soundtrack of the film as numbers
+ async track(rate){const l=OC&&await make();if(!l)return null;const c=new OC(2,Math.round(REEL.end*rate),rate),to=c.createGain();to.connect(c.destination);score(TUNE.desk(c,fill(c,l),!!D.music,to),to,0);return c.startRendering()},
  tear(){if(live())desk.tear(ac.currentTime+.01)},
  // the pack is open: hush, then everything comes in on the moment the front of the card shows
  rise(wait){if(!desk)return;const t=ac.currentTime;desk.scene('torn',t,.1);if(live())desk.flip(t+wait);if(!D.music)desk.run(t+wait);drop=setTimeout(()=>{desk.scene('aura',ac.currentTime,.05)},(wait-.06)*1000)},

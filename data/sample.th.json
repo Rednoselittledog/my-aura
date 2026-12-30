@@ -307,7 +307,7 @@
   "send": "แชร์",
   "save": "บันทึก",
   "full": "เต็มจอ",
-  "fan": "ออร่ามีแล้ว มาติดบัฟ AI ต่อ",
+  "fan": "ติดตามเพจ",
   "follow": "ติดตามเพจ",
   "home": "หน้าแรก",
   "video": "วิดีโอ",
@@ -379,8 +379,8 @@
  },
  "credit": {
   "page": "ติดบัฟ AI ขึ้นแรงค์ S+",
-  "by": "made by แอดปลานิล",
-  "link": "https://www.facebook.com/profile.php?id=61598343056367"
+  "link": "https://www.facebook.com/profile.php?id=61598343056367",
+  "ig": "ai.to.splus"
  },
  "make": ""
 }

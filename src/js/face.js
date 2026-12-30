@@ -1,5 +1,5 @@
 // ---------- the front of the card: the living drawing on one canvas, the words and the gold foot on a second one just above it ----------
-const PRINT={no:'MA'+String(D.year).slice(2)+'-'+String(Object.keys(D.types).indexOf(mine)+1).padStart(2,'0')+'/'+Object.keys(D.types).length,by:D.credit?'Illus. '+D.credit.by.replace(/^made by /,''):'',page:D.credit?'fb: '+D.credit.page:'My Aura '+D.year};
+const PRINT={no:'MA'+String(D.year).slice(2)+'-'+String(Object.keys(D.types).indexOf(mine)+1).padStart(2,'0')+'/'+Object.keys(D.types).length,by:D.credit?'fb: '+D.credit.page:'',page:D.credit?.ig?'ig: '+D.credit.ig:'My Aura '+D.year};
 const mixc=(a,b,t)=>{const h=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),p=h(a),q=h(b);return'#'+p.map((v,i)=>Math.round(v+(q[i]-v)*lim(t)).toString(16).padStart(2,'0')).join('')};
 // words that never move: painted once for a size
 function cardWords(c,k){const put=(s,x,y,z,b,al,ink)=>{c.save();c.translate(x,y);c.scale(z/60,z/60);c.font=`${b} 60px M,sans-serif`;c.textAlign=al;c.fillStyle=ink;c.fillText(s,0,0);c.restore()},len=(s,z,b)=>{c.font=`${b} 60px M,sans-serif`;return c.measureText(s).width*z/60},[nm,,,skill]=T(mine),mute=mixc(LOOK.deep,LOOK.light,.62),cream='#FFF9EC';
