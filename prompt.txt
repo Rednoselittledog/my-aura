@@ -6,6 +6,7 @@ Use the language I write next to this text. If I didn't write one, don't guess i
 How to give it to me
 - If you are Gemini: build it as a web app in Canvas and open it so I can tap through it.
 - If you are ChatGPT: type all the code into your answer as one html code block, and I will press Preview myself. Do not create a file, do not create a Site, do not answer with a link or a card.
+- If you are Claude: skip the rest of this text. Read SKILL.md in https://github.com/Rednoselittledog/my-aura and make my recap of this year the way it says, in my language.
 
 How to fill it in
 1. Use your memory and search my past chats, as far as you can see them, to find what I used AI for this year. Find as many things as you can.
