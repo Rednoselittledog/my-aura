@@ -51,7 +51,7 @@ python3 titles.py 2026 claude-code codex gemini-cli path/to/export.zip --first-l
 
 Give an export by the full path that `--find` printed, never a whole folder or `*.zip`. The script writes `data/titles.tsv` (date, place, title), prints the months and the first and last date of each place. Helper sessions are skipped. From a chat tool, write the same three columns yourself, tabs between them, the date as YYYY-MM-DD. If it gives only the time of the last message, use that.
 
-**A chat tool that slows you down.** Many give only some pages at once and then make you wait. So don't read from the newest back: ask first for the newest page, then for pages spread over the year (the end of June, March, September, then the other months), then fill in between, and drop doubles. At the first refusal stop calling, wait once as long as it says, try the rest, then go on with what you have. When months are thin or missing, say on the `cover` which part of the year it is, or "บางช่วงของปี 2026" (parts of 2026) when there are holes, leave out `months`, `monthsTitle`, a busiest month and `shift`, and tell them at the end how many chats you could read.
+**A chat tool that slows you down.** Many give only some pages at once and then make you wait. So don't read from the newest back: ask first for the newest page, then for pages spread over the year (the end of June, March, September, then the other months), then fill in between, and drop doubles. At the first refusal stop calling, wait once as long as it says, try the rest, then go on with what you have. When months are thin or missing, say on the `cover` which part of the year it is, or "บางช่วงของปี 2026" (parts of 2026) when there are holes, leave out `months`, `monthsTitle`, a busiest month, `guess`, `streak` and `shift`, and tell them at the end how many chats you could read.
 
 **Know how much of the year you have.** Claude Code and Gemini CLI keep about 30 days by default. If no place covers the year, name the real span on the `cover` line and don't call it a whole year. If one place covers it and another is short, it is still a year.
 
@@ -63,7 +63,7 @@ Give an export by the full path that `--find` printed, never a whole folder or `
 
 Then sort:
 
-- Give every line one kind, and keep your list in `data/`.
+- Give every line one kind, and write the ones you keep to `data/sorted.tsv` (date, kind, title). `python3 titles.py --count data/sorted.tsv` then gives you every number: kinds, months, days, longest run. Don't add them up in your head.
 - Titles and dates are enough. Don't open a chat, and don't use what a tool shows you of its text, except the first line of a chat with no title or one called "New chat".
 - One chat counts as one job, a follow-up chat too. Give it one kind, by what it was for. Between two kinds, take the one that says what they got out of it: to know a thing once is `ask`, to be able to do it is `learn`.
 
@@ -86,7 +86,7 @@ Then sort:
 
 ## 2. Choose the pages
 
-Always first `cover`; always last `tease`, `aura`, `summary`, in that order. In between choose up to 6 that suit this person, from what the titles show. A page with less than the smallest amount below is not shown. They are a stock to pick from, not a list to complete.
+Always first `cover`; always last `tease`, `aura`, `summary`, in that order. In between choose 5 to 8 that suit this person, fewer when the titles don't support them, from what the titles show. A page with less than the smallest amount below is not shown. They are a stock to pick from, not a list to complete.
 
 | page | shows | good when |
 |---|---|---|
@@ -95,6 +95,8 @@ Always first `cover`; always last `tease`, `aura`, `summary`, in that order. In 
 | `built` | 4 or 6 things with a name that comes back in at least 2 titles. If you can't see that they are finished, call the page "สิ่งที่คุณลงมือทำ" (What you worked on), change its `intro` too, and write the months or the number of chats under each, never "done" | they forget how much is finished |
 | `series` | 1 to 4 sets, 6 to 20 parts in all | they finished something long |
 | `taste` | 2 or 3 likes and as many dislikes, from their own corrections or what you already know of them. Titles alone rarely tell: then skip it | they design or edit |
+| `guess` | a question with 3 answers to tap, such as the busiest month. The biggest count is the right answer, no two alike | you read the whole year, and the answer isn't on an earlier page |
+| `streak` | their own longest run of days in a row, 5 or more, with its first day | you read the whole year |
 | `habits` | 2 or 3 things that come back in the titles, with how often or when as the line under each | the same work comes back in the titles |
 
 - `intro` on a page adds a short teasing line before it. Use `\n` to break it.
@@ -113,6 +115,7 @@ python3 build.py --start th
 (`en` for English.) Then change `lang`, `name`, `year`, `per`, `work` and `pages`: all of that is made up. Keep `types`, `words` and `credit` as they are, unless you write in another language; then translate `types` and `words`. Leave `music` and `make` empty.
 
 - `work`: `type`, `count`, and `last` (YYYY-MM-DD, settles a tie). The biggest kind decides the card.
+- `guess`: `options` with `name` and `count`, `hint`, and what it says after a `right` or a `wrong` tap. `streak`: `days`, `from` (YYYY-MM-DD), `line` with the dates, and `note` with the days of the whole year.
 - `per`: one little figure stands for this many jobs. Aim for 40 to 80 figures, or 1 when there are fewer jobs.
 - `types`: four texts for each of the ten kinds: class name, long label, short label, two lines for the card.
 - `facts` on `summary`: three at most.

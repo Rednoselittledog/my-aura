@@ -1,15 +1,18 @@
+<p align="center"><img src="docs/banner.svg" width="100%" alt="My Aura รีแคปทั้งปีของคุณกับ AI โดยเพจ ติดบัฟ AI ขึ้นแรงค์ S+ และแอดปลานิล"></p>
+
 <p align="center">
-  <img src="docs/logo/page.svg" width="64" alt="โลโก้เพจ ติดบัฟ AI ขึ้นแรงค์ S+">
-  &nbsp;
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/logo/maker-dark.svg">
-    <img src="docs/logo/maker-light.svg" width="64" alt="โลโก้แอดปลานิล">
-  </picture>
+  <img src="docs/tags/classes.svg" alt="10 secret classes">
+  <img src="docs/tags/language.svg" alt="Thai and English">
+  <img src="docs/tags/tested.svg" alt="tested with Claude Code">
+  <img src="docs/tags/python.svg" alt="Python 3.11 or newer">
+  <a href="LICENSE"><img src="docs/tags/license.svg" alt="MIT license"></a>
 </p>
 
-<h1 align="center">My Aura</h1>
+# My Aura
 
-<p align="center">รีแคปทั้งปีของคุณกับ AI แบบแตะไปทีละหน้า จบด้วยการฉีกซองได้การ์ดอาชีพของตัวเอง<br><br><a href="#english">English below</a></p>
+รีแคปทั้งปีของคุณกับ AI แบบแตะไปทีละหน้า จบด้วยการฉีกซองได้การ์ดอาชีพของตัวเอง
+
+[English below](#english)
 
 ![หน้าตัวอย่างของ My Aura](docs/pages.webp)
 
@@ -64,8 +67,8 @@ python3 build.py data/me.json out/index.html
 ## เรื่องที่ควรรู้ก่อน
 
 - **ข้อมูลของคุณ:** `titles.py` ดึงแค่ชื่อแชทกับวันที่ (หรือบรรทัดแรก ถ้าแชทไม่มีชื่อ) และทำงานในเครื่อง แต่ AI ที่คุณใช้จะได้อ่านรายชื่อนั้นเพื่อแบ่งประเภท ไฟล์ใน `data/` ถูกกันไม่ให้ขึ้น GitHub ไว้แล้ว
-- **ที่ลองแล้ว:** ทำตั้งแต่ต้นจนจบด้วย Claude Code จากไฟล์จำลอง และเปิดในเบราว์เซอร์ขนาดจอมือถือ
-- **ที่ยังไม่ได้ลอง:** AI ตัวอื่น มือถือทุกรุ่น และประวัติจริงจากไฟล์ของ Claude, ChatGPT, Codex กับ Gemini CLI ผมทดสอบด้วยไฟล์จำลองที่มีรูปแบบเดียวกัน ส่วนประวัติของ Antigravity ยังอ่านไม่ได้ ถ้าไฟล์ของคุณอ่านไม่ได้ แจ้งใน Issues ได้เลย
+- **ที่ลองแล้ว:** ทำตั้งแต่ต้นจนจบด้วย Claude จากประวัติจำลอง กับรายชื่อแชทจริงใน Claude 1 รอบ และเปิดในเบราว์เซอร์ขนาดจอมือถือ รอบแชทจริงตัวค้นแชทให้อ่านได้แค่บางส่วนของปี ถ้าคุยเยอะและอยากได้ครบปี ใช้ไฟล์ประวัติแชทดีกว่า
+- **ที่ยังไม่ได้ลอง:** AI ตัวอื่น มือถือทุกรุ่น และไฟล์ประวัติจริงของ Claude, ChatGPT, Codex กับ Gemini CLI ผมทดสอบด้วยไฟล์จำลองที่มีรูปแบบเดียวกัน ส่วนประวัติของ Antigravity ยังอ่านไม่ได้ ถ้าไฟล์ของคุณอ่านไม่ได้ แจ้งใน Issues ได้เลย
 - **ภาษา:** มีตัวอย่างไทยกับอังกฤษ ภาษาอื่นให้ AI แปลได้ แต่ผมยังไม่ได้ลอง
 
 ## เครดิต
@@ -112,7 +115,7 @@ To do it by hand, copy `data/sample.en.json` to `data/me.json` (it shows the nam
 ### Good to know
 
 - **Your data:** `titles.py` takes only chat titles and dates (or the first line, for a chat with no title), on your computer. The AI you use then reads that list to sort it. Your files in `data/` are kept out of git.
-- **Tried:** from start to finish with Claude Code on made-up files, and in phone-sized browser windows.
+- **Tried:** from start to finish with Claude on made-up history and once on real chat titles, and in phone-sized browser windows. In the real run Claude's chat search gave only part of the year; if you chat a lot, an export is the way to a whole year.
 - **Not tried:** other AIs, every phone, languages other than Thai and English, and real history from an export, Codex or Gemini CLI. I tested with made-up files of the same shape. Antigravity's history can't be read yet. If yours can't be read, please open an issue.
 
 ### Credit

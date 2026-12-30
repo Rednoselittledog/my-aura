@@ -6,7 +6,7 @@
  "per": 5,
  "work": [
   {
-   "type": "code",
+   "type": "ask",
    "count": 118
   },
   {
@@ -14,7 +14,7 @@
    "count": 57
   },
   {
-   "type": "ask",
+   "type": "code",
    "count": 49
   },
   {
@@ -44,6 +44,28 @@
    "line": "jobs you did with AI this year",
    "note": "one little one is about 5 jobs",
    "intro": "You two talked\nquite a lot this year"
+  },
+  {
+   "page": "guess",
+   "title": "Your busiest month\nwith AI?",
+   "intro": "I counted them all.\nHave a guess",
+   "hint": "Tap your guess",
+   "options": [
+    {
+     "name": "May",
+     "count": 31
+    },
+    {
+     "name": "July",
+     "count": 30
+    },
+    {
+     "name": "November",
+     "count": 34
+    }
+   ],
+   "right": "Yes! 34 jobs in November",
+   "wrong": "Not quite. November, 34 jobs"
   },
   {
    "page": "shift",
@@ -104,6 +126,15 @@
      "text": "24 drawn"
     }
    ]
+  },
+  {
+   "page": "streak",
+   "title": "The days in a row",
+   "intro": "There was a stretch\nwhen you came daily",
+   "days": 10,
+   "from": "2026-05-04",
+   "line": "days in a row, 4–13 May",
+   "note": "149 days with AI this year"
   },
   {
    "page": "taste",

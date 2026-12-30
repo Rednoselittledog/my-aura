@@ -25,9 +25,9 @@ def check(d):
     if not any(w['count'] > 0 for w in d['work']):
         sys.exit('"work" has no jobs in it')
     # what the page would drop or trip over without a word
-    need = {'shift': ('phases', 2), 'built': ('things', 4), 'habits': ('things', 2), 'taste': ('yes', 2)}
+    need = {'shift': ('phases', 2), 'built': ('things', 4), 'habits': ('things', 2), 'taste': ('yes', 2), 'guess': ('options', 2)}
     names = [p.get('page') for p in d['pages']]
-    known = 'cover level shift built series taste habits tease aura summary'.split()
+    known = 'cover level shift built series taste habits guess streak tease aura summary'.split()
     for n in names:
         if n not in known:
             sys.exit('unknown page "%s". Use: %s' % (n, ', '.join(known)))
@@ -41,8 +41,12 @@ def check(d):
             if x.get('type') and x['type'] not in KINDS:
                 sys.exit('unknown kind "%s" on the page "%s"' % (x['type'], n))
         if n in need and len(p.get(need[n][0], [])) < need[n][1] or n == 'taste' and len(p.get('no', [])) < 2 \
+                or n == 'streak' and p.get('days', 0) < 5 \
                 or n == 'series' and sum(x['count'] for x in p.get('sets', [])) < 6:
             print('note: "%s" has too little on it, so it will not be shown (SKILL.md, step 2)' % n)
+        c = [o['count'] for o in p.get('options', [])]
+        if len(c) > 4 or len(set(c)) < len(c):
+            sys.exit('"guess" needs 2 to 4 answers with different counts, the biggest one is right')
         if p.get('months') and sum(p['months']) != total:
             sys.exit('"months" add up to %d, "work" adds up to %d. They must be the same jobs.' % (sum(p['months']), total))
 

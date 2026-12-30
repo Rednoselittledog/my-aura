@@ -4,6 +4,9 @@
   python3 titles.py --find                       which places are there? looks at file names only
   python3 titles.py 2026 PLACE [...]             -> data/titles.tsv (date, place, title)
 
+  python3 titles.py --count data/sorted.tsv      kinds, months and longest run of days
+                                                 of the list after sorting (date, kind, title)
+
 PLACE is claude-code, codex or gemini-cli, or an export: its .zip as it is, or the unzipped folder.
 
 The exports are those of Claude and of ChatGPT. The other three are the sessions those tools keep
@@ -181,12 +184,28 @@ def find():
         print('  nothing')
 
 
+def count(p):
+    rows = [x.split('\t') for x in pathlib.Path(p).read_text('utf-8').splitlines() if x.strip()]
+    days = sorted({dt.date.fromisoformat(r[0]) for r in rows})
+    by, kinds = collections.Counter(r[0][5:7] for r in rows), collections.Counter(r[1] for r in rows)
+    print(len(rows), 'jobs:', ' '.join(f'{k}:{n}' for k, n in kinds.most_common()))
+    print('last day of each kind:', ' '.join(f'{k}:{max(r[0] for r in rows if r[1] == k)}' for k in kinds))
+    print('months:', [by[f'{m:02}'] for m in range(1, 13)])
+    best = run = days[:1]
+    for a, b in zip(days, days[1:]):
+        run = run + [b] if (b - a).days == 1 else [b]
+        best = max(best, run, key=len)
+    print(f'days with a job: {len(days)}, longest run: {len(best)}, {best[0]} to {best[-1]}')
+
+
 def main():
     global FIRST
     a = [x for x in sys.argv[1:] if x != '--first-line']
     FIRST = len(a) < len(sys.argv) - 1
     if a == ['--find']:
         return find()
+    if len(a) == 2 and a[0] == '--count':
+        return count(a[1])
     if len(a) < 2 or not a[0].isdigit():
         sys.exit(__doc__)
     year, seen, rows = int(a[0]), set(), []
