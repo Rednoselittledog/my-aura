@@ -70,7 +70,8 @@
   "climbIntro": [
    "มีเรื่องหนึ่ง\nที่คุณไม่ยอมปล่อยเลย",
    "ไปไหนไกลแค่ไหน\nคุณก็วนกลับมาเรื่องนี้"
-  ]
+  ],
+  "byMonth": "{n} เรื่องที่รู้เดือน"
  },
  "en": {
   "cover": "{name}'s year with AI",
@@ -143,6 +144,7 @@
   "climbIntro": [
    "There is one thing\nyou never let go of",
    "Wherever you went\nyou came back to this"
-  ]
+  ],
+  "byMonth": "{n} things by month"
  }
 }

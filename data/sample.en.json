@@ -203,7 +203,7 @@
   "sample": "sample data",
   "again": "Again",
   "keep": "Save picture",
-  "hold": "Hold the picture to save it",
+  "hold": "If Save does nothing, hold the picture instead",
   "saved": "Saved",
   "close": "Close",
   "soundOn": "Sound on",
@@ -232,7 +232,7 @@
   "save": "Save",
   "video": "Video",
   "filming": "Making the video. Keep this page open, {n} s left",
-  "filmed": "The video is ready",
+  "filmed": "If Save does nothing, record your screen while it plays",
   "nofilm": "This browser cannot make the video yet. Try a recent Chrome or Safari"
  },
  "types": {

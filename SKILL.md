@@ -20,10 +20,10 @@ You write one JSON file, `build.py` turns it into one HTML page. Work in the per
 
 **One question, then the finished page.** The only thing you ask is whether you may read. Everything else you find out yourself from the titles: what they did, finished, kept coming back to. Never ask them what they did this year, what they like, which name to use or what to leave out, and never show a draft, the counts or the words before the page. That spoils the surprise.
 
-Look, without opening anything yet:
+**Where you run decides what you read.** Pick one, and open nothing yet:
 
-- **This app.** Do you have a tool that lists or searches past chats? Don't call it yet. If the app has such a setting and it is off, see "A setting that is off" below.
-- **This computer**, if you have one. This reads file names only:
+- **A chat app** (Claude, ChatGPT or Gemini on a phone, on the web or as a desktop app): this app's own chats and nothing else, also when the app can reach the person's computer. Don't run `--find`, don't look in folders, and don't name or offer other AIs. Do you have a tool that lists or searches past chats? Don't call it yet. If the app has such a setting and it is off, see "A setting that is off" below.
+- **A coding agent on their computer** (Claude Code, Codex, Gemini CLI, Antigravity), or a chat app when they asked in their own words for the history on their computer. This reads file names only:
 
   ```bash
   python3 titles.py --find
@@ -31,17 +31,16 @@ Look, without opening anything yet:
 
   It knows Claude Code, Codex, Gemini CLI, and exports of Claude or ChatGPT in Downloads. Antigravity can't be read yet.
 
-**Then ask, in three short lines:**
+**Then ask.** In a chat app it is one short question about this app's chats, and what you use. If the tool also returns what was said in the chats, say so in the same breath. Say nothing of what is left out:
 
-1. The question: may I read your chats here? Name the place you found.
-2. What you use: titles and dates, and that they go through you, the AI. If the tool also returns what was said in the chats, say so in the same line.
-3. What this round leaves out, such as a computer that isn't connected or an app that can't be read yet. Only that it is left out: no how-to, no export, no offer.
+> ขออ่านแชทของคุณในแอปนี้ได้ไหม ฉันใช้แค่ชื่อแชทกับวันที่ แต่เครื่องมือจะส่งเนื้อหาบางส่วนมาให้ฉันเห็นด้วย
 
-> ขออ่านแชทของคุณในแอปนี้ได้ไหม
-> ฉันใช้แค่ชื่อแชทกับวันที่ ข้อมูลจะผ่านฉันที่เป็น AI และเครื่องมือนี้ส่งเนื้อหาแชทมาด้วย
-> รอบนี้ไม่รวมงานในคอมของคุณ
+On their computer, name the places you found, and add a second line only when a place they may expect can't be read yet:
 
-Drop line 3 when nothing is left out. Nothing else goes in this message.
+> ขออ่านประวัติของ Claude Code กับ Codex ในคอมนี้ได้ไหม ฉันใช้แค่ชื่องานกับวันที่ ข้อมูลจะผ่านฉันที่เป็น AI
+> รอบนี้ไม่รวม Antigravity เพราะยังอ่านไม่ได้
+
+Nothing else goes in this message: no how-to, no export, no offer.
 
 Wait for the yes. Before it, open nothing and call no tool that returns chats, not even to try it. After it, read only the places they agreed to, every page of the list back to January, and go on to the finished page without stopping:
 
