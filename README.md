@@ -1,127 +1,252 @@
 <p align="center"><img src="docs/banner.svg" width="100%" alt="My Aura รีแคปทั้งปีของคุณกับ AI โดยเพจ ติดบัฟ AI ขึ้นแรงค์ S+ และแอดปลานิล"></p>
 
-<p align="center">
-  <img src="docs/tags/classes.svg" alt="10 secret classes">
-  <img src="docs/tags/language.svg" alt="Thai and English">
-  <img src="docs/tags/tested.svg" alt="tested with Claude Code">
-  <img src="docs/tags/python.svg" alt="Python 3.11 or newer">
-  <a href="LICENSE"><img src="docs/tags/license.svg" alt="MIT license"></a>
-</p>
+## <img src="docs/heads/make.svg" width="420" alt="ทำของตัวเองได้ฟรี">
 
-# My Aura
+ใช้ ChatGPT หรือ Gemini ที่มีอยู่แล้วได้เลย ไม่ต้องลงอะไรเพิ่ม · [English](#english)
 
-รีแคปทั้งปีของคุณกับ AI แบบแตะไปทีละหน้า จบด้วยการฉีกซองได้การ์ดอาชีพของตัวเอง
+**1.** กดเปิดพรอมต์ข้างล่าง แล้วกดปุ่มคัดลอกที่มุมขวาบนของกล่อง
 
-[English below](#english)
+<details>
+<summary><b>เปิดพรอมต์</b></summary>
 
-![หน้าตัวอย่างของ My Aura](docs/pages.webp)
+````text
+Make My Aura for me from the code below. It is a recap of my 2026 with AI.
 
-ข้อมูลในภาพเป็นข้อมูลที่ผมแต่งขึ้น และเปิดการ์ดให้ดูใบเดียว ถ้าอยากลองแตะดู ให้โหลดโฟลเดอร์นี้แล้วเปิดไฟล์ `docs/index.html`
+Language
+Use the language I write next to this text. If I didn't write one, don't guess it. Ask me one question first, "Which language do you want your recap in?", and wait for my answer.
 
-## ได้อะไรบ้าง
+How to give it to me
+- If you are Gemini: build it as a web app in Canvas and open it so I can tap through it.
+- If you are ChatGPT: type all the code into your answer as one html code block, and I will press Preview myself. Do not create a file, do not create a Site, do not answer with a link or a card.
 
-- **หน้าเว็บไฟล์เดียว** เปิดบนมือถือหรือคอมได้เลย ตัวหน้าเว็บไม่ส่งข้อมูลออกไปไหน
-- **หน้าเล่าเรื่อง 15 แบบ** แต่ละคนได้ 5 ถึง 7 หน้าที่เข้ากับปีของตัวเอง เช่น งานไหนวิ่งนำ พยากรณ์งานทั้งปี หรือตู้หมุนที่สุ่มคำถามเก่า ๆ ของคุณขึ้นมา
-- **การ์ดอาชีพ 1 ใบจาก 10 แบบ** ขึ้นกับว่าปีนั้นคุณใช้ AI ทำอะไร ได้ใบไหนต้องฉีกซองดูเอง เอียงการ์ดเล่นได้
-- **ภาพกับวิดีโอไว้ลงสตอรี่** ภาพขนาด 1080x1920 และวิดีโอราว 18 วินาที
-- **เพลงและเสียงฉีกซอง** มีปุ่มปิดเสียง
+How to fill it in
+1. Use your memory and search my past chats, as far as you can see them, to find what I used AI for this year. Find as many things as you can.
+2. Put in only what you really saw. Never make anything up or guess. Leave a field as [] when you have nothing for it.
+3. Leave out health, money, relationships, job hunting, work for clients, and anything about other people.
+4. If you can see fewer than 8 things, don't make it yet. Ask me what I used AI for this year, then make it from my answer. If you also need to ask about the language, ask both in one message.
+5. Fill in only the values in AURA, in my language. Copy every other character as it is.
+6. Don't sum it up or tell me the result. I will open it and see for myself.
 
-![การ์ดที่เปิดให้ดู 1 ใบ อีก 9 ใบคว่ำอยู่](docs/ten.webp)
+Kinds. Choose by what the thing was for
+code apps, sites, tools | design pictures, logos, layouts | story scripts, clips, fiction | content posts, marketing | game games | ask looking for an answer | study research, data | system planning, notes, order | learn lessons, practice | write documents, translation
 
-## วิธีทำของตัวเอง
+Words on the page. Skip this part if my language is Thai or English
+Translate all of these into say, like {yes: "...", no: "..."}. Keep them about as short as they are, and keep {name} and \n. Add the ten kinds too, one short word each, like code: "..."
+cover: {name}'s year with AI | coverYou: Your year with AI | level: things I remember you doing | levelIntro: What did we do this year?\nLet me think back | note: Only what your AI could see | shift: Where you went | shiftIntro: Each part of the year\ntook you somewhere else | built: What you did | builtIntro: It was never just talk\nYou got to work, too | taste: Your style | tasteIntro: What you like and don't\nYou have a way of your own | yes: Yes | no: No | habits: Moves I noticed | habitsIntro: I've been watching\nand I know your moves now | tease: Everything you did\nadds up to… | before: Your AI aura is | seen: things seen | kinds: kinds of work | bill: Your receipt | thanks: Thank you for stopping by | billIntro: I added up your year\nReceipt? | race: Who took the lead | raceIntro: Everything you worked on\nis at the starting line | ends: Then and now | endsLine: You came a long way | endsIntro: Remember the first things\nof this year? | words: The words you\nkeep using | unit: times | wordsIntro: Some words\njust kept coming back | gacha: Things you\nreally asked | gachaIntro: Some of your questions\nI still think about | climb: The one you\nkept coming back to | climbLine: things your AI saw | climbIntro: There is one thing\nyou never let go of | title: {name}’s AI aura | mine: My AI aura | start: Tap to start | go: Tap to go on | crank: Turn it | turn: Turn it and see | open: Slide along the line to open the pack | tilt: Drag to tilt | stats: tap for more | again: Again | keep: Save picture | video: Video | hold: Hold the picture to save it | close: Close
 
-เปิด AI ในโฟลเดอร์ว่าง แล้ววางข้อความนี้
+```html
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Aura</title><body>
+<script>
+AURA = {
+ lang: "", /* the code of my language, like en th ja es */
+ year: "2026",
+ name: "", /* my name, the person using you, never the name of an AI. Leave empty if you don't know it */
+ list: [], /* one line for each thing you really saw, 60 at most, like "kind short title". The kind stays in English */
+ shift: [], /* 2-4 parts of the year, only when you know the real months, like ["kind", "Jan – Mar", "what I did, 35 letters at most"] */
+ built: [], /* 4 or 6 things I made or got done, like ["kind", "name, 16 letters at most", "what it is, 18 letters at most"] */
+ yes: [], no: [], /* 2-3 things I said I like and 2-3 I said I don't, 18 letters at most each */
+ habits: [], /* 2-3 habits of mine you really saw, [] if fewer than 2, like ["again", "name, 18 letters at most", "how you saw it, 35 letters at most"]. The first word is again (redo it until it is right), lock (I have fixed rules) or rest (I leave it and come back) */
+ words: [], /* 5-8 short words that come up in 2 or more lines of list, spelled as they are there */
+ again: "", /* the one thing I kept coming back to: a word that is in 3 or more lines of list */
+ odd: [], /* 2-5 cute or strange things I really asked, like ["the question, 40 letters at most", "Mar"]. Use "" if you don't know the month */
+ first: [], last: [], /* the first and the latest thing of my year, only when you know the real month, like ["Jan", "what it was, 30 letters at most"] */
+ say: {} /* leave empty for Thai and English */
+}
+</script>
+<script src="https://cdn.jsdelivr.net/gh/Rednoselittledog/my-aura@7945514/web/aura.js" onerror="document.body.textContent='This page could not load. Check your connection and open it again'"></script>
+```
+
+When you know my language, go ahead
+- Gemini: open this web app in Canvas.
+- ChatGPT: answer with one html code block that holds the whole code in this chat, not a file, a link or a card.
+````
+
+</details>
+
+**2.** วางในแชทใหม่ของ ChatGPT หรือ Gemini
+
+**3.** พิมพ์ต่อท้ายว่าอยากได้ภาษาอะไร เช่น "ภาษาไทย" แล้วกดส่ง
+
+**ส่งแล้วจะเจออะไร**
+
+- **ChatGPT** ตอบเป็นโค้ด ให้กด **Preview** ถ้ามันถามว่าจะเชื่อมต่อ `cdn.jsdelivr.net` ไหม กดอนุญาตได้ หน้าตาของรีแคปโหลดมาจากตรงนั้น
+- **Gemini** ควรเปิดใน Canvas ให้เลย ถ้าได้มาแต่โค้ด ให้เลือก Canvas แล้วส่งใหม่อีกครั้ง
+- **ภาษา** ไทยกับอังกฤษมีครบ ภาษาอื่น AI จะแปลให้ ส่วนชื่ออาชีพบนการ์ดจะเป็นภาษาอังกฤษ ถ้าลืมพิมพ์ภาษา มันจะถามเอง
+
+พรอมต์รุ่นแรก ๆ ผมเห็นเปิดได้ทั้งสองแอป แต่ไม่ได้ทุกครั้ง รุ่นนี้ผมแก้ใหม่และยังไม่ได้ลองในแอปจริง ถ้าไม่ขึ้น แจ้งใน [Issues](https://github.com/Rednoselittledog/my-aura/issues) ได้เลย
+
+## <img src="docs/heads/inside.svg" width="420" alt="ข้างในมีอะไรบ้าง">
+
+<img src="docs/1-story.webp" width="540" alt="รีแคปทั้งปีกับ AI แตะดูทีละหน้า ตัวอย่างหน้าใครวิ่งนำทั้งปี กับตู้หมุนคำถามที่เคยถาม">
+
+มีหน้าเล่าเรื่อง 15 แบบ แต่ละคนได้แค่ไม่กี่หน้าที่เข้ากับปีของตัวเอง ทำพร้อมเพื่อนก็มักได้ไม่เหมือนกัน
+
+<img src="docs/2-pack.webp" width="540" alt="ท้ายเรื่องมีซอง ต้องฉีกเอง ข้างในคือการ์ดอาชีพของคุณ">
+
+ฉีกแล้วเอียงการ์ดเล่นได้ บันทึกเป็นภาพ หรือวิดีโอราว 18 วินาทีไว้ลงสตอรี่ก็ได้ มีเพลงกับเสียงฉีกซอง ปิดเสียงได้
+
+<img src="docs/3-cards.webp" width="540" alt="การ์ดมี 10 แบบ เปิดให้ดูใบเดียว อีก 9 ใบคว่ำอยู่">
+
+ได้ใบไหนขึ้นกับว่าปีนั้นคุณใช้ AI ทำอะไร ผมไม่บอกว่าอีก 9 ใบคืออะไร
+
+## <img src="docs/heads/deep.svg" width="420" alt="อยากได้แบบละเอียด">
+
+พรอมต์ข้างบนนับได้เท่าที่ AI จำได้หรือค้นเจอ ถ้าอยากนับจากประวัติแชทจริง ให้ใช้ AI ที่ทำงานในคอม เช่น Claude Code, Codex หรือ Gemini CLI เปิดในโฟลเดอร์ว่าง แล้ววางบรรทัดนี้
 
 ```text
 อ่าน SKILL.md ใน https://github.com/Rednoselittledog/my-aura แล้วทำรีแคปปีนี้ให้หน่อย
 ```
 
-ต้องเป็น AI ที่อ่านไฟล์และรัน Python ในเครื่องได้ เช่น Claude Code, Codex, Gemini CLI หรือ Antigravity และเครื่องต้องมี Python 3.11 ขึ้นไป ไม่ต้องลงอะไรเพิ่ม
+มันจะหาประวัติแชทเอง ขออนุญาตก่อนอ่าน แล้วทำจนเสร็จ แบบนี้คอมต้องมี Python 3.11 ขึ้นไป เพราะมันใช้นับแชทกับประกอบหน้าเว็บ คุณไม่ต้องเขียนโค้ดเอง
 
-**AI จะหาประวัติแชทให้เอง** โดยดูแค่ว่ามีที่ไหนบ้าง แล้วถามคุณก่อนเปิดอ่านทุกครั้ง
+<details>
+<summary><b>ประวัติไม่ครบปี หรือ AI โหลดจากลิงก์ไม่ได้</b></summary>
 
-- เครื่องมือค้นแชทเก่าของแอปที่คุณใช้ ถ้ามี
-- ประวัติของ Claude Code, Codex และ Gemini CLI ในเครื่อง
-- ไฟล์ประวัติแชทของ Claude หรือ ChatGPT ที่โหลดไว้ในโฟลเดอร์ Downloads
-
-มันถามแค่ว่าขออ่านได้ไหม ที่เหลือมันดูจากชื่อแชทเอง แล้วทำจนเสร็จเลย ส่วนได้อาชีพอะไร ต้องฉีกซองดูเอง
-
-### ถ้าประวัติไม่ครบปี
-
-Claude Code กับ Gemini CLI ปกติเก็บไว้แค่ราว 30 วัน ถ้าอยากได้ทั้งปี ให้ขอไฟล์ประวัติแชทก่อน
+Claude Code กับ Gemini CLI ปกติเก็บประวัติไว้ราว 30 วัน ถ้าอยากได้ทั้งปี ให้ขอไฟล์ประวัติแชทก่อน แล้ววางไว้ในโฟลเดอร์ Downloads
 
 - **Claude:** เปิดในคอม ไปที่ Settings > Privacy แล้วกด Export data ลิงก์จะมาทางอีเมลและหมดอายุใน 24 ชั่วโมง
 - **ChatGPT:** ไปที่ Settings > Data controls แล้วกด Export data
 
-ถ้าไม่มีเลย ก็บอกตัวเลขกับเรื่องของปีนี้ให้ AI ฟังแทนได้
+ถ้า AI โหลดจากลิงก์ไม่ได้ กด **Code** แล้ว **Download ZIP** แตกไฟล์ เปิด AI ในโฟลเดอร์นั้น แล้วบอกว่า "อ่าน SKILL.md แล้วทำรีแคปปีนี้ให้หน่อย"
 
-### ถ้า AI โหลดจากลิงก์ไม่ได้
-
-กด **Code** แล้ว **Download ZIP** แตกไฟล์ เปิด AI ในโฟลเดอร์นั้น แล้วบอกว่า "อ่าน SKILL.md แล้วทำรีแคปปีนี้ให้หน่อย"
-
-ถ้าอยากทำเองโดยไม่ใช้ AI ให้คัดลอก `data/sample.th.json` เป็น `data/me.json` แล้วแก้ข้อความกับตัวเลข ในไฟล์นี้จะเห็นชื่ออาชีพทั้งหมด จากนั้นสั่ง (ใน Windows คำสั่งอาจเป็น `python` หรือ `py`)
+ถ้าอยากทำเองโดยไม่ใช้ AI ให้คัดลอก `data/sample.th.json` เป็น `data/me.json` แก้ข้อความกับตัวเลข แล้วสั่งบรรทัดนี้ (ใน Windows อาจเป็น `python` หรือ `py`) ในไฟล์ตัวอย่างจะเห็นชื่ออาชีพทั้งหมดนะ
 
 ```bash
 python3 build.py data/me.json out/index.html
 ```
 
-## เรื่องที่ควรรู้ก่อน
+</details>
 
-- **ข้อมูลของคุณ:** `titles.py` ดึงแค่ชื่อแชทกับวันที่ (หรือบรรทัดแรก ถ้าแชทไม่มีชื่อ) และทำงานในเครื่อง แต่ AI ที่คุณใช้จะได้อ่านรายชื่อนั้นเพื่อแบ่งประเภท ไฟล์ใน `data/` ถูกกันไม่ให้ขึ้น GitHub ไว้แล้ว
-- **ที่ลองแล้ว:** ทำตั้งแต่ต้นจนจบด้วย Claude จากประวัติจำลอง กับรายชื่อแชทจริงใน Claude 1 รอบ และเปิดในเบราว์เซอร์ขนาดจอมือถือ รอบแชทจริงตัวค้นแชทให้อ่านได้แค่บางส่วนของปี ถ้าคุยเยอะและอยากได้ครบปี ใช้ไฟล์ประวัติแชทดีกว่า
-- **ที่ยังไม่ได้ลอง:** AI ตัวอื่น มือถือทุกรุ่น และไฟล์ประวัติจริงของ Claude, ChatGPT, Codex กับ Gemini CLI ผมทดสอบด้วยไฟล์จำลองที่มีรูปแบบเดียวกัน ส่วนประวัติของ Antigravity ยังอ่านไม่ได้ ถ้าไฟล์ของคุณอ่านไม่ได้ แจ้งใน Issues ได้เลย
-- **ภาษา:** มีตัวอย่างไทยกับอังกฤษ ภาษาอื่นให้ AI แปลได้ แต่ผมยังไม่ได้ลอง
+## <img src="docs/heads/know.svg" width="420" alt="เรื่องที่ควรรู้ก่อน">
 
-## เครดิต
+- **ข้อมูลของคุณ** หน้ารีแคปไม่ส่งข้อมูลออกไปไหน แต่ AI ที่คุณใช้จะได้อ่านเรื่องในแชทของคุณเพื่อทำให้ แบบละเอียดใช้แค่ชื่อแชทกับวันที่ (หรือบรรทัดแรก ถ้าแชทไม่มีชื่อ)
+- **ลองแล้ว** แบบละเอียด ผมทำจนจบด้วย Claude จากประวัติจำลอง กับรายชื่อแชทจริง 1 รอบ รอบแชทจริงมันอ่านได้แค่บางส่วนของปี
+- **ยังไม่ได้ลอง** Codex, Gemini CLI ไฟล์ประวัติจริงจาก Claude กับ ChatGPT และมือถืออีกหลายรุ่น ส่วนประวัติของ Antigravity ยังอ่านไม่ได้
+- **ภาพข้างบน** ชื่อกับตัวเลขเป็นข้อมูลที่ผมแต่งขึ้น ถ้าอยากลองแตะเล่น โหลดโฟลเดอร์นี้แล้วเปิด `docs/index.html`
 
-**เพจ Facebook** [ติดบัฟ AI ขึ้นแรงค์ S+](https://www.facebook.com/1459073940633487) · ทำโดย แอดปลานิล
+## <img src="docs/heads/credit.svg" width="420" alt="เครดิต">
+
+แอดปลานิลทำเอง จากเพจ [ติดบัฟ AI ขึ้นแรงค์ S+](https://www.facebook.com/1459073940633487)
 
 เอาไปใช้หรือแก้ต่อได้ตาม [MIT](LICENSE) ยกเว้นโลโก้ (`docs/logo/` และ `src/by.webp`) ถ้าช่วยคงบรรทัดเครดิตไว้ด้วยจะขอบคุณมาก ฟอนต์ Mitr และ Fredoka ใช้ตาม SIL Open Font License ([Mitr](src/fonts/OFL-Mitr.txt), [Fredoka](src/fonts/OFL-Fredoka.txt))
 
 ---
 
-## English
+<a name="english"></a>
 
-**My Aura** turns a year of work with your AI into a story you tap through. At the end you tear open a pack and get the card of your class. The pictures above show made-up data and only one card; to try it, download this folder and open `docs/en.html`.
+## <img src="docs/heads/en-make.svg" width="420" alt="Make your own">
 
-- **One page in one file.** It opens on a phone or a computer, and the page itself sends nothing anywhere.
-- **15 kinds of story page.** You get the 5 to 7 that suit your year: which kind of work took the lead, the weather of your year, or a machine that hands back questions you once asked.
-- **One card out of ten.** It depends on what you used AI for that year. Which one is yours stays secret until you tear the pack. You can tilt it.
-- **A picture and a video for your story**, 1080x1920 and about 18 seconds.
-- **Music and the sound of tearing**, with an off button.
+My Aura turns your year with AI into a story you tap through. At the end you tear open a pack and get the card of your class. It works with the ChatGPT or Gemini you already have. There is nothing to install.
 
-### Make your own
+**1.** Open the prompt below and press the copy button in the top right corner of the box.
 
-Open your AI in an empty folder and paste this:
+<details>
+<summary><b>Open the prompt</b></summary>
+
+````text
+Make My Aura for me from the code below. It is a recap of my 2026 with AI.
+
+Language
+Use the language I write next to this text. If I didn't write one, don't guess it. Ask me one question first, "Which language do you want your recap in?", and wait for my answer.
+
+How to give it to me
+- If you are Gemini: build it as a web app in Canvas and open it so I can tap through it.
+- If you are ChatGPT: type all the code into your answer as one html code block, and I will press Preview myself. Do not create a file, do not create a Site, do not answer with a link or a card.
+
+How to fill it in
+1. Use your memory and search my past chats, as far as you can see them, to find what I used AI for this year. Find as many things as you can.
+2. Put in only what you really saw. Never make anything up or guess. Leave a field as [] when you have nothing for it.
+3. Leave out health, money, relationships, job hunting, work for clients, and anything about other people.
+4. If you can see fewer than 8 things, don't make it yet. Ask me what I used AI for this year, then make it from my answer. If you also need to ask about the language, ask both in one message.
+5. Fill in only the values in AURA, in my language. Copy every other character as it is.
+6. Don't sum it up or tell me the result. I will open it and see for myself.
+
+Kinds. Choose by what the thing was for
+code apps, sites, tools | design pictures, logos, layouts | story scripts, clips, fiction | content posts, marketing | game games | ask looking for an answer | study research, data | system planning, notes, order | learn lessons, practice | write documents, translation
+
+Words on the page. Skip this part if my language is Thai or English
+Translate all of these into say, like {yes: "...", no: "..."}. Keep them about as short as they are, and keep {name} and \n. Add the ten kinds too, one short word each, like code: "..."
+cover: {name}'s year with AI | coverYou: Your year with AI | level: things I remember you doing | levelIntro: What did we do this year?\nLet me think back | note: Only what your AI could see | shift: Where you went | shiftIntro: Each part of the year\ntook you somewhere else | built: What you did | builtIntro: It was never just talk\nYou got to work, too | taste: Your style | tasteIntro: What you like and don't\nYou have a way of your own | yes: Yes | no: No | habits: Moves I noticed | habitsIntro: I've been watching\nand I know your moves now | tease: Everything you did\nadds up to… | before: Your AI aura is | seen: things seen | kinds: kinds of work | bill: Your receipt | thanks: Thank you for stopping by | billIntro: I added up your year\nReceipt? | race: Who took the lead | raceIntro: Everything you worked on\nis at the starting line | ends: Then and now | endsLine: You came a long way | endsIntro: Remember the first things\nof this year? | words: The words you\nkeep using | unit: times | wordsIntro: Some words\njust kept coming back | gacha: Things you\nreally asked | gachaIntro: Some of your questions\nI still think about | climb: The one you\nkept coming back to | climbLine: things your AI saw | climbIntro: There is one thing\nyou never let go of | title: {name}’s AI aura | mine: My AI aura | start: Tap to start | go: Tap to go on | crank: Turn it | turn: Turn it and see | open: Slide along the line to open the pack | tilt: Drag to tilt | stats: tap for more | again: Again | keep: Save picture | video: Video | hold: Hold the picture to save it | close: Close
+
+```html
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Aura</title><body>
+<script>
+AURA = {
+ lang: "", /* the code of my language, like en th ja es */
+ year: "2026",
+ name: "", /* my name, the person using you, never the name of an AI. Leave empty if you don't know it */
+ list: [], /* one line for each thing you really saw, 60 at most, like "kind short title". The kind stays in English */
+ shift: [], /* 2-4 parts of the year, only when you know the real months, like ["kind", "Jan – Mar", "what I did, 35 letters at most"] */
+ built: [], /* 4 or 6 things I made or got done, like ["kind", "name, 16 letters at most", "what it is, 18 letters at most"] */
+ yes: [], no: [], /* 2-3 things I said I like and 2-3 I said I don't, 18 letters at most each */
+ habits: [], /* 2-3 habits of mine you really saw, [] if fewer than 2, like ["again", "name, 18 letters at most", "how you saw it, 35 letters at most"]. The first word is again (redo it until it is right), lock (I have fixed rules) or rest (I leave it and come back) */
+ words: [], /* 5-8 short words that come up in 2 or more lines of list, spelled as they are there */
+ again: "", /* the one thing I kept coming back to: a word that is in 3 or more lines of list */
+ odd: [], /* 2-5 cute or strange things I really asked, like ["the question, 40 letters at most", "Mar"]. Use "" if you don't know the month */
+ first: [], last: [], /* the first and the latest thing of my year, only when you know the real month, like ["Jan", "what it was, 30 letters at most"] */
+ say: {} /* leave empty for Thai and English */
+}
+</script>
+<script src="https://cdn.jsdelivr.net/gh/Rednoselittledog/my-aura@7945514/web/aura.js" onerror="document.body.textContent='This page could not load. Check your connection and open it again'"></script>
+```
+
+When you know my language, go ahead
+- Gemini: open this web app in Canvas.
+- ChatGPT: answer with one html code block that holds the whole code in this chat, not a file, a link or a card.
+````
+
+</details>
+
+**2.** Paste it into a new chat in ChatGPT or Gemini.
+
+**3.** Type the language you want after it, like "English", and send.
+
+**What you will see**
+
+- **ChatGPT** answers with code. Press **Preview**. If it asks to connect to `cdn.jsdelivr.net`, allow it: the look of the recap loads from there.
+- **Gemini** should open it in Canvas. If you only get code, choose Canvas and send it again.
+- **Languages:** Thai and English are complete. For any other language your AI translates the page, and the class names on the cards stay in English. If you forget to type a language, it asks.
+
+I saw earlier versions of the prompt open in both apps, though not every time. This version is new and I haven't tried it in the real apps yet. If it doesn't open, please tell me in [Issues](https://github.com/Rednoselittledog/my-aura/issues).
+
+## <img src="docs/heads/en-inside.svg" width="420" alt="What is inside">
+
+The pictures are further up, with made-up names and numbers.
+
+- **15 kinds of story page.** You get only the few that suit your year, so yours will rarely look like your friend's.
+- **One card out of ten.** It depends on what you used AI for. I'm not telling you what the other nine are.
+- **A picture and a video for your story**, about 18 seconds, with music and an off button.
+
+## <img src="docs/heads/en-deep.svg" width="420" alt="The thorough way">
+
+The prompt counts only what your AI remembers or finds. To count your real chat history, use an AI that works on your computer, such as Claude Code, Codex or Gemini CLI. Open it in an empty folder and paste this:
 
 ```text
 Read SKILL.md in https://github.com/Rednoselittledog/my-aura and make my recap of this year
 ```
 
-It has to be an AI that can read files and run Python on your computer, such as Claude Code, Codex, Gemini CLI or Antigravity. You need Python 3.11 or newer and nothing else.
+It finds your history, asks before it reads it, and goes straight to the finished page. This way needs Python 3.11 or newer, which it uses to count the chats and put the page together. You don't write any code.
 
-**It finds your chat history by itself.** It only looks at which places exist, and asks you before it opens any of them:
+<details>
+<summary><b>Your history isn't complete, or your AI can't download from the link</b></summary>
 
-- the past-chat search of the app you use, if it has one
-- the history that Claude Code, Codex and Gemini CLI keep on your computer
-- an export of Claude or ChatGPT in your Downloads folder
+Claude Code and Gemini CLI keep about 30 days by default. For a whole year, ask for your chat export first and leave it in your Downloads folder.
 
-The only question is whether it may read them. It works out the rest from the titles and goes straight to the finished page. Which class you got is for you to find out when you tear the pack.
+- **Claude:** on a computer, Settings > Privacy > Export data. The emailed link expires after 24 hours.
+- **ChatGPT:** Settings > Data controls > Export data.
 
-**If the year isn't complete:** Claude Code and Gemini CLI keep only about 30 days by default. For a whole year, ask for your chat export first. Claude: on a computer, Settings > Privacy > Export data (the emailed link expires after 24 hours). ChatGPT: Settings > Data controls > Export data. With no history at all, you can tell your AI the numbers and stories yourself.
+If your AI can't download from the link, press **Code**, then **Download ZIP**, unzip it, open your AI in that folder and say "Read SKILL.md and make my recap of this year".
 
-**If your AI can't download from the link:** press **Code**, then **Download ZIP**, unzip it, open your AI in that folder and say "Read SKILL.md and make my recap of this year".
+To do it by hand, copy `data/sample.en.json` to `data/me.json`, change it, and run `python3 build.py data/me.json out/index.html` (on Windows it may be `python` or `py`). The sample shows the names of all ten classes.
 
-To do it by hand, copy `data/sample.en.json` to `data/me.json` (it shows the names of all ten classes), change it, and run `python3 build.py data/me.json out/index.html` (on Windows the command may be `python` or `py`).
+</details>
 
-### Good to know
+## <img src="docs/heads/en-know.svg" width="420" alt="Good to know">
 
-- **Your data:** `titles.py` takes only chat titles and dates (or the first line, for a chat with no title), on your computer. The AI you use then reads that list to sort it. Your files in `data/` are kept out of git.
-- **Tried:** from start to finish with Claude on made-up history and once on real chat titles, and in phone-sized browser windows. In the real run Claude's chat search gave only part of the year; if you chat a lot, an export is the way to a whole year.
-- **Not tried:** other AIs, every phone, languages other than Thai and English, and real history from an export, Codex or Gemini CLI. I tested with made-up files of the same shape. Antigravity's history can't be read yet. If yours can't be read, please open an issue.
+- **Your data:** the recap page sends nothing anywhere, but the AI you use does read about your chats to make it. The thorough way uses only chat titles and dates, or the first line of a chat with no title.
+- **Tried:** the thorough way from start to finish with Claude, on made-up history and once on real chat titles, where Claude could read only part of the year.
+- **Not tried:** Codex, Gemini CLI, real exports, and many phones. Antigravity's history can't be read yet.
 
-### Credit
-
-**Facebook page** [ติดบัฟ AI ขึ้นแรงค์ S+](https://www.facebook.com/1459073940633487) · made by แอดปลานิล
-
-Use it and change it under [MIT](LICENSE), except the logos (`docs/logo/` and `src/by.webp`). Please keep the credit line if you can. Fonts Mitr and Fredoka: SIL Open Font License.
+Made by แอดปลานิล for the Facebook page [ติดบัฟ AI ขึ้นแรงค์ S+](https://www.facebook.com/1459073940633487). Use it and change it under [MIT](LICENSE), except the logos (`docs/logo/` and `src/by.webp`). Fonts Mitr and Fredoka: SIL Open Font License.
