@@ -7,9 +7,12 @@ th:`ค้นแชทเก่าของฉันในปี 2026 ว่า�
 
 {"lang":"","name":"","list":[],"shift":[],"built":[],"yes":[],"no":[],"habits":[],"words":[],"again":"","odd":[],"first":[],"last":[],"life":[]}
 
+ก่อนอื่น เช็กว่าเห็นแชทอื่นของฉัน หรือมีความจำเกี่ยวกับฉันไหม แชทนี้กับข้อความนี้ไม่นับ
+- เห็น แม้แค่เรื่องเดียว: ทำ JSON เลย ไม่ต้องถามอะไรฉัน
+- ไม่เห็นเลย: ไม่ต้องทำ JSON พิมพ์แค่นี้ "ฉันมองไม่เห็นแชทอื่นของคุณ เปิดความจำ (Memory) ในการตั้งค่าก่อน แล้วส่ง prompt นี้อีกครั้งในแชทใหม่" ถ้าคุณคือ Gemini ให้ต่อท้ายว่า "ไปที่ เมนู > รูปโปรไฟล์ > Personal Intelligence"
+
 กฎ
 - ใส่เฉพาะเรื่องที่เห็นจริง ห้ามเดา ช่องไหนไม่มีหรือได้ไม่ถึงจำนวนที่บอก ให้เว้นว่างแบบเดิม
-- ถ้าเห็นไม่ถึง 3 เรื่อง พิมพ์แค่บรรทัดเดียวว่า "พิมพ์มา 2-3 อย่างที่ปีนี้ใช้ AI ทำ" พอฉันตอบแล้วให้ทำเลย ถามได้ครั้งเดียว
 - เรื่องสุขภาพ เงิน ความรัก การหางาน และการย้ายประเทศ ใส่แค่คำกว้าง ๆ และเฉพาะใน list กับ life เช่น "ask เรื่องความรัก" "write เรซูเม่สมัครงาน" ห้ามมีชื่อโรค ยา อาการ ผลตรวจ อวัยวะ จำนวนเงิน หนี้ วีซ่า ชื่อคน หรือชื่อบริษัท สุขภาพไม่เกิน 3 บรรทัด ไม่ใส่เดือน ถ้าเป็นวิชาเรียน งานวิจัย หรือแอปที่ทำ ใส่ชื่อได้ตามปกติ
 - ไม่ใส่งานลูกค้า การทำร้ายตัวเอง การกินผิดปกติ การถูกทำร้าย และเรื่องของคนอื่น ไม่ต้องบอกว่าไม่ได้ใส่อะไร
 
@@ -35,9 +38,12 @@ Then answer with one JSON object in a code box, in the shape below. I will paste
 
 {"lang":"","name":"","list":[],"shift":[],"built":[],"yes":[],"no":[],"habits":[],"words":[],"again":"","odd":[],"first":[],"last":[],"life":[]}
 
+First check: can you see any other chat of mine, or any memory about me? This chat and this message don't count.
+- Yes, even if it is only one thing: make the JSON right away. Don't ask me anything.
+- Nothing at all: make no JSON. Say only this: "I can't see your other chats. Turn on Memory in the settings, then send this prompt again in a new chat." If you are Gemini, add: "Go to Menu > profile picture > Personal Intelligence."
+
 Rules
 - Put in only what you really saw. Never guess. Leave a field empty, as it is, when you have nothing for it or fewer than it asks for.
-- If you see fewer than 3 things, say only this one line: "Type 2 or 3 things you used AI for this year." When I answer, make it. Ask only once.
 - Health, money, love, job hunting and moving country go in only as broad words, and only in list and life, like "ask about love" or "write a resume". No condition, medicine, symptom, test result, body part, amount, debt, visa, or name of a person or company. Health: 3 lines at most, no month. A course, research project or app keeps its title.
 - Leave out work for clients, self-harm, eating disorders, abuse, and anything about other people. Don't say that you left anything out.
 
@@ -59,9 +65,11 @@ life: 1-3 big things in life that I plainly went through myself this year, like 
 #my-aura`};
 const WORDS={
 th:{line:'ให้ AI สรุปทั้งปีของคุณ\nแล้วเปิดซองดูว่าได้การ์ดใบไหน',pack:'ซองการ์ดของคุณ',ready:n=>`ซองของ${/^[฀-๿]/.test(n)?'':' '}${n}${/[฀-๿]$/.test(n)?'':' '}มาแล้ว`,mine:n=>n,copy:'1. ก๊อป prompt',copied:'ก๊อปแล้ว',how:'ส่งให้ AI ที่คุณใช้ แล้วก๊อปคำตอบมา',paste:'2. วางคำตอบ',keep:'คำตอบไม่ออกจากเครื่องคุณ',terms:'ข้อกำหนด',lang:'English',to:'en',shut:'กลับ',more:'เปิดรีแคปเมื่อกี้อีกครั้ง',
- box:'แตะค้างในช่องนี้ แล้วกดวาง',here:'วางคำตอบของ AI ในช่องนี้',empty:'ยังไม่ได้ก๊อปคำตอบมา',none:'อ่านไม่ออก\nก๊อปคำตอบของ AI มาใหม่ทั้งกล่อง',prompt:'นี่คือ prompt ส่งให้ AI ก่อน\nแล้วก๊อปคำตอบมาวาง',bare:'AI ยังไม่เห็นเรื่องของคุณ\nพิมพ์บอกมัน 2-3 อย่าง แล้วขอคำตอบใหม่',self:'ก๊อปเองได้จากช่องนี้',best:'เปิดในเบราว์เซอร์ดีสุด\nในแอปนี้โหลดรูปกับวิดีโอไม่ได้',menu:'หรือแตะ ⋯ ขวาบน เลือกเปิดในเบราว์เซอร์',link:'ก๊อปลิงก์',link2:'ก๊อปลิงก์ไปเปิดในเบราว์เซอร์',put:'ก๊อปแล้ว ไปวางในเบราว์เซอร์ได้เลย',in:'ทำในนี้ต่อ',say:'แอปนี้บันทึกไฟล์ไม่ได้\nก๊อปลิงก์ไปเปิดในเบราว์เซอร์\nแล้วรีแคปนี้จะตามไป',mind:'ลิงก์นี้มีคำตอบของคุณ อย่าส่งให้คนอื่น',fail:'เปิดไม่ได้ เช็กเน็ตแล้วกดอีกครั้ง'},
+ box:'แตะค้างในช่องนี้ แล้วกดวาง',here:'วางคำตอบของ AI ในช่องนี้',empty:'ยังไม่ได้ก๊อปคำตอบมา',none:'อ่านไม่ออก\nก๊อปคำตอบของ AI มาใหม่ทั้งกล่อง',prompt:'นี่คือ prompt ส่งให้ AI ก่อน\nแล้วก๊อปคำตอบมาวาง',bare:'AI มองไม่เห็นแชทเก่าของคุณ\nเปิดความจำให้มันก่อน',talk:'ในนี้ยังไม่มีกล่องคำตอบ\nAI อาจมองไม่เห็นแชทเก่า',
+ mem:[['Gemini','เมนู > รูปโปรไฟล์ > Personal Intelligence > ความทรงจำ','ใช้บัญชีส่วนตัว และเปิดเก็บกิจกรรมไว้ด้วย'],['ChatGPT','Settings > Personalization > Memory'],['Claude','เปิดความจำกับการค้นแชทเก่าใน Settings']],then:'แล้วส่ง prompt อีกครั้งในแชทใหม่',self:'ก๊อปเองได้จากช่องนี้',best:'เปิดในเบราว์เซอร์ดีสุด\nในแอปนี้โหลดรูปกับวิดีโอไม่ได้',menu:'หรือแตะ ⋯ ขวาบน เลือกเปิดในเบราว์เซอร์',link:'ก๊อปลิงก์',link2:'ก๊อปลิงก์ไปเปิดในเบราว์เซอร์',put:'ก๊อปแล้ว ไปวางในเบราว์เซอร์ได้เลย',in:'ทำในนี้ต่อ',say:'แอปนี้บันทึกไฟล์ไม่ได้\nก๊อปลิงก์ไปเปิดในเบราว์เซอร์\nแล้วรีแคปนี้จะตามไป',mind:'ลิงก์นี้มีคำตอบของคุณ อย่าส่งให้คนอื่น',fail:'เปิดไม่ได้ เช็กเน็ตแล้วกดอีกครั้ง'},
 en:{line:'Your AI sums up your year.\nOpen the pack to see your card.',pack:'Your card pack',ready:n=>`${n}, your pack is here`,mine:n=>n+'’s',copy:'1. Copy the prompt',copied:'Copied',how:'Send it to your AI, copy its answer',paste:'2. Paste the answer',keep:'Answers stay on your device',terms:'Terms',lang:'ไทย',to:'th',shut:'Back',more:'Open my recap again',
- box:'Press and hold here, then paste',here:'Paste your AI’s answer here',empty:'You haven’t copied an answer yet',none:'I can’t read that. Copy the whole box from your AI again',prompt:'That is the prompt. Send it to your AI, then paste its answer',bare:'Your AI saw nothing yet. Tell it 2 or 3 things, then ask again',self:'Copy it from this box',best:'Works best in your browser.\nThis app can’t download the video.',menu:'Or tap ⋯ at the top, open in browser',link:'Copy the link',link2:'Copy link for your browser',put:'Copied. Paste it in your browser',in:'Go on in here',say:'This app can’t save files.\nCopy the link, then open it\nin your browser. Your recap\ncomes along',mind:'This link holds your answer. Keep it to yourself',fail:'It didn’t open. Check your connection and press again'}};
+ box:'Press and hold here, then paste',here:'Paste your AI’s answer here',empty:'You haven’t copied an answer yet',none:'I can’t read that. Copy the whole box from your AI again',prompt:'That is the prompt. Send it to your AI, then paste its answer',bare:'Your AI can’t see past chats.\nTurn on its memory first',talk:'There is no answer box in this.\nYour AI may not see past chats',
+ mem:[['Gemini','Menu > profile picture > Personal Intelligence > Memory','Personal account only, with Keep Activity on'],['ChatGPT','Settings > Personalization > Memory'],['Claude','Settings: turn on memory and chat search']],then:'Then send the prompt in a new chat',self:'Copy it from this box',best:'Works best in your browser.\nThis app can’t download the video.',menu:'Or tap ⋯ at the top, open in browser',link:'Copy the link',link2:'Copy link for your browser',put:'Copied. Paste it in your browser',in:'Go on in here',say:'This app can’t save files.\nCopy the link, then open it\nin your browser. Your recap\ncomes along',mind:'This link holds your answer. Keep it to yourself',fail:'It didn’t open. Check your connection and press again'}};
 // one more for a total: "open", or the number of a card. Nothing else is ever sent, and the page doesn't care whether it arrives
 const count=what=>{try{fetch('api/count',{method:'POST',body:what,keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{})}catch{}};
 let L,W;
@@ -71,7 +79,10 @@ words();addEventListener('hashchange',words);
 // in place, so that Back never walks through languages
 $('lang').onclick=e=>{e.preventDefault();history.replaceState(history.state,'',$('lang').href);words();if(inside)stay()};
 const step=n=>{$('copy').classList.toggle('now',n===1);$('paste').classList.toggle('now',n===2)};
-const sheet=(say,text)=>{$('say').textContent=say;$('box').value=text||'';$('box').readOnly=!!text;$('sheet').hidden=false;$('box').focus();if(text)$('box').select()};
+// the AI saw no past chats: where its memory is turned on. The next thing to press is Copy again
+const tell=why=>{const on=why==='bare'||why==='talk';$('say').textContent=W[why];$('mem').hidden=!on;if(!on)return;$('copy').textContent=W.copy;step(1);
+  $('mem').replaceChildren(...W.mem.map(([ai,way,also])=>{const p=document.createElement('p'),b=document.createElement('b');b.textContent=ai;p.append(b,way);if(also){const i=document.createElement('small');i.textContent=also;p.append(i)}return p}),Object.assign(document.createElement('p'),{textContent:W.then}))};
+const sheet=(say,text)=>{$('say').textContent=say;$('mem').hidden=true;$('box').value=text||'';$('box').readOnly=!!text;$('sheet').hidden=false;$('box').focus();if(text)$('box').select()};
 $('shut').onclick=()=>{$('sheet').hidden=true};
 const put=async t=>{let ok=false;
   try{await navigator.clipboard.writeText(t);ok=true}catch{ // older browsers and pages inside other apps
@@ -129,9 +140,9 @@ $('paste').onclick=async()=>{
   sound();
   let t=null;try{t=await navigator.clipboard.readText()}catch{}
   if(t===null)return sheet(W.here);
-  const r=take(t);if(r!==true){sheet(W[r]);window.AURA_SOUND?.suspend()}};
+  const r=take(t);if(r!==true){sheet(W[r]);tell(r);window.AURA_SOUND?.suspend()}};
 $('box').addEventListener('paste',sound);
-$('box').addEventListener('input',()=>{if($('box').readOnly)return;const t=$('box').value;if(!t.trim())return;const r=take(t);if(r!==true){$('say').textContent=W[r]}});
+$('box').addEventListener('input',()=>{if($('box').readOnly)return;const t=$('box').value;if(!t.trim())return;const r=take(t);if(r!==true)tell(r)});
 // somebody who comes from inside another app, with an answer. They were counted there
 const came=location.hash.match(/&a=([\w-]*)(&end)?/);
 if(location.search||came)history.replaceState({...history.state,...(came?{home:1}:{})},'',location.pathname+'#'+L);

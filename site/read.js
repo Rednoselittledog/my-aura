@@ -25,7 +25,7 @@ return raw=>{
   const look=(o,deep)=>{if(!o||typeof o!=='object'||deep>3)return;if(Array.isArray(o.list)){bare||=!o.list.length;const list=o.list.map(line).filter(Boolean);if(list.length&&(!best||list.length>=best.list.length))best={...o,list}}for(const v of Object.values(o))if(!Array.isArray(v))look(v,deep+1)};
   let n=0;for(let i=t.indexOf('{');i>=0&&n<40;i=t.indexOf('{',i+1),n++)look(loose(t,i),0);
   if(!best){const list=t.split('\n').map(x=>/^[\s\-*•"'“\d.)]*(code|design|story|content|game|ask|study|system|learn|write)\b/i.test(x)?line(x):'').filter(x=>x&&x.length<90);if(list.length>1&&!/#my-aura/.test(t))best={list}}
-  if(!best)return{why:/#my-aura/.test(t)?'prompt':bare?'bare':'none'};
+  if(!best)return{why:/#my-aura/.test(t)?'prompt':bare||/มองไม่เห็นแชท|can.t see your other chats|พิมพ์มา 2-3 อย่าง|Type 2 or 3 things/.test(t)?'bare':t.includes('{')?'none':'talk'};
   const s=v=>typeof v==='string'?v.slice(0,80):'',d={lang:s(best.lang).replace(/[^\w-]/g,'').slice(0,12),name:s(best.name),again:s(best.again),year:'2026',list:best.list.slice(0,80),say:{}};
   for(const k of FIELDS)d[k]=Array.isArray(best[k])?best[k].slice(0,12):[];
   if(!d.lang)d.lang=/[ก-๙]/.test(d.list.join())?'th':'en';
